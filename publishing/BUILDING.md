@@ -7,6 +7,7 @@ From the dedicated game repository root:
 ```powershell
 python -m pip install scons==4.11.1 zstandard
 python publishing/prepare_engine.py --destination _engine
+New-Item -ItemType File -Path _engine/.oignore -Force | Out-Null
 ```
 
 The helper clones the public engine repository at exact base commit `1858e4d0abbc885b33a37d5d70ecf422ef3000fc`, detaches that new dependency checkout, validates and applies `publishing/ugn-engine-cosmic.patch`, and verifies the materialized source trees. The resulting engine tree is `3f27e9a747881b99af1ffe6f7996e37db58a0685`, matching the validated engine additions through `a9af651a35385719cffb577a4b2516803a94d3b9`. The checkout remains based on the publicly reachable commit with an explicit local overlay; the unpublished extension commits need not be fetched or pushed.
@@ -33,7 +34,7 @@ The PowerShell policy argument affects only that process. It does not change mac
 
 Open `project.orblit` in the compatible local editor. The project setting `application/run/runtime_executable` points at `res://runtime/cosmic_debug.exe`. Ordinary native maps can be edited in a generic UGN editor; running the game through Play requires the patched runtime-selector support. Do not replace a user's installed editor binary or package another editor with this game.
 
-Standalone repository tools must receive explicit paths when older defaults assume the game is nested inside the engine source. Use `--engine-root _engine` for `tools/package_game.py`, `--output Build/model-tests` for model tests, and fresh `Build/` output directories for profile and render tests. Procedural branding generation can reuse the exact approved logo already stored in `assets/branding/`.
+Use `--engine-root _engine` for `tools/package_game.py` and fresh `Build/` output directories for profile and render tests. The standalone tooling prunes `_engine`, ignored caches and `.oignore` subtrees when validating authored resources. `python -m unittest discover -s tests -p test_source_layout.py -v` verifies the dependency exclusions and missing-resource protections. Procedural branding generation can reuse the exact approved logo already stored in `assets/branding/`.
 
 ## Dedicated CI requirements
 

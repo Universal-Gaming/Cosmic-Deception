@@ -7,6 +7,7 @@ import argparse
 import hashlib
 import json
 import math
+import os
 import re
 import sys
 import wave
@@ -17,6 +18,17 @@ from pathlib import Path
 PROJECT = Path(__file__).resolve().parents[1]
 MAPS = ("nebula-vanguard", "lunar-outpost-7", "blackstar-station", "crimson-colony")
 NUMBER = r"[-+]?(?:\d*\.\d+|\d+\.?\d*)(?:[eE][-+]?\d+)?"
+RESOURCE_IGNORED_DIRECTORIES = {
+    ".git",
+    ".orblit",
+    ".godot",
+    "build",
+    "runtime",
+    "_engine",
+    "__pycache__",
+    ".venv",
+    ".pytest_cache",
+}
 
 
 def require(condition: object, message: str) -> None:
@@ -289,11 +301,24 @@ def validate_map(project: Path, slug: str) -> dict[str, object]:
 
 
 def resource_references(project: Path) -> int:
+    project = project.resolve()
     count = 0
-    for pattern in ("*.oscn", "*.ores", "*.ograph"):
-        for path in project.rglob(pattern):
-            if any(part.lower() in {".orblit", "build", "runtime"} for part in path.relative_to(project).parts):
+
+    def walk_error(error: OSError) -> None:
+        raise error
+
+    for directory, children, filenames in os.walk(project, topdown=True, followlinks=False, onerror=walk_error):
+        current = Path(directory)
+        children[:] = [
+            name
+            for name in children
+            if name.casefold() not in RESOURCE_IGNORED_DIRECTORIES and not (current / name / ".oignore").is_file()
+        ]
+        for filename in filenames:
+            path = current / filename
+            if path.suffix.casefold() not in {".oscn", ".ores", ".ograph"}:
                 continue
+            require(path.resolve().is_relative_to(project), f"Native resource source escapes project: {path}")
             for relative in re.findall(r'"res://([^"\r\n]+)"', path.read_text(encoding="utf-8")):
                 resource = (project / relative).resolve()
                 require(resource.is_relative_to(project), f"Resource reference escapes project: {path}: {relative}")

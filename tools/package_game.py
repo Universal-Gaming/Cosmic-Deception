@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import re
 import shutil
 import struct
@@ -20,8 +21,19 @@ PROJECT = Path(__file__).resolve().parents[1]
 ENGINE = PROJECT / "_engine"
 CREATOR = "ugn-cosmic-deception-packager-v1"
 LEGAL_NAME = re.compile(r"licen[cs]e|copying|copyright|notice|authors|credits|(^|[._-])ofl", re.I)
-SOURCE_DIRECTORIES = {"assets", "content", "docs", "maps", "native", "runtime", "tests", "tools"}
-OMIT_DIRECTORIES = {".git", ".orblit", ".godot", "__pycache__", "build", "reports", ".venv", ".pytest_cache"}
+SOURCE_DIRECTORIES = {
+    "assets",
+    "content",
+    "docs",
+    "maps",
+    "native",
+    "runtime",
+    "tests",
+    "tools",
+    "publishing",
+    ".github",
+}
+OMIT_DIRECTORIES = {".git", ".orblit", ".godot", "__pycache__", "build", "reports", ".venv", ".pytest_cache", "_engine"}
 OMIT_SUFFIXES = {".obj", ".o", ".lib", ".exp", ".pdb", ".pyc", ".log", ".tmp", ".zip", ".import", ".uid", ".dll"}
 SYSTEM_DLLS = {
     "advapi32.dll",
@@ -213,30 +225,54 @@ def copy_notices(engine: Path, destination: Path) -> int:
 
 
 def source_files(project: Path) -> list[Path]:
+    project = project.resolve()
     selected = []
-    for path in sorted(project.rglob("*")):
-        relative = path.relative_to(project)
-        if not path.is_file() or any(part.casefold() in OMIT_DIRECTORIES for part in relative.parts[:-1]):
-            continue
-        if path.is_symlink():
-            raise ValueError(f"Source project contains a symlink: {relative}")
-        if len(relative.parts) > 1 and relative.parts[0] not in SOURCE_DIRECTORIES:
-            continue
-        if relative.suffix.casefold() in OMIT_SUFFIXES or relative.name.startswith(".scons"):
-            continue
-        if path.suffix.casefold() == ".exe" and relative.as_posix() != "runtime/cosmic_debug.exe":
-            continue
-        if len(relative.parts) == 1 and relative.suffix.casefold() not in {
-            ".md",
-            ".orblit",
-            ".oscn",
-            ".ograph",
-            ".ores",
-            ".cfg",
-        }:
-            continue
-        selected.append(path)
-    return selected
+
+    def walk_error(error: OSError) -> None:
+        raise error
+
+    for directory, children, filenames in os.walk(project, topdown=True, followlinks=False, onerror=walk_error):
+        current = Path(directory)
+        children[:] = [
+            name
+            for name in children
+            if name.casefold() not in OMIT_DIRECTORIES and (current != project or name in SOURCE_DIRECTORIES)
+        ]
+        for name in children:
+            if (current / name).is_symlink():
+                raise ValueError(f"Source project contains a symlink: {(current / name).relative_to(project)}")
+        for filename in filenames:
+            path = current / filename
+            relative = path.relative_to(project)
+            if not path.is_file():
+                continue
+            if path.is_symlink():
+                raise ValueError(f"Source project contains a symlink: {relative}")
+            if (
+                relative.suffix.casefold() in OMIT_SUFFIXES
+                or relative.name.startswith(".scons")
+                or relative.name == ".env"
+                or relative.name.startswith(".env.")
+            ):
+                continue
+            if path.suffix.casefold() == ".exe" and relative.as_posix() != "runtime/cosmic_debug.exe":
+                continue
+            if (
+                len(relative.parts) == 1
+                and relative.name not in {".gitignore", ".gitattributes"}
+                and relative.suffix.casefold()
+                not in {
+                    ".md",
+                    ".orblit",
+                    ".oscn",
+                    ".ograph",
+                    ".ores",
+                    ".cfg",
+                }
+            ):
+                continue
+            selected.append(path)
+    return sorted(selected)
 
 
 def manifest(stage: Path, metadata: dict[str, object]) -> dict[str, object]:

@@ -44,6 +44,8 @@ jobs:
 
       - name: Validate original content and authoritative rules
         run: |
+          python -m unittest discover -s tests -p test_source_layout.py -v
+          if ($LASTEXITCODE -ne 0) { throw 'Standalone source layout regression tests failed.' }
           python tools/generate_content.py --check
           if ($LASTEXITCODE -ne 0) { throw 'Content reproducibility failed.' }
           python tools/validate_content.py --output Build/content-validation.json

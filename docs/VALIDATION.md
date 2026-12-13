@@ -30,6 +30,8 @@ Task controls cover circuit dragging, spectral sliders, reactor output allocatio
 
 Native scene authoring uses the existing UGN editor. Editor Play for the C++ runtime requires revision `bae687215ddda954be9896930f4085ff61a22857` or a compatible later version, which adds `application/run/runtime_executable`. The editable template must use `disable_path_overrides=no`. Older editors can inspect ordinary authoring scenes but do not support that Play integration.
 
+The dedicated source repository includes the exact engine additions as `publishing/ugn-engine-cosmic.patch` against publicly reachable engine base `1858e4d0abbc885b33a37d5d70ecf422ef3000fc`. `publishing/prepare_engine.py` verifies the resulting engine source trees. Rebuilding does not require fetching the unpublished extension commit IDs above. See `publishing/BUILDING.md` for the isolated dependency and editor procedure.
+
 ## Build-specific evidence
 
 `Reports/build-info.json` records the exported executable and native template SHA-256 values, engine revision, build arguments, whether a native compilation ran during that invocation and any dirty paths. `Reports/smoke.json` records the exported native smoke result and binds it to the executable hash. Other reports are included only when provided as actual evidence. The archive packager refuses mismatched smoke/build hashes.
@@ -37,6 +39,8 @@ Native scene authoring uses the existing UGN editor. Editor Play for the C++ run
 `package-verification.json` beside the ZIPs records archive CRC and per-payload manifest verification. Successful packaging checks archive integrity and source completeness; it does not imply final gameplay acceptance.
 
 Both distribution archives also passed actual safe extraction and payload-hash checks. On the current Windows host, the extracted executable passed native smoke, the project imported in the generic editor with zero diagnostics, and the raw project template ran against the extracted native scenes. The extracted C++ project rebuilt successfully with MSVC/SCons, and that rebuilt game passed all native smoke checks. The external distribution-check report records the exact ZIP hashes; physical editor interaction and a clean Windows installation remain separate acceptance work.
+
+The combined `Cosmic-Deception-Complete-Windows-x64.zip` has a separate verification report identifying its exact SHA-256, payload integrity, renamed game launch, editable-project import, native runtime launch and extracted-source rebuild. That report is a separate release asset to avoid putting a self-referential ZIP hash inside the ZIP. The combined bundle includes eight screenshots and the prior input-archive reports. Its name describes the game-and-source bundle; the game remains a preview.
 
 ## Remaining acceptance
 

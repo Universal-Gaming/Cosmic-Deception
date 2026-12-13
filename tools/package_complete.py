@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import re
 import subprocess
 import sys
@@ -54,6 +55,10 @@ OMIT_DIRECTORIES = {
     "node_modules",
     "build",
     "reports",
+    "_engine",
+    ".cache",
+    ".mypy_cache",
+    ".ruff_cache",
 }
 OMIT_SUFFIXES = {".obj", ".o", ".lib", ".exp", ".pdb", ".pyc", ".log", ".import", ".uid", ".zip", ".tmp"}
 
@@ -116,23 +121,34 @@ def overlay_source(source: Path, editable: Path) -> dict[str, object]:
         and path.suffix.casefold() not in OMIT_SUFFIXES
     }
     selected: list[tuple[Path, str]] = []
-    for path in sorted(source.rglob("*")):
-        relative = path.relative_to(source)
-        if any(part.casefold() in OMIT_DIRECTORIES for part in relative.parts[:-1]):
-            continue
-        require(not path.is_symlink(), f"Source overlay contains a symlink: {relative}")
-        if not path.is_file() or path.suffix.casefold() in OMIT_SUFFIXES:
-            continue
-        if relative.parts[0] in {".aws", ".ssh", ".codex", ".agents"} or relative.name.startswith(".env"):
-            continue
-        if path.suffix.casefold() in {".exe", ".dll", ".pfx", ".p12", ".key", ".pem"}:
-            continue
-        name = relative.as_posix()
-        if critical(name):
+    sensitive_directories = {".aws", ".ssh", ".codex", ".agents"}
+    for directory, folders, filenames in os.walk(source, topdown=True, followlinks=False):
+        base = Path(directory)
+        # Prune before descent: a prepared SDK may be much larger than the
+        # authored project, and should never enter the release source overlay.
+        folders[:] = sorted(name for name in folders if name.casefold() not in OMIT_DIRECTORIES | sensitive_directories)
+        for name in folders:
             require(
-                name in expected and digest(path) == expected[name], f"Untested game input in source overlay: {name}"
+                not (base / name).is_symlink(),
+                f"Source overlay contains a symlink: {(base / name).relative_to(source)}",
             )
-        selected.append((path, name))
+        for filename in sorted(filenames):
+            path = base / filename
+            relative = path.relative_to(source)
+            require(not path.is_symlink(), f"Source overlay contains a symlink: {relative}")
+            if not path.is_file() or path.suffix.casefold() in OMIT_SUFFIXES:
+                continue
+            if relative.parts[0] in sensitive_directories or relative.name.startswith(".env"):
+                continue
+            if path.suffix.casefold() in {".exe", ".dll", ".pfx", ".p12", ".key", ".pem"}:
+                continue
+            name = relative.as_posix()
+            if critical(name):
+                require(
+                    name in expected and digest(path) == expected[name],
+                    f"Untested game input in source overlay: {name}",
+                )
+            selected.append((path, name))
     supplied = {name for _, name in selected}
     require(
         set(expected) <= supplied, "Source overlay is missing tested native code, maps, assets or project configuration"

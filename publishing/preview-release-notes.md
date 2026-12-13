@@ -16,7 +16,7 @@ The verified standalone executable is packaged as CosmicDeception.exe without ch
 
 The retained reports identify the tested executable and source/harness hashes. They record 1,187 authoritative model checks; 1,155 native-server checks with 4, 10 and 15 independent Python TCP participants; 120 native task mouse/timer cases; 31 checks with one actual native graphical client and three Python peers; eight native rendered captures; three profile persistence/recovery checks; and 11 focused engine cases with 99 assertions. Native station/floor edits survived packing, saving and reopening on all four maps.
 
-Both earlier distribution archives passed CRC, manifest, payload-hash and safe-extraction checks. The extracted game launched, the editable project imported with zero diagnostics, its raw native template ran against the extracted scenes, the extracted C++ source rebuilt, and the rebuilt executable passed native smoke. The new combined bundle requires its own retained integrity, extraction and launch checks; earlier ZIP checks do not automatically certify a differently named archive.
+The input distribution archives and final combined bundle passed their own CRC, manifest, payload-hash and safe-extraction checks. The delivered game launched, the editable project imported with zero diagnostics, its raw native template ran against the extracted scenes, the extracted C++ source rebuilt, and the rebuilt executable passed native smoke. Separate release verification assets identify the exact final ZIP and its actual test results.
 
 ## Limitations
 

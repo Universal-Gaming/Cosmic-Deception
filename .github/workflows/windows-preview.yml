@@ -1,0 +1,107 @@
+name: Windows x64 preview validation
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cosmic-windows-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 240
+    defaults:
+      run:
+        shell: pwsh
+    env:
+      PYTHONIOENCODING: utf8
+      SCONS_CACHE_MSVC_CONFIG: true
+    steps:
+      - name: Check out the dedicated game source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - name: Install Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+
+      - name: Install build tools and prepare the isolated pinned engine
+        run: |
+          python -m pip install scons==4.11.1 zstandard
+          if ($LASTEXITCODE -ne 0) { throw 'Build dependency installation failed.' }
+          python publishing/prepare_engine.py --destination _engine
+          if ($LASTEXITCODE -ne 0) { throw 'Pinned engine preparation failed.' }
+          New-Item -ItemType File -Path _engine/.oignore -Force | Out-Null
+
+      - name: Validate original content and authoritative rules
+        run: |
+          python tools/generate_content.py --check
+          if ($LASTEXITCODE -ne 0) { throw 'Content reproducibility failed.' }
+          python tools/validate_content.py --output Build/content-validation.json
+          if ($LASTEXITCODE -ne 0) { throw 'Content validation failed.' }
+          python tools/test_model.py --output Build/model-tests
+          if ($LASTEXITCODE -ne 0) { throw 'Model tests failed.' }
+
+      - name: Build a compatible editor without replacing an installed editor
+        run: |
+          python -m SCons -C _engine -f build_engine.py platform=windows arch=x86_64 target=editor tests=yes accesskit=no d3d12=no angle=no vulkan=no redirect_build_objects=no optimize=none debug_symbols=no use_static_cpp=yes modules_enabled_by_default=no module_controllers_enabled=yes module_graph_script_enabled=yes module_physics_spatial_enabled=yes module_physics_planar_enabled=yes module_freetype_enabled=yes module_svg_enabled=yes module_text_system_fallback_enabled=yes module_zip_enabled=yes module_etcpak_enabled=yes module_raycast_enabled=yes -j4
+          if ($LASTEXITCODE -ne 0) { throw 'Compatible editor compilation failed.' }
+
+      - name: Test engine facilities and editor regressions
+        run: |
+          & ./_engine/bin/orblit.windows.editor.x86_64.console.exe --headless --test '--test-case=*[NativeRuntime]*,*[EditorHelp][Shutdown]*,*[Gradient]*,*[GradientTexture]*,*[Entity2D]*,*[NetworkSession]*'
+          if ($LASTEXITCODE -ne 0) { throw 'Engine regression checks failed.' }
+
+      - name: Build and test standalone Windows game
+        run: |
+          ./tools/build_game.ps1 -EngineRoot ./_engine -EditorExe ./_engine/bin/orblit.windows.editor.x86_64.exe -Jobs 4 -Smoke
+          if ($LASTEXITCODE -ne 0) { throw 'Native build/export/smoke failed.' }
+          Copy-Item -LiteralPath Build/UGN-Cosmic-Deception.exe -Destination Build/CosmicDeception.exe
+          python tools/test_network.py --exe Build/CosmicDeception.exe --output Build/network-tests.json
+          if ($LASTEXITCODE -ne 0) { throw 'Native server networking checks failed.' }
+          python tools/test_profile.py --exe Build/CosmicDeception.exe --output-dir Build/profile-tests
+          if ($LASTEXITCODE -ne 0) { throw 'Profile recovery checks failed.' }
+
+      - name: Package and verify editable project and Windows payload
+        run: |
+          python tools/package_game.py --engine-root _engine --evidence Build/content-validation.json --evidence Build/network-tests.json --evidence Build/model-tests/result.json --evidence Build/task-input-tests.json --evidence-dir Build/profile-tests
+          if ($LASTEXITCODE -ne 0) { throw 'Native payload packaging failed.' }
+          python tools/test_distribution.py --windows-zip Build/distribution/UGN-Cosmic-Deception-Windows.zip --project-zip Build/distribution/UGN-Cosmic-Deception-Project.zip --editor-exe _engine/bin/orblit.windows.editor.x86_64.exe --output-dir Build/distribution-tests --engine-root _engine --rebuild
+          if ($LASTEXITCODE -ne 0) { throw 'Extracted project verification/rebuild failed.' }
+
+      - name: Upload verified preview payloads and real test reports
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: Cosmic-Deception-Windows-x64-${{ github.sha }}
+          path: |
+            Build/CosmicDeception.exe
+            Build/distribution/*.zip
+            Build/distribution/*.sha256
+            Build/distribution/*.json
+            Build/distribution-tests/result.json
+            Build/model-tests/result.json
+            Build/network-tests.json
+            Build/task-input-tests.json
+            Build/content-validation.json
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Retain build diagnostics
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: Cosmic-Deception-Diagnostics-${{ github.run_id }}
+          path: |
+            Build/*.log
+            Build/*.json
+            Build/model-tests/*.log
+          if-no-files-found: warn

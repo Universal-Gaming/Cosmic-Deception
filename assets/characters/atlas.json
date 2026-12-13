@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "texture": "assets/characters/pilot-atlas.svg",
+  "frame_width": 96,
+  "frame_height": 112,
+  "columns": 8,
+  "rows": 8,
+  "origin": [
+    48,
+    93
+  ],
+  "animations": {
+    "down": {
+      "row": 0,
+      "frames": 8,
+      "fps": 10,
+      "loop": true
+    },
+    "left": {
+      "row": 1,
+      "frames": 8,
+      "fps": 10,
+      "loop": true
+    },
+    "right": {
+      "row": 2,
+      "frames": 8,
+      "fps": 10,
+      "loop": true
+    },
+    "up": {
+      "row": 3,
+      "frames": 8,
+      "fps": 10,
+      "loop": true
+    },
+    "interact": {
+      "row": 4,
+      "frames": 8,
+      "fps": 8,
+      "loop": true
+    },
+    "eliminate": {
+      "row": 5,
+      "frames": 8,
+      "fps": 8,
+      "loop": false
+    },
+    "ghost": {
+      "row": 6,
+      "frames": 8,
+      "fps": 8,
+      "loop": true
+    },
+    "idle": {
+      "row": 7,
+      "frames": 8,
+      "fps": 8,
+      "loop": true
+    }
+  },
+  "design": "Original angular-helmet humanoid field pilot with two separate arms and legs; grayscale suit supports tinting."
+}

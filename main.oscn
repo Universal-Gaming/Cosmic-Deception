@@ -1,0 +1,4 @@
+[orb_scene format=3]
+
+[node name="CosmicDeception" type="Entity2D"]
+metadata/cosmic_game = true

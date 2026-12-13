@@ -1,0 +1,161 @@
+{
+  "schema_version": 1,
+  "status": "preview; production acceptance incomplete",
+  "repository_url": "https://github.com/Universal-Gaming/UGN-Engine.git",
+  "base_revision": "1858e4d0abbc885b33a37d5d70ecf422ef3000fc",
+  "base_revision_availability": "Parent verified this exact commit through the public GitHub API.",
+  "base_engine_tree": "8ce26595d3172abcaf1cd82688ed7d5e75e40c46",
+  "validated_engine_source_revision": "a9af651a35385719cffb577a4b2516803a94d3b9",
+  "game_build_source_revision": "4460290ca18cd1a8b9733745d647368a045c43dd",
+  "target_trees": {
+    "engine": "3f27e9a747881b99af1ffe6f7996e37db58a0685",
+    "external_libs": "39e9e647ec6a4961cd47d1902f7073d6efa8817b",
+    "tests": "db10290a836adeba06b30e84d932734500cbc581",
+    "dist": "2f1f0576fc1baa5f7e9bb74d110fd360cafdc23c",
+    "docs/classes": "deb8a8faf95363d0f00f8cd43e973b58967ac830"
+  },
+  "patch": {
+    "path": "publishing/ugn-engine-cosmic.patch",
+    "sha256": "a96f5a965f6023fb1aafc3ac0d07cf0cc18def3c6b84baecc5aee6a93133c0d0",
+    "size_bytes": 40387,
+    "generation_arguments": [
+      "diff",
+      "--no-ext-diff",
+      "--no-color",
+      "--binary",
+      "--full-index",
+      "--src-prefix=a/",
+      "--dst-prefix=b/",
+      "1858e4d0abbc885b33a37d5d70ecf422ef3000fc",
+      "a9af651a35385719cffb577a4b2516803a94d3b9",
+      "--",
+      "engine",
+      "tests",
+      "docs/classes",
+      "docs/NATIVE_RUNTIME_PLAY.md"
+    ]
+  },
+  "patched_files": {
+    "docs/NATIVE_RUNTIME_PLAY.md": {
+      "sha256": "bdab024ea5efc74028075a5aaf96d878d6430abd0c2bd32c7af7d815a342553a",
+      "git_blob_sha1": "dc9488a04346a9677b64e42ab6558aa10c149cbf",
+      "mode": "100644"
+    },
+    "docs/classes/ProjectSettings.xml": {
+      "sha256": "dde9dae5012cb8164bc52e06a29b490b142dc2bb29827aeb808ca4d457b3ae40",
+      "git_blob_sha1": "ed246377ca51f80a8860862554f4decf8cae4366",
+      "mode": "100644"
+    },
+    "engine/core/config/project_settings.cpp": {
+      "sha256": "23f853a8c594ac7c2e0053342b083dd063b48194f5a9a9043b9d0a08ed0a7aea",
+      "git_blob_sha1": "2822531ebd7dfe2f2e0bf24d86486eb82724ac8d",
+      "mode": "100644"
+    },
+    "engine/editor/doc/editor_help.cpp": {
+      "sha256": "329b90566718495bc0e26e7b1e00f3ef33ff594fa0a9730b13733645a5ddb4af",
+      "git_blob_sha1": "72101cc9f6cfd2bc51bbe6015b6f6fc37f8765c1",
+      "mode": "100644"
+    },
+    "engine/editor/run/editor_run.cpp": {
+      "sha256": "f5b0b8f1dc2c225b3a40d159073f8d0c5d137ac09773279ea84f8fa974d20628",
+      "git_blob_sha1": "b6a9c7f7ac9a790d988ffb02106078aa822bedca",
+      "mode": "100644"
+    },
+    "engine/editor/run/editor_run.h": {
+      "sha256": "d4d458d4dd9b726aa42ba54e43d8525abbdb207c5519b344754ff6ee262be729",
+      "git_blob_sha1": "e0ca6f6500495988c095b79750c59892be4e68d5",
+      "mode": "100644"
+    },
+    "engine/modules/world/controllers/explore_city_controller.cpp": {
+      "sha256": "e166ab557bb817956ff3d5e3b0f4f0887386a48c85463f519fc76c16ebcd09d6",
+      "git_blob_sha1": "a9c596e7953284dfda2fdf7db403547df1411f20",
+      "mode": "100644"
+    },
+    "engine/modules/world/controllers/explore_city_controller.h": {
+      "sha256": "47bc2f2af3cc9cf78c514ae2034242f45895551edd7d5770111dd8e1ba68c7eb",
+      "git_blob_sha1": "d5ad97a582e162b291bb36660bd5b07f4e2ed6b3",
+      "mode": "100644"
+    },
+    "engine/modules/world/controllers/explore_city_map.cpp": {
+      "sha256": "d5517f12b5a06d49c50e7eaa0c3e0c9a6b30ad8aca63e0031cd5625b485b5959",
+      "git_blob_sha1": "04c14c754eccb3e69c78b12d20208d39698dcc95",
+      "mode": "100644"
+    },
+    "engine/modules/world/controllers/explore_city_map.h": {
+      "sha256": "af85171360c1da17256529451ababb82b6797a64117f091e69ea4eaad1843876",
+      "git_blob_sha1": "59ac67243cec25f456f3b941415dddf183e6e6e7",
+      "mode": "100644"
+    },
+    "engine/modules/world/controllers/tests/test_explore_city_controller.h": {
+      "sha256": "b9074295d4d146e1425fbf39e4d8228bf85b936b0421b6f134735de62f608f05",
+      "git_blob_sha1": "2823be2f0036a5c4db963b5e8a588f91cdec24f0",
+      "mode": "100644"
+    },
+    "engine/modules/world/controllers/tests/test_explore_city_map_input.h": {
+      "sha256": "f583fff83d7b9c3483d1ca1805eba0915aaec0c755e1d34a1d2020e6f98d9683",
+      "git_blob_sha1": "41d6f8b124a7630a8948ad451930177f854305fe",
+      "mode": "100644"
+    },
+    "engine/systems/audio/audio_system.cpp": {
+      "sha256": "f40f93bd9c3088756677f49aa64c024533e7e3c437c26bbfd8b33a2b4479f185",
+      "git_blob_sha1": "6e717ffae8eaeec19d9560ef5b9fbbe8aa0c39e2",
+      "mode": "100644"
+    },
+    "tests/editor/test_editor_help_shutdown.cpp": {
+      "sha256": "1b8fac4ad7f94a78fa8757c3dad4c777132701c3f5be2ff2a4757b94cec1abc3",
+      "git_blob_sha1": "c5d62805e6d8c881305a0b0f65c71626bf9f35fe",
+      "mode": "100644"
+    },
+    "tests/editor/test_editor_run_runtime.cpp": {
+      "sha256": "1a6aa1150bc106ef561f398dd60e7558aaa88837cc426e509e77e9a8b32e2f57",
+      "git_blob_sha1": "90657b2c337a42d8c8dbd3278619d61c253d492e",
+      "mode": "100644"
+    },
+    "tests/test_utils.cpp": {
+      "sha256": "f8e7e436f07a394a48e41ca82d0c983c62c5f8231ffc1daacbf7cf4cbfc99e4f",
+      "git_blob_sha1": "0d3a8e9b4e3d9cf3e00f1eaa95854e0e7afb303b",
+      "mode": "100644"
+    },
+    "tests/test_utils.h": {
+      "sha256": "7928d2daee9b11f803b988893acba35ae9ea0b62f1027578b20f1ddc0013905c",
+      "git_blob_sha1": "9917b5df28720cdda86779b997f646cbfbe64dee",
+      "mode": "100644"
+    }
+  },
+  "build_file_sha256": {
+    ".gitattributes": "7891a3c05b1534e24e9c6e8fb2cfec0f207517c94e32ad7644028091fd467b9d",
+    "build_engine.py": "f8f1ed68ff3b1721e5889aa12c2856079b6351b1703006a839fb299de8367a32",
+    "methods.py": "ac248de10e2eb1e796c3dc3cd2759f5d09b674429900ca1cdee9d1f69d2a7950",
+    "platform_helpers.py": "487db9995e2409939279e0af45080f4f3589acab2825c8bcf7c444a293644b27",
+    "opengl_shader_builders.py": "2116e5ae76e13f8bca378d7c299fe64c9253244e6ee9658b2ec9cde6716744f6",
+    "rendering_device_shader_builders.py": "e6598713a2812a44419d71a7477dd74b59d11cfd7f21b06414937edc112f3c50",
+    "unity_build.py": "843379223cf5d1600ed11511bb1bb672425711f2ef13547c9ccda5c6e7d35d50",
+    "version.py": "d7d6ce9b246680c475b28b307757131f7da97093124cef4d3d47465467862b74"
+  },
+  "engine_extension_commits": [
+    "bae687215ddda954be9896930f4085ff61a22857",
+    "a9af651a35385719cffb577a4b2516803a94d3b9"
+  ],
+  "unchanged_release_constraints": [
+    "Do not replace an installed UGN editor.",
+    "Do not modify or replace UGN Preview 5 releases.",
+    "Do not merge or push changes into the engine main branch without approval.",
+    "Engine patching is restricted to a selected local dependency checkout."
+  ],
+  "verified_game": {
+    "executable_sha256": "272ab0abdbdf24efc88078e7a13f3acb97b0e577b9ef3c5f514513b44459f820",
+    "model_checks": 1187,
+    "network_checks": 1155,
+    "task_input_cases": 120,
+    "native_client_checks": 31,
+    "native_captures": 8,
+    "profile_checks": 3,
+    "engine_test_cases": 11,
+    "engine_assertions": 99
+  },
+  "limitations": [
+    "Equivalent patched engine sources do not imply byte-for-byte reproducible executables across toolchains or source paths.",
+    "Remote publication and new CI execution are separate from the locally retained test results.",
+    "The game is unfinished and must be released as a preview."
+  ]
+}

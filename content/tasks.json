@@ -1,0 +1,165 @@
+{
+  "schema_version": 1,
+  "tasks": [
+    {
+      "id": 0,
+      "name": "Power Routing",
+      "interaction": "route",
+      "instruction": "Connect source and destination nodes in the indicated order.",
+      "minimum_seconds": 1.5,
+      "steps": 3
+    },
+    {
+      "id": 1,
+      "name": "Spectral Alignment",
+      "interaction": "align",
+      "instruction": "Align the three spectral channels with their target marks.",
+      "minimum_seconds": 2.0,
+      "steps": 4
+    },
+    {
+      "id": 2,
+      "name": "Reactor Stabilization",
+      "interaction": "balance",
+      "instruction": "Balance the three reactor outputs to the target values.",
+      "minimum_seconds": 2.5,
+      "steps": 5
+    },
+    {
+      "id": 3,
+      "name": "Sample Analysis",
+      "interaction": "sequence",
+      "instruction": "Repeat the sample's measured pulse sequence.",
+      "minimum_seconds": 3.0,
+      "steps": 3
+    },
+    {
+      "id": 4,
+      "name": "Data Reconstruction",
+      "interaction": "order",
+      "instruction": "Drag each requested memory address into the reconstruction slot.",
+      "minimum_seconds": 1.5,
+      "steps": 4
+    },
+    {
+      "id": 5,
+      "name": "Cargo Sorting",
+      "interaction": "sort",
+      "instruction": "Send each marked container to the matching storage bay.",
+      "minimum_seconds": 2.0,
+      "steps": 5
+    },
+    {
+      "id": 6,
+      "name": "Coolant Repair",
+      "interaction": "valve",
+      "instruction": "Turn the coolant valve clockwise through the requested quarter turns.",
+      "minimum_seconds": 2.5,
+      "steps": 3
+    },
+    {
+      "id": 7,
+      "name": "Oxygen Restoration",
+      "interaction": "filter",
+      "instruction": "Remove contaminant cells and retain the clean filters.",
+      "minimum_seconds": 3.0,
+      "steps": 4
+    },
+    {
+      "id": 8,
+      "name": "Navigation Calibration",
+      "interaction": "angle",
+      "instruction": "Calibrate the heading to the displayed bearing.",
+      "minimum_seconds": 1.5,
+      "steps": 5
+    },
+    {
+      "id": 9,
+      "name": "Satellite Tracking",
+      "interaction": "track",
+      "instruction": "Track the relay's numbered coordinates.",
+      "minimum_seconds": 2.0,
+      "steps": 3
+    },
+    {
+      "id": 10,
+      "name": "Ventilation Service",
+      "interaction": "clean",
+      "instruction": "Clear every blocked fan channel.",
+      "minimum_seconds": 2.5,
+      "steps": 4
+    },
+    {
+      "id": 11,
+      "name": "Machinery Reboot",
+      "interaction": "switch",
+      "instruction": "Set the breaker pattern to the diagnostic reference.",
+      "minimum_seconds": 3.0,
+      "steps": 5
+    },
+    {
+      "id": 12,
+      "name": "Communications Decode",
+      "interaction": "code",
+      "instruction": "Enter the rotating relay authentication code.",
+      "minimum_seconds": 1.5,
+      "steps": 3
+    },
+    {
+      "id": 13,
+      "name": "Battery Equalization",
+      "interaction": "charge",
+      "instruction": "Equalize charge levels without exceeding capacity.",
+      "minimum_seconds": 2.0,
+      "steps": 4
+    },
+    {
+      "id": 14,
+      "name": "Gravity Calibration",
+      "interaction": "gravity",
+      "instruction": "Set the gravitational vector to the target axis.",
+      "minimum_seconds": 2.5,
+      "steps": 5
+    },
+    {
+      "id": 15,
+      "name": "Crystal Resonance",
+      "interaction": "resonance",
+      "instruction": "Tune the crystal's frequency to the displayed target.",
+      "minimum_seconds": 3.0,
+      "steps": 3
+    },
+    {
+      "id": 16,
+      "name": "Fuel Transfer",
+      "interaction": "transfer",
+      "instruction": "Transfer the exact specified quantity of fuel.",
+      "minimum_seconds": 1.5,
+      "steps": 4
+    },
+    {
+      "id": 17,
+      "name": "Hydroponic Care",
+      "interaction": "growth",
+      "instruction": "Activate irrigation for the highlighted plant beds.",
+      "minimum_seconds": 2.0,
+      "steps": 5
+    },
+    {
+      "id": 18,
+      "name": "Pressure Seal",
+      "interaction": "pressure",
+      "instruction": "Close the pressure seals in their numbered order.",
+      "minimum_seconds": 2.5,
+      "steps": 3
+    },
+    {
+      "id": 19,
+      "name": "Drone Diagnostics",
+      "interaction": "diagnostic",
+      "instruction": "Identify and reset the failed diagnostic modules.",
+      "minimum_seconds": 3.0,
+      "steps": 4
+    }
+  ]
+}

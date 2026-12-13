@@ -1,0 +1,685 @@
+{
+  "schema_version": 1,
+  "id": 2,
+  "map_name": "Blackstar Station",
+  "slug": "blackstar-station",
+  "environment": "orbital gravity research station",
+  "bounds": [
+    0,
+    0,
+    2200,
+    1500
+  ],
+  "spawn": [
+    1100,
+    750
+  ],
+  "rooms": [
+    {
+      "id": 0,
+      "name": "Gravity Nexus",
+      "rect": [
+        870,
+        580,
+        460,
+        340
+      ]
+    },
+    {
+      "id": 1,
+      "name": "Cryogenic Vault",
+      "rect": [
+        90,
+        110,
+        370,
+        330
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Experimental Lab",
+      "rect": [
+        890,
+        100,
+        420,
+        310
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Observation",
+      "rect": [
+        1740,
+        110,
+        370,
+        330
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Engineering",
+      "rect": [
+        90,
+        610,
+        370,
+        310
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Security",
+      "rect": [
+        1740,
+        610,
+        370,
+        310
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Emergency Control",
+      "rect": [
+        90,
+        1110,
+        370,
+        280
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Dark Matter Lab",
+      "rect": [
+        890,
+        1120,
+        420,
+        280
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Communications",
+      "rect": [
+        1740,
+        1110,
+        370,
+        280
+      ]
+    },
+    {
+      "id": 9,
+      "name": "Medical Annex",
+      "rect": [
+        530,
+        830,
+        260,
+        290
+      ]
+    }
+  ],
+  "corridors": [
+    {
+      "id": 0,
+      "rect": [
+        260,
+        480,
+        1670,
+        130
+      ]
+    },
+    {
+      "id": 1,
+      "rect": [
+        260,
+        980,
+        1670,
+        130
+      ]
+    },
+    {
+      "id": 2,
+      "rect": [
+        260,
+        350,
+        130,
+        880
+      ]
+    },
+    {
+      "id": 3,
+      "rect": [
+        1810,
+        350,
+        130,
+        880
+      ]
+    },
+    {
+      "id": 4,
+      "rect": [
+        1035,
+        350,
+        130,
+        870
+      ]
+    },
+    {
+      "id": 5,
+      "rect": [
+        350,
+        700,
+        600,
+        130
+      ]
+    },
+    {
+      "id": 6,
+      "rect": [
+        1250,
+        700,
+        600,
+        130
+      ]
+    },
+    {
+      "id": 7,
+      "rect": [
+        620,
+        720,
+        130,
+        230
+      ]
+    }
+  ],
+  "walkables": [
+    [
+      870,
+      580,
+      460,
+      340
+    ],
+    [
+      90,
+      110,
+      370,
+      330
+    ],
+    [
+      890,
+      100,
+      420,
+      310
+    ],
+    [
+      1740,
+      110,
+      370,
+      330
+    ],
+    [
+      90,
+      610,
+      370,
+      310
+    ],
+    [
+      1740,
+      610,
+      370,
+      310
+    ],
+    [
+      90,
+      1110,
+      370,
+      280
+    ],
+    [
+      890,
+      1120,
+      420,
+      280
+    ],
+    [
+      1740,
+      1110,
+      370,
+      280
+    ],
+    [
+      530,
+      830,
+      260,
+      290
+    ],
+    [
+      260,
+      480,
+      1670,
+      130
+    ],
+    [
+      260,
+      980,
+      1670,
+      130
+    ],
+    [
+      260,
+      350,
+      130,
+      880
+    ],
+    [
+      1810,
+      350,
+      130,
+      880
+    ],
+    [
+      1035,
+      350,
+      130,
+      870
+    ],
+    [
+      350,
+      700,
+      600,
+      130
+    ],
+    [
+      1250,
+      700,
+      600,
+      130
+    ],
+    [
+      620,
+      720,
+      130,
+      230
+    ]
+  ],
+  "stations": [
+    {
+      "id": 0,
+      "kind": 0,
+      "name": "Power Routing",
+      "room": "Gravity Nexus",
+      "position": [
+        955,
+        780
+      ]
+    },
+    {
+      "id": 1,
+      "kind": 1,
+      "name": "Spectral Alignment",
+      "room": "Gravity Nexus",
+      "position": [
+        1245,
+        780
+      ]
+    },
+    {
+      "id": 2,
+      "kind": 2,
+      "name": "Reactor Stabilization",
+      "room": "Cryogenic Vault",
+      "position": [
+        175,
+        305
+      ]
+    },
+    {
+      "id": 3,
+      "kind": 3,
+      "name": "Sample Analysis",
+      "room": "Cryogenic Vault",
+      "position": [
+        375,
+        305
+      ]
+    },
+    {
+      "id": 4,
+      "kind": 4,
+      "name": "Data Reconstruction",
+      "room": "Experimental Lab",
+      "position": [
+        975,
+        285
+      ]
+    },
+    {
+      "id": 5,
+      "kind": 5,
+      "name": "Cargo Sorting",
+      "room": "Experimental Lab",
+      "position": [
+        1225,
+        285
+      ]
+    },
+    {
+      "id": 6,
+      "kind": 6,
+      "name": "Coolant Repair",
+      "room": "Observation",
+      "position": [
+        1825,
+        305
+      ]
+    },
+    {
+      "id": 7,
+      "kind": 7,
+      "name": "Oxygen Restoration",
+      "room": "Observation",
+      "position": [
+        2025,
+        305
+      ]
+    },
+    {
+      "id": 8,
+      "kind": 8,
+      "name": "Navigation Calibration",
+      "room": "Engineering",
+      "position": [
+        175,
+        795
+      ]
+    },
+    {
+      "id": 9,
+      "kind": 9,
+      "name": "Satellite Tracking",
+      "room": "Engineering",
+      "position": [
+        375,
+        795
+      ]
+    },
+    {
+      "id": 10,
+      "kind": 10,
+      "name": "Ventilation Service",
+      "room": "Security",
+      "position": [
+        1825,
+        795
+      ]
+    },
+    {
+      "id": 11,
+      "kind": 11,
+      "name": "Machinery Reboot",
+      "room": "Security",
+      "position": [
+        2025,
+        795
+      ]
+    },
+    {
+      "id": 12,
+      "kind": 12,
+      "name": "Communications Decode",
+      "room": "Emergency Control",
+      "position": [
+        175,
+        1280
+      ]
+    },
+    {
+      "id": 13,
+      "kind": 13,
+      "name": "Battery Equalization",
+      "room": "Emergency Control",
+      "position": [
+        375,
+        1280
+      ]
+    },
+    {
+      "id": 14,
+      "kind": 14,
+      "name": "Gravity Calibration",
+      "room": "Dark Matter Lab",
+      "position": [
+        975,
+        1290
+      ]
+    },
+    {
+      "id": 15,
+      "kind": 15,
+      "name": "Crystal Resonance",
+      "room": "Dark Matter Lab",
+      "position": [
+        1225,
+        1290
+      ]
+    },
+    {
+      "id": 16,
+      "kind": 16,
+      "name": "Fuel Transfer",
+      "room": "Communications",
+      "position": [
+        1825,
+        1280
+      ]
+    },
+    {
+      "id": 17,
+      "kind": 17,
+      "name": "Hydroponic Care",
+      "room": "Communications",
+      "position": [
+        2025,
+        1280
+      ]
+    },
+    {
+      "id": 18,
+      "kind": 18,
+      "name": "Pressure Seal",
+      "room": "Medical Annex",
+      "position": [
+        615,
+        1005
+      ]
+    },
+    {
+      "id": 19,
+      "kind": 19,
+      "name": "Drone Diagnostics",
+      "room": "Medical Annex",
+      "position": [
+        705,
+        1005
+      ]
+    }
+  ],
+  "spawns": [
+    [
+      1044,
+      722
+    ],
+    [
+      1072,
+      722
+    ],
+    [
+      1100,
+      722
+    ],
+    [
+      1128,
+      722
+    ],
+    [
+      1156,
+      722
+    ],
+    [
+      1044,
+      750
+    ],
+    [
+      1072,
+      750
+    ],
+    [
+      1100,
+      750
+    ],
+    [
+      1128,
+      750
+    ],
+    [
+      1156,
+      750
+    ],
+    [
+      1044,
+      778
+    ],
+    [
+      1072,
+      778
+    ],
+    [
+      1100,
+      778
+    ],
+    [
+      1128,
+      778
+    ],
+    [
+      1156,
+      778
+    ]
+  ],
+  "emergency": [
+    1100,
+    750
+  ],
+  "doors": [
+    {
+      "id": 0,
+      "position": [
+        1100,
+        908
+      ]
+    },
+    {
+      "id": 1,
+      "position": [
+        275,
+        428
+      ]
+    },
+    {
+      "id": 2,
+      "position": [
+        1100,
+        398
+      ]
+    },
+    {
+      "id": 3,
+      "position": [
+        1925,
+        428
+      ]
+    },
+    {
+      "id": 4,
+      "position": [
+        275,
+        908
+      ]
+    }
+  ],
+  "vents": [
+    {
+      "id": 0,
+      "position": [
+        925,
+        865
+      ],
+      "links": [
+        1,
+        3
+      ]
+    },
+    {
+      "id": 1,
+      "position": [
+        1795,
+        385
+      ],
+      "links": [
+        2,
+        0
+      ]
+    },
+    {
+      "id": 2,
+      "position": [
+        145,
+        1335
+      ],
+      "links": [
+        3,
+        1
+      ]
+    },
+    {
+      "id": 3,
+      "position": [
+        585,
+        1065
+      ],
+      "links": [
+        0,
+        2
+      ]
+    }
+  ],
+  "sabotages": [
+    {
+      "kind": "reactor",
+      "position": [
+        175,
+        305
+      ]
+    },
+    {
+      "kind": "oxygen",
+      "position": [
+        2025,
+        305
+      ]
+    },
+    {
+      "kind": "lights",
+      "position": [
+        955,
+        780
+      ]
+    },
+    {
+      "kind": "communications",
+      "position": [
+        175,
+        1280
+      ]
+    }
+  ],
+  "hazard": "gravity-shear"
+}

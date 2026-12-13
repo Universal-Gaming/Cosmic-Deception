@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "maps": [
+    {
+      "id": 0,
+      "name": "Nebula Vanguard",
+      "scene": "maps/nebula-vanguard.oscn",
+      "geometry": "maps/nebula-vanguard.json",
+      "loading_art": "assets/backgrounds/nebula-vanguard.svg"
+    },
+    {
+      "id": 1,
+      "name": "Lunar Outpost 7",
+      "scene": "maps/lunar-outpost-7.oscn",
+      "geometry": "maps/lunar-outpost-7.json",
+      "loading_art": "assets/backgrounds/lunar-outpost-7.svg"
+    },
+    {
+      "id": 2,
+      "name": "Blackstar Station",
+      "scene": "maps/blackstar-station.oscn",
+      "geometry": "maps/blackstar-station.json",
+      "loading_art": "assets/backgrounds/blackstar-station.svg"
+    },
+    {
+      "id": 3,
+      "name": "Crimson Colony",
+      "scene": "maps/crimson-colony.oscn",
+      "geometry": "maps/crimson-colony.json",
+      "loading_art": "assets/backgrounds/crimson-colony.svg"
+    }
+  ]
+}

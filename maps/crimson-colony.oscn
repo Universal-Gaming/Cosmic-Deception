@@ -1,0 +1,3009 @@
+[orb_scene load_steps=85 format=3]
+
+[sub_resource type="RectangleShape2D" id="Wall0"]
+size = Vector2(428, 8)
+
+[sub_resource type="RectangleShape2D" id="Wall1"]
+size = Vector2(368, 8)
+
+[sub_resource type="RectangleShape2D" id="Wall2"]
+size = Vector2(368, 8)
+
+[sub_resource type="RectangleShape2D" id="Wall3"]
+size = Vector2(348, 8)
+
+[sub_resource type="RectangleShape2D" id="Wall4"]
+size = Vector2(123, 8)
+
+[sub_resource type="RectangleShape2D" id="Wall5"]
+size = Vector2(188, 8)
+
+[sub_resource type="RectangleShape2D" id="Wall6"]
+size = Vector2(118, 8)
+
+[sub_resource type="RectangleShape2D" id="Wall7"]
+size = Vector2(118, 8)
+
+[sub_resource type="RectangleShape2D" id="Wall8"]
+size = Vector2(113, 8)
+
+[sub_resource type="RectangleShape2D" id="Wall9"]
+size = Vector2(108, 8)
+
+[sub_resource type="RectangleShape2D" id="Wall10"]
+size = Vector2(138, 8)
+
+[sub_resource type="RectangleShape2D" id="Wall11"]
+size = Vector2(78, 8)
+
+[sub_resource type="RectangleShape2D" id="Wall12"]
+size = Vector2(148, 8)
+
+[sub_resource type="RectangleShape2D" id="Wall13"]
+size = Vector2(408, 8)
+
+[sub_resource type="RectangleShape2D" id="Wall14"]
+size = Vector2(113, 8)
+
+[sub_resource type="RectangleShape2D" id="Wall15"]
+size = Vector2(183, 8)
+
+[sub_resource type="RectangleShape2D" id="Wall16"]
+size = Vector2(378, 8)
+
+[sub_resource type="RectangleShape2D" id="Wall17"]
+size = Vector2(188, 8)
+
+[sub_resource type="RectangleShape2D" id="Wall18"]
+size = Vector2(533, 8)
+
+[sub_resource type="RectangleShape2D" id="Wall19"]
+size = Vector2(543, 8)
+
+[sub_resource type="RectangleShape2D" id="Wall20"]
+size = Vector2(148, 8)
+
+[sub_resource type="RectangleShape2D" id="Wall21"]
+size = Vector2(163, 8)
+
+[sub_resource type="RectangleShape2D" id="Wall22"]
+size = Vector2(163, 8)
+
+[sub_resource type="RectangleShape2D" id="Wall23"]
+size = Vector2(378, 8)
+
+[sub_resource type="RectangleShape2D" id="Wall24"]
+size = Vector2(388, 8)
+
+[sub_resource type="RectangleShape2D" id="Wall25"]
+size = Vector2(378, 8)
+
+[sub_resource type="RectangleShape2D" id="Wall26"]
+size = Vector2(388, 8)
+
+[sub_resource type="RectangleShape2D" id="Wall27"]
+size = Vector2(163, 8)
+
+[sub_resource type="RectangleShape2D" id="Wall28"]
+size = Vector2(163, 8)
+
+[sub_resource type="RectangleShape2D" id="Wall29"]
+size = Vector2(188, 8)
+
+[sub_resource type="RectangleShape2D" id="Wall30"]
+size = Vector2(118, 8)
+
+[sub_resource type="RectangleShape2D" id="Wall31"]
+size = Vector2(148, 8)
+
+[sub_resource type="RectangleShape2D" id="Wall32"]
+size = Vector2(148, 8)
+
+[sub_resource type="RectangleShape2D" id="Wall33"]
+size = Vector2(643, 8)
+
+[sub_resource type="RectangleShape2D" id="Wall34"]
+size = Vector2(683, 8)
+
+[sub_resource type="RectangleShape2D" id="Wall35"]
+size = Vector2(188, 8)
+
+[sub_resource type="RectangleShape2D" id="Wall36"]
+size = Vector2(318, 8)
+
+[sub_resource type="RectangleShape2D" id="Wall37"]
+size = Vector2(318, 8)
+
+[sub_resource type="RectangleShape2D" id="Wall38"]
+size = Vector2(148, 8)
+
+[sub_resource type="RectangleShape2D" id="Wall39"]
+size = Vector2(488, 8)
+
+[sub_resource type="RectangleShape2D" id="Wall40"]
+size = Vector2(448, 8)
+
+[sub_resource type="RectangleShape2D" id="Wall41"]
+size = Vector2(488, 8)
+
+[sub_resource type="RectangleShape2D" id="Wall42"]
+size = Vector2(8, 358)
+
+[sub_resource type="RectangleShape2D" id="Wall43"]
+size = Vector2(8, 348)
+
+[sub_resource type="RectangleShape2D" id="Wall44"]
+size = Vector2(8, 288)
+
+[sub_resource type="RectangleShape2D" id="Wall45"]
+size = Vector2(8, 158)
+
+[sub_resource type="RectangleShape2D" id="Wall46"]
+size = Vector2(8, 178)
+
+[sub_resource type="RectangleShape2D" id="Wall47"]
+size = Vector2(8, 28)
+
+[sub_resource type="RectangleShape2D" id="Wall48"]
+size = Vector2(8, 48)
+
+[sub_resource type="RectangleShape2D" id="Wall49"]
+size = Vector2(8, 358)
+
+[sub_resource type="RectangleShape2D" id="Wall50"]
+size = Vector2(8, 118)
+
+[sub_resource type="RectangleShape2D" id="Wall51"]
+size = Vector2(8, 108)
+
+[sub_resource type="RectangleShape2D" id="Wall52"]
+size = Vector2(8, 288)
+
+[sub_resource type="RectangleShape2D" id="Wall53"]
+size = Vector2(8, 338)
+
+[sub_resource type="RectangleShape2D" id="Wall54"]
+size = Vector2(8, 28)
+
+[sub_resource type="RectangleShape2D" id="Wall55"]
+size = Vector2(8, 108)
+
+[sub_resource type="RectangleShape2D" id="Wall56"]
+size = Vector2(8, 88)
+
+[sub_resource type="RectangleShape2D" id="Wall57"]
+size = Vector2(8, 288)
+
+[sub_resource type="RectangleShape2D" id="Wall58"]
+size = Vector2(8, 28)
+
+[sub_resource type="RectangleShape2D" id="Wall59"]
+size = Vector2(8, 28)
+
+[sub_resource type="RectangleShape2D" id="Wall60"]
+size = Vector2(8, 18)
+
+[sub_resource type="RectangleShape2D" id="Wall61"]
+size = Vector2(8, 68)
+
+[sub_resource type="RectangleShape2D" id="Wall62"]
+size = Vector2(8, 258)
+
+[sub_resource type="RectangleShape2D" id="Wall63"]
+size = Vector2(8, 108)
+
+[sub_resource type="RectangleShape2D" id="Wall64"]
+size = Vector2(8, 18)
+
+[sub_resource type="RectangleShape2D" id="Wall65"]
+size = Vector2(8, 68)
+
+[sub_resource type="RectangleShape2D" id="Wall66"]
+size = Vector2(8, 358)
+
+[sub_resource type="RectangleShape2D" id="Wall67"]
+size = Vector2(8, 108)
+
+[sub_resource type="RectangleShape2D" id="Wall68"]
+size = Vector2(8, 88)
+
+[sub_resource type="RectangleShape2D" id="Wall69"]
+size = Vector2(8, 288)
+
+[sub_resource type="RectangleShape2D" id="Wall70"]
+size = Vector2(8, 28)
+
+[sub_resource type="RectangleShape2D" id="Wall71"]
+size = Vector2(8, 28)
+
+[sub_resource type="RectangleShape2D" id="Wall72"]
+size = Vector2(8, 358)
+
+[sub_resource type="RectangleShape2D" id="Wall73"]
+size = Vector2(8, 288)
+
+[sub_resource type="RectangleShape2D" id="Wall74"]
+size = Vector2(8, 118)
+
+[sub_resource type="RectangleShape2D" id="Wall75"]
+size = Vector2(8, 108)
+
+[sub_resource type="RectangleShape2D" id="Wall76"]
+size = Vector2(8, 338)
+
+[sub_resource type="RectangleShape2D" id="Wall77"]
+size = Vector2(8, 28)
+
+[sub_resource type="RectangleShape2D" id="Wall78"]
+size = Vector2(8, 48)
+
+[sub_resource type="RectangleShape2D" id="Wall79"]
+size = Vector2(8, 158)
+
+[sub_resource type="RectangleShape2D" id="Wall80"]
+size = Vector2(8, 178)
+
+[sub_resource type="RectangleShape2D" id="Wall81"]
+size = Vector2(8, 338)
+
+[sub_resource type="RectangleShape2D" id="Wall82"]
+size = Vector2(8, 348)
+
+[sub_resource type="RectangleShape2D" id="Wall83"]
+size = Vector2(8, 288)
+
+[node name="CrimsonColony" type="Entity2D"]
+metadata/map_name = "Crimson Colony"
+metadata/map_id = 3
+metadata/bounds = Rect2(0, 0, 2200, 1500)
+metadata/spawn = Vector2(1100, 750)
+metadata/emergency_position = Vector2(1100, 750)
+
+[node name="Walkables" type="Entity2D" parent="."]
+
+[node name="Corridor00" type="Polygon2D" parent="Walkables"]
+position = Vector2(270, 470)
+polygon = PackedVector2Array(0, 0, 1660, 0, 1660, 130, 0, 130)
+color = Color(0.188235, 0.129412, 0.196078, 1)
+metadata/walkable = true
+metadata/rect = Rect2(0, 0, 1660, 130)
+
+[node name="Corridor01" type="Polygon2D" parent="Walkables"]
+position = Vector2(270, 980)
+polygon = PackedVector2Array(0, 0, 1660, 0, 1660, 130, 0, 130)
+color = Color(0.188235, 0.129412, 0.196078, 1)
+metadata/walkable = true
+metadata/rect = Rect2(0, 0, 1660, 130)
+
+[node name="Corridor02" type="Polygon2D" parent="Walkables"]
+position = Vector2(1035, 370)
+polygon = PackedVector2Array(0, 0, 130, 0, 130, 850, 0, 850)
+color = Color(0.188235, 0.129412, 0.196078, 1)
+metadata/walkable = true
+metadata/rect = Rect2(0, 0, 130, 850)
+
+[node name="Corridor03" type="Polygon2D" parent="Walkables"]
+position = Vector2(270, 370)
+polygon = PackedVector2Array(0, 0, 130, 0, 130, 870, 0, 870)
+color = Color(0.188235, 0.129412, 0.196078, 1)
+metadata/walkable = true
+metadata/rect = Rect2(0, 0, 130, 870)
+
+[node name="Corridor04" type="Polygon2D" parent="Walkables"]
+position = Vector2(1840, 370)
+polygon = PackedVector2Array(0, 0, 130, 0, 130, 870, 0, 870)
+color = Color(0.188235, 0.129412, 0.196078, 1)
+metadata/walkable = true
+metadata/rect = Rect2(0, 0, 130, 870)
+
+[node name="Corridor05" type="Polygon2D" parent="Walkables"]
+position = Vector2(800, 370)
+polygon = PackedVector2Array(0, 0, 130, 0, 130, 180, 0, 180)
+color = Color(0.188235, 0.129412, 0.196078, 1)
+metadata/walkable = true
+metadata/rect = Rect2(0, 0, 130, 180)
+
+[node name="Corridor06" type="Polygon2D" parent="Walkables"]
+position = Vector2(1340, 370)
+polygon = PackedVector2Array(0, 0, 130, 0, 130, 180, 0, 180)
+color = Color(0.188235, 0.129412, 0.196078, 1)
+metadata/walkable = true
+metadata/rect = Rect2(0, 0, 130, 180)
+
+[node name="Corridor07" type="Polygon2D" parent="Walkables"]
+position = Vector2(440, 710)
+polygon = PackedVector2Array(0, 0, 510, 0, 510, 130, 0, 130)
+color = Color(0.188235, 0.129412, 0.196078, 1)
+metadata/walkable = true
+metadata/rect = Rect2(0, 0, 510, 130)
+
+[node name="Corridor08" type="Polygon2D" parent="Walkables"]
+position = Vector2(1250, 710)
+polygon = PackedVector2Array(0, 0, 520, 0, 520, 130, 0, 130)
+color = Color(0.188235, 0.129412, 0.196078, 1)
+metadata/walkable = true
+metadata/rect = Rect2(0, 0, 520, 130)
+
+[node name="Room00" type="Polygon2D" parent="Walkables"]
+position = Vector2(90, 100)
+polygon = PackedVector2Array(0, 0, 420, 0, 420, 350, 0, 350)
+color = Color(0.188235, 0.129412, 0.196078, 1)
+metadata/walkable = true
+metadata/rect = Rect2(0, 0, 420, 350)
+
+metadata/room_name = "Refinery"
+
+[node name="Inset" type="Polygon2D" parent="Walkables/Room00"]
+polygon = PackedVector2Array(12, 12, 408, 12, 408, 338, 12, 338)
+color = Color(0.141176, 0.188235, 0.290196, 0.8)
+
+[node name="Accent" type="Line2D" parent="Walkables/Room00"]
+points = PackedVector2Array(28, 26, 392, 26)
+width = 3.0
+default_color = Color(1, 0.584314, 0.403922, 0.8)
+
+[node name="RoomName" type="Label" parent="Walkables/Room00"]
+offset_left = 25.0
+offset_top = 38.0
+offset_right = 400.0
+offset_bottom = 80.0
+theme_override_colors/font_color = Color(0.713725, 0.796078, 0.878431, 1)
+theme_override_font_sizes/font_size = 22
+text = "REFINERY"
+mouse_filter = 2
+
+[node name="FloorSeam1" type="Line2D" parent="Walkables/Room00"]
+points = PackedVector2Array(16, 60, 404, 60)
+width = 1.0
+default_color = Color(0.443137, 0.509804, 0.627451, 0.12)
+
+[node name="FloorSeam2" type="Line2D" parent="Walkables/Room00"]
+points = PackedVector2Array(16, 120, 404, 120)
+width = 1.0
+default_color = Color(0.443137, 0.509804, 0.627451, 0.12)
+
+[node name="FloorSeam3" type="Line2D" parent="Walkables/Room00"]
+points = PackedVector2Array(16, 180, 404, 180)
+width = 1.0
+default_color = Color(0.443137, 0.509804, 0.627451, 0.12)
+
+[node name="FloorSeam4" type="Line2D" parent="Walkables/Room00"]
+points = PackedVector2Array(16, 240, 404, 240)
+width = 1.0
+default_color = Color(0.443137, 0.509804, 0.627451, 0.12)
+
+[node name="Equipment0" type="Polygon2D" parent="Walkables/Room00"]
+position = Vector2(50, 308)
+polygon = PackedVector2Array(-22, -12, 22, -12, 26, 12, -26, 12)
+color = Color(0.0627451, 0.101961, 0.188235, 1)
+
+[node name="Status" type="Line2D" parent="Walkables/Room00/Equipment0"]
+points = PackedVector2Array(-12, 0, 12, 0)
+width = 3.0
+default_color = Color(1, 0.584314, 0.403922, 0.6)
+
+[node name="Equipment1" type="Polygon2D" parent="Walkables/Room00"]
+position = Vector2(210, 308)
+polygon = PackedVector2Array(-22, -12, 22, -12, 26, 12, -26, 12)
+color = Color(0.0627451, 0.101961, 0.188235, 1)
+
+[node name="Status" type="Line2D" parent="Walkables/Room00/Equipment1"]
+points = PackedVector2Array(-12, 0, 12, 0)
+width = 3.0
+default_color = Color(1, 0.584314, 0.403922, 0.6)
+
+[node name="Equipment2" type="Polygon2D" parent="Walkables/Room00"]
+position = Vector2(370, 308)
+polygon = PackedVector2Array(-22, -12, 22, -12, 26, 12, -26, 12)
+color = Color(0.0627451, 0.101961, 0.188235, 1)
+
+[node name="Status" type="Line2D" parent="Walkables/Room00/Equipment2"]
+points = PackedVector2Array(-12, 0, 12, 0)
+width = 3.0
+default_color = Color(1, 0.584314, 0.403922, 0.6)
+
+[node name="Room01" type="Polygon2D" parent="Walkables"]
+position = Vector2(690, 120)
+polygon = PackedVector2Array(0, 0, 360, 0, 360, 330, 0, 330)
+color = Color(0.188235, 0.129412, 0.196078, 1)
+metadata/walkable = true
+metadata/rect = Rect2(0, 0, 360, 330)
+
+metadata/room_name = "Power Generation"
+
+[node name="Inset" type="Polygon2D" parent="Walkables/Room01"]
+polygon = PackedVector2Array(12, 12, 348, 12, 348, 318, 12, 318)
+color = Color(0.141176, 0.188235, 0.290196, 0.8)
+
+[node name="Accent" type="Line2D" parent="Walkables/Room01"]
+points = PackedVector2Array(28, 26, 332, 26)
+width = 3.0
+default_color = Color(1, 0.584314, 0.403922, 0.8)
+
+[node name="RoomName" type="Label" parent="Walkables/Room01"]
+offset_left = 25.0
+offset_top = 38.0
+offset_right = 340.0
+offset_bottom = 80.0
+theme_override_colors/font_color = Color(0.713725, 0.796078, 0.878431, 1)
+theme_override_font_sizes/font_size = 22
+text = "POWER GENERATION"
+mouse_filter = 2
+
+[node name="FloorSeam1" type="Line2D" parent="Walkables/Room01"]
+points = PackedVector2Array(16, 60, 344, 60)
+width = 1.0
+default_color = Color(0.443137, 0.509804, 0.627451, 0.12)
+
+[node name="FloorSeam2" type="Line2D" parent="Walkables/Room01"]
+points = PackedVector2Array(16, 120, 344, 120)
+width = 1.0
+default_color = Color(0.443137, 0.509804, 0.627451, 0.12)
+
+[node name="FloorSeam3" type="Line2D" parent="Walkables/Room01"]
+points = PackedVector2Array(16, 180, 344, 180)
+width = 1.0
+default_color = Color(0.443137, 0.509804, 0.627451, 0.12)
+
+[node name="FloorSeam4" type="Line2D" parent="Walkables/Room01"]
+points = PackedVector2Array(16, 240, 344, 240)
+width = 1.0
+default_color = Color(0.443137, 0.509804, 0.627451, 0.12)
+
+[node name="Equipment0" type="Polygon2D" parent="Walkables/Room01"]
+position = Vector2(50, 288)
+polygon = PackedVector2Array(-22, -12, 22, -12, 26, 12, -26, 12)
+color = Color(0.0627451, 0.101961, 0.188235, 1)
+
+[node name="Status" type="Line2D" parent="Walkables/Room01/Equipment0"]
+points = PackedVector2Array(-12, 0, 12, 0)
+width = 3.0
+default_color = Color(1, 0.584314, 0.403922, 0.6)
+
+[node name="Equipment1" type="Polygon2D" parent="Walkables/Room01"]
+position = Vector2(180, 288)
+polygon = PackedVector2Array(-22, -12, 22, -12, 26, 12, -26, 12)
+color = Color(0.0627451, 0.101961, 0.188235, 1)
+
+[node name="Status" type="Line2D" parent="Walkables/Room01/Equipment1"]
+points = PackedVector2Array(-12, 0, 12, 0)
+width = 3.0
+default_color = Color(1, 0.584314, 0.403922, 0.6)
+
+[node name="Equipment2" type="Polygon2D" parent="Walkables/Room01"]
+position = Vector2(310, 288)
+polygon = PackedVector2Array(-22, -12, 22, -12, 26, 12, -26, 12)
+color = Color(0.0627451, 0.101961, 0.188235, 1)
+
+[node name="Status" type="Line2D" parent="Walkables/Room01/Equipment2"]
+points = PackedVector2Array(-12, 0, 12, 0)
+width = 3.0
+default_color = Color(1, 0.584314, 0.403922, 0.6)
+
+[node name="Room02" type="Polygon2D" parent="Walkables"]
+position = Vector2(1240, 100)
+polygon = PackedVector2Array(0, 0, 360, 0, 360, 350, 0, 350)
+color = Color(0.188235, 0.129412, 0.196078, 1)
+metadata/walkable = true
+metadata/rect = Rect2(0, 0, 360, 350)
+
+metadata/room_name = "Research"
+
+[node name="Inset" type="Polygon2D" parent="Walkables/Room02"]
+polygon = PackedVector2Array(12, 12, 348, 12, 348, 338, 12, 338)
+color = Color(0.141176, 0.188235, 0.290196, 0.8)
+
+[node name="Accent" type="Line2D" parent="Walkables/Room02"]
+points = PackedVector2Array(28, 26, 332, 26)
+width = 3.0
+default_color = Color(1, 0.584314, 0.403922, 0.8)
+
+[node name="RoomName" type="Label" parent="Walkables/Room02"]
+offset_left = 25.0
+offset_top = 38.0
+offset_right = 340.0
+offset_bottom = 80.0
+theme_override_colors/font_color = Color(0.713725, 0.796078, 0.878431, 1)
+theme_override_font_sizes/font_size = 22
+text = "RESEARCH"
+mouse_filter = 2
+
+[node name="FloorSeam1" type="Line2D" parent="Walkables/Room02"]
+points = PackedVector2Array(16, 60, 344, 60)
+width = 1.0
+default_color = Color(0.443137, 0.509804, 0.627451, 0.12)
+
+[node name="FloorSeam2" type="Line2D" parent="Walkables/Room02"]
+points = PackedVector2Array(16, 120, 344, 120)
+width = 1.0
+default_color = Color(0.443137, 0.509804, 0.627451, 0.12)
+
+[node name="FloorSeam3" type="Line2D" parent="Walkables/Room02"]
+points = PackedVector2Array(16, 180, 344, 180)
+width = 1.0
+default_color = Color(0.443137, 0.509804, 0.627451, 0.12)
+
+[node name="FloorSeam4" type="Line2D" parent="Walkables/Room02"]
+points = PackedVector2Array(16, 240, 344, 240)
+width = 1.0
+default_color = Color(0.443137, 0.509804, 0.627451, 0.12)
+
+[node name="Equipment0" type="Polygon2D" parent="Walkables/Room02"]
+position = Vector2(50, 308)
+polygon = PackedVector2Array(-22, -12, 22, -12, 26, 12, -26, 12)
+color = Color(0.0627451, 0.101961, 0.188235, 1)
+
+[node name="Status" type="Line2D" parent="Walkables/Room02/Equipment0"]
+points = PackedVector2Array(-12, 0, 12, 0)
+width = 3.0
+default_color = Color(1, 0.584314, 0.403922, 0.6)
+
+[node name="Equipment1" type="Polygon2D" parent="Walkables/Room02"]
+position = Vector2(180, 308)
+polygon = PackedVector2Array(-22, -12, 22, -12, 26, 12, -26, 12)
+color = Color(0.0627451, 0.101961, 0.188235, 1)
+
+[node name="Status" type="Line2D" parent="Walkables/Room02/Equipment1"]
+points = PackedVector2Array(-12, 0, 12, 0)
+width = 3.0
+default_color = Color(1, 0.584314, 0.403922, 0.6)
+
+[node name="Equipment2" type="Polygon2D" parent="Walkables/Room02"]
+position = Vector2(310, 308)
+polygon = PackedVector2Array(-22, -12, 22, -12, 26, 12, -26, 12)
+color = Color(0.0627451, 0.101961, 0.188235, 1)
+
+[node name="Status" type="Line2D" parent="Walkables/Room02/Equipment2"]
+points = PackedVector2Array(-12, 0, 12, 0)
+width = 3.0
+default_color = Color(1, 0.584314, 0.403922, 0.6)
+
+[node name="Room03" type="Polygon2D" parent="Walkables"]
+position = Vector2(1770, 120)
+polygon = PackedVector2Array(0, 0, 340, 0, 340, 330, 0, 330)
+color = Color(0.188235, 0.129412, 0.196078, 1)
+metadata/walkable = true
+metadata/rect = Rect2(0, 0, 340, 330)
+
+metadata/room_name = "Communications"
+
+[node name="Inset" type="Polygon2D" parent="Walkables/Room03"]
+polygon = PackedVector2Array(12, 12, 328, 12, 328, 318, 12, 318)
+color = Color(0.141176, 0.188235, 0.290196, 0.8)
+
+[node name="Accent" type="Line2D" parent="Walkables/Room03"]
+points = PackedVector2Array(28, 26, 312, 26)
+width = 3.0
+default_color = Color(1, 0.584314, 0.403922, 0.8)
+
+[node name="RoomName" type="Label" parent="Walkables/Room03"]
+offset_left = 25.0
+offset_top = 38.0
+offset_right = 320.0
+offset_bottom = 80.0
+theme_override_colors/font_color = Color(0.713725, 0.796078, 0.878431, 1)
+theme_override_font_sizes/font_size = 22
+text = "COMMUNICATIONS"
+mouse_filter = 2
+
+[node name="FloorSeam1" type="Line2D" parent="Walkables/Room03"]
+points = PackedVector2Array(16, 60, 324, 60)
+width = 1.0
+default_color = Color(0.443137, 0.509804, 0.627451, 0.12)
+
+[node name="FloorSeam2" type="Line2D" parent="Walkables/Room03"]
+points = PackedVector2Array(16, 120, 324, 120)
+width = 1.0
+default_color = Color(0.443137, 0.509804, 0.627451, 0.12)
+
+[node name="FloorSeam3" type="Line2D" parent="Walkables/Room03"]
+points = PackedVector2Array(16, 180, 324, 180)
+width = 1.0
+default_color = Color(0.443137, 0.509804, 0.627451, 0.12)
+
+[node name="FloorSeam4" type="Line2D" parent="Walkables/Room03"]
+points = PackedVector2Array(16, 240, 324, 240)
+width = 1.0
+default_color = Color(0.443137, 0.509804, 0.627451, 0.12)
+
+[node name="Equipment0" type="Polygon2D" parent="Walkables/Room03"]
+position = Vector2(50, 288)
+polygon = PackedVector2Array(-22, -12, 22, -12, 26, 12, -26, 12)
+color = Color(0.0627451, 0.101961, 0.188235, 1)
+
+[node name="Status" type="Line2D" parent="Walkables/Room03/Equipment0"]
+points = PackedVector2Array(-12, 0, 12, 0)
+width = 3.0
+default_color = Color(1, 0.584314, 0.403922, 0.6)
+
+[node name="Equipment1" type="Polygon2D" parent="Walkables/Room03"]
+position = Vector2(170, 288)
+polygon = PackedVector2Array(-22, -12, 22, -12, 26, 12, -26, 12)
+color = Color(0.0627451, 0.101961, 0.188235, 1)
+
+[node name="Status" type="Line2D" parent="Walkables/Room03/Equipment1"]
+points = PackedVector2Array(-12, 0, 12, 0)
+width = 3.0
+default_color = Color(1, 0.584314, 0.403922, 0.6)
+
+[node name="Equipment2" type="Polygon2D" parent="Walkables/Room03"]
+position = Vector2(290, 288)
+polygon = PackedVector2Array(-22, -12, 22, -12, 26, 12, -26, 12)
+color = Color(0.0627451, 0.101961, 0.188235, 1)
+
+[node name="Status" type="Line2D" parent="Walkables/Room03/Equipment2"]
+points = PackedVector2Array(-12, 0, 12, 0)
+width = 3.0
+default_color = Color(1, 0.584314, 0.403922, 0.6)
+
+[node name="Room04" type="Polygon2D" parent="Walkables"]
+position = Vector2(90, 600)
+polygon = PackedVector2Array(0, 0, 420, 0, 420, 340, 0, 340)
+color = Color(0.188235, 0.129412, 0.196078, 1)
+metadata/walkable = true
+metadata/rect = Rect2(0, 0, 420, 340)
+
+metadata/room_name = "Mining Shafts"
+
+[node name="Inset" type="Polygon2D" parent="Walkables/Room04"]
+polygon = PackedVector2Array(12, 12, 408, 12, 408, 328, 12, 328)
+color = Color(0.141176, 0.188235, 0.290196, 0.8)
+
+[node name="Accent" type="Line2D" parent="Walkables/Room04"]
+points = PackedVector2Array(28, 26, 392, 26)
+width = 3.0
+default_color = Color(1, 0.584314, 0.403922, 0.8)
+
+[node name="RoomName" type="Label" parent="Walkables/Room04"]
+offset_left = 25.0
+offset_top = 38.0
+offset_right = 400.0
+offset_bottom = 80.0
+theme_override_colors/font_color = Color(0.713725, 0.796078, 0.878431, 1)
+theme_override_font_sizes/font_size = 22
+text = "MINING SHAFTS"
+mouse_filter = 2
+
+[node name="FloorSeam1" type="Line2D" parent="Walkables/Room04"]
+points = PackedVector2Array(16, 60, 404, 60)
+width = 1.0
+default_color = Color(0.443137, 0.509804, 0.627451, 0.12)
+
+[node name="FloorSeam2" type="Line2D" parent="Walkables/Room04"]
+points = PackedVector2Array(16, 120, 404, 120)
+width = 1.0
+default_color = Color(0.443137, 0.509804, 0.627451, 0.12)
+
+[node name="FloorSeam3" type="Line2D" parent="Walkables/Room04"]
+points = PackedVector2Array(16, 180, 404, 180)
+width = 1.0
+default_color = Color(0.443137, 0.509804, 0.627451, 0.12)
+
+[node name="FloorSeam4" type="Line2D" parent="Walkables/Room04"]
+points = PackedVector2Array(16, 240, 404, 240)
+width = 1.0
+default_color = Color(0.443137, 0.509804, 0.627451, 0.12)
+
+[node name="Equipment0" type="Polygon2D" parent="Walkables/Room04"]
+position = Vector2(50, 298)
+polygon = PackedVector2Array(-22, -12, 22, -12, 26, 12, -26, 12)
+color = Color(0.0627451, 0.101961, 0.188235, 1)
+
+[node name="Status" type="Line2D" parent="Walkables/Room04/Equipment0"]
+points = PackedVector2Array(-12, 0, 12, 0)
+width = 3.0
+default_color = Color(1, 0.584314, 0.403922, 0.6)
+
+[node name="Equipment1" type="Polygon2D" parent="Walkables/Room04"]
+position = Vector2(210, 298)
+polygon = PackedVector2Array(-22, -12, 22, -12, 26, 12, -26, 12)
+color = Color(0.0627451, 0.101961, 0.188235, 1)
+
+[node name="Status" type="Line2D" parent="Walkables/Room04/Equipment1"]
+points = PackedVector2Array(-12, 0, 12, 0)
+width = 3.0
+default_color = Color(1, 0.584314, 0.403922, 0.6)
+
+[node name="Equipment2" type="Polygon2D" parent="Walkables/Room04"]
+position = Vector2(370, 298)
+polygon = PackedVector2Array(-22, -12, 22, -12, 26, 12, -26, 12)
+color = Color(0.0627451, 0.101961, 0.188235, 1)
+
+[node name="Status" type="Line2D" parent="Walkables/Room04/Equipment2"]
+points = PackedVector2Array(-12, 0, 12, 0)
+width = 3.0
+default_color = Color(1, 0.584314, 0.403922, 0.6)
+
+[node name="Room05" type="Polygon2D" parent="Walkables"]
+position = Vector2(880, 610)
+polygon = PackedVector2Array(0, 0, 440, 0, 440, 310, 0, 310)
+color = Color(0.188235, 0.129412, 0.196078, 1)
+metadata/walkable = true
+metadata/rect = Rect2(0, 0, 440, 310)
+
+metadata/room_name = "Colony Concourse"
+
+[node name="Inset" type="Polygon2D" parent="Walkables/Room05"]
+polygon = PackedVector2Array(12, 12, 428, 12, 428, 298, 12, 298)
+color = Color(0.141176, 0.188235, 0.290196, 0.8)
+
+[node name="Accent" type="Line2D" parent="Walkables/Room05"]
+points = PackedVector2Array(28, 26, 412, 26)
+width = 3.0
+default_color = Color(1, 0.584314, 0.403922, 0.8)
+
+[node name="RoomName" type="Label" parent="Walkables/Room05"]
+offset_left = 25.0
+offset_top = 38.0
+offset_right = 420.0
+offset_bottom = 80.0
+theme_override_colors/font_color = Color(0.713725, 0.796078, 0.878431, 1)
+theme_override_font_sizes/font_size = 22
+text = "COLONY CONCOURSE"
+mouse_filter = 2
+
+[node name="FloorSeam1" type="Line2D" parent="Walkables/Room05"]
+points = PackedVector2Array(16, 60, 424, 60)
+width = 1.0
+default_color = Color(0.443137, 0.509804, 0.627451, 0.12)
+
+[node name="FloorSeam2" type="Line2D" parent="Walkables/Room05"]
+points = PackedVector2Array(16, 120, 424, 120)
+width = 1.0
+default_color = Color(0.443137, 0.509804, 0.627451, 0.12)
+
+[node name="FloorSeam3" type="Line2D" parent="Walkables/Room05"]
+points = PackedVector2Array(16, 180, 424, 180)
+width = 1.0
+default_color = Color(0.443137, 0.509804, 0.627451, 0.12)
+
+[node name="FloorSeam4" type="Line2D" parent="Walkables/Room05"]
+points = PackedVector2Array(16, 240, 424, 240)
+width = 1.0
+default_color = Color(0.443137, 0.509804, 0.627451, 0.12)
+
+[node name="Equipment0" type="Polygon2D" parent="Walkables/Room05"]
+position = Vector2(50, 268)
+polygon = PackedVector2Array(-22, -12, 22, -12, 26, 12, -26, 12)
+color = Color(0.0627451, 0.101961, 0.188235, 1)
+
+[node name="Status" type="Line2D" parent="Walkables/Room05/Equipment0"]
+points = PackedVector2Array(-12, 0, 12, 0)
+width = 3.0
+default_color = Color(1, 0.584314, 0.403922, 0.6)
+
+[node name="Equipment1" type="Polygon2D" parent="Walkables/Room05"]
+position = Vector2(220, 268)
+polygon = PackedVector2Array(-22, -12, 22, -12, 26, 12, -26, 12)
+color = Color(0.0627451, 0.101961, 0.188235, 1)
+
+[node name="Status" type="Line2D" parent="Walkables/Room05/Equipment1"]
+points = PackedVector2Array(-12, 0, 12, 0)
+width = 3.0
+default_color = Color(1, 0.584314, 0.403922, 0.6)
+
+[node name="Equipment2" type="Polygon2D" parent="Walkables/Room05"]
+position = Vector2(390, 268)
+polygon = PackedVector2Array(-22, -12, 22, -12, 26, 12, -26, 12)
+color = Color(0.0627451, 0.101961, 0.188235, 1)
+
+[node name="Status" type="Line2D" parent="Walkables/Room05/Equipment2"]
+points = PackedVector2Array(-12, 0, 12, 0)
+width = 3.0
+default_color = Color(1, 0.584314, 0.403922, 0.6)
+
+[node name="Room06" type="Polygon2D" parent="Walkables"]
+position = Vector2(1700, 600)
+polygon = PackedVector2Array(0, 0, 410, 0, 410, 340, 0, 340)
+color = Color(0.188235, 0.129412, 0.196078, 1)
+metadata/walkable = true
+metadata/rect = Rect2(0, 0, 410, 340)
+
+metadata/room_name = "Greenhouse"
+
+[node name="Inset" type="Polygon2D" parent="Walkables/Room06"]
+polygon = PackedVector2Array(12, 12, 398, 12, 398, 328, 12, 328)
+color = Color(0.141176, 0.188235, 0.290196, 0.8)
+
+[node name="Accent" type="Line2D" parent="Walkables/Room06"]
+points = PackedVector2Array(28, 26, 382, 26)
+width = 3.0
+default_color = Color(1, 0.584314, 0.403922, 0.8)
+
+[node name="RoomName" type="Label" parent="Walkables/Room06"]
+offset_left = 25.0
+offset_top = 38.0
+offset_right = 390.0
+offset_bottom = 80.0
+theme_override_colors/font_color = Color(0.713725, 0.796078, 0.878431, 1)
+theme_override_font_sizes/font_size = 22
+text = "GREENHOUSE"
+mouse_filter = 2
+
+[node name="FloorSeam1" type="Line2D" parent="Walkables/Room06"]
+points = PackedVector2Array(16, 60, 394, 60)
+width = 1.0
+default_color = Color(0.443137, 0.509804, 0.627451, 0.12)
+
+[node name="FloorSeam2" type="Line2D" parent="Walkables/Room06"]
+points = PackedVector2Array(16, 120, 394, 120)
+width = 1.0
+default_color = Color(0.443137, 0.509804, 0.627451, 0.12)
+
+[node name="FloorSeam3" type="Line2D" parent="Walkables/Room06"]
+points = PackedVector2Array(16, 180, 394, 180)
+width = 1.0
+default_color = Color(0.443137, 0.509804, 0.627451, 0.12)
+
+[node name="FloorSeam4" type="Line2D" parent="Walkables/Room06"]
+points = PackedVector2Array(16, 240, 394, 240)
+width = 1.0
+default_color = Color(0.443137, 0.509804, 0.627451, 0.12)
+
+[node name="Equipment0" type="Polygon2D" parent="Walkables/Room06"]
+position = Vector2(50, 298)
+polygon = PackedVector2Array(-22, -12, 22, -12, 26, 12, -26, 12)
+color = Color(0.0627451, 0.101961, 0.188235, 1)
+
+[node name="Status" type="Line2D" parent="Walkables/Room06/Equipment0"]
+points = PackedVector2Array(-12, 0, 12, 0)
+width = 3.0
+default_color = Color(1, 0.584314, 0.403922, 0.6)
+
+[node name="Equipment1" type="Polygon2D" parent="Walkables/Room06"]
+position = Vector2(205, 298)
+polygon = PackedVector2Array(-22, -12, 22, -12, 26, 12, -26, 12)
+color = Color(0.0627451, 0.101961, 0.188235, 1)
+
+[node name="Status" type="Line2D" parent="Walkables/Room06/Equipment1"]
+points = PackedVector2Array(-12, 0, 12, 0)
+width = 3.0
+default_color = Color(1, 0.584314, 0.403922, 0.6)
+
+[node name="Equipment2" type="Polygon2D" parent="Walkables/Room06"]
+position = Vector2(360, 298)
+polygon = PackedVector2Array(-22, -12, 22, -12, 26, 12, -26, 12)
+color = Color(0.0627451, 0.101961, 0.188235, 1)
+
+[node name="Status" type="Line2D" parent="Walkables/Room06/Equipment2"]
+points = PackedVector2Array(-12, 0, 12, 0)
+width = 3.0
+default_color = Color(1, 0.584314, 0.403922, 0.6)
+
+[node name="Room07" type="Polygon2D" parent="Walkables"]
+position = Vector2(90, 1110)
+polygon = PackedVector2Array(0, 0, 480, 0, 480, 280, 0, 280)
+color = Color(0.188235, 0.129412, 0.196078, 1)
+metadata/walkable = true
+metadata/rect = Rect2(0, 0, 480, 280)
+
+metadata/room_name = "Habitat West"
+
+[node name="Inset" type="Polygon2D" parent="Walkables/Room07"]
+polygon = PackedVector2Array(12, 12, 468, 12, 468, 268, 12, 268)
+color = Color(0.141176, 0.188235, 0.290196, 0.8)
+
+[node name="Accent" type="Line2D" parent="Walkables/Room07"]
+points = PackedVector2Array(28, 26, 452, 26)
+width = 3.0
+default_color = Color(1, 0.584314, 0.403922, 0.8)
+
+[node name="RoomName" type="Label" parent="Walkables/Room07"]
+offset_left = 25.0
+offset_top = 38.0
+offset_right = 460.0
+offset_bottom = 80.0
+theme_override_colors/font_color = Color(0.713725, 0.796078, 0.878431, 1)
+theme_override_font_sizes/font_size = 22
+text = "HABITAT WEST"
+mouse_filter = 2
+
+[node name="FloorSeam1" type="Line2D" parent="Walkables/Room07"]
+points = PackedVector2Array(16, 60, 464, 60)
+width = 1.0
+default_color = Color(0.443137, 0.509804, 0.627451, 0.12)
+
+[node name="FloorSeam2" type="Line2D" parent="Walkables/Room07"]
+points = PackedVector2Array(16, 120, 464, 120)
+width = 1.0
+default_color = Color(0.443137, 0.509804, 0.627451, 0.12)
+
+[node name="FloorSeam3" type="Line2D" parent="Walkables/Room07"]
+points = PackedVector2Array(16, 180, 464, 180)
+width = 1.0
+default_color = Color(0.443137, 0.509804, 0.627451, 0.12)
+
+[node name="Equipment0" type="Polygon2D" parent="Walkables/Room07"]
+position = Vector2(50, 238)
+polygon = PackedVector2Array(-22, -12, 22, -12, 26, 12, -26, 12)
+color = Color(0.0627451, 0.101961, 0.188235, 1)
+
+[node name="Status" type="Line2D" parent="Walkables/Room07/Equipment0"]
+points = PackedVector2Array(-12, 0, 12, 0)
+width = 3.0
+default_color = Color(1, 0.584314, 0.403922, 0.6)
+
+[node name="Equipment1" type="Polygon2D" parent="Walkables/Room07"]
+position = Vector2(240, 238)
+polygon = PackedVector2Array(-22, -12, 22, -12, 26, 12, -26, 12)
+color = Color(0.0627451, 0.101961, 0.188235, 1)
+
+[node name="Status" type="Line2D" parent="Walkables/Room07/Equipment1"]
+points = PackedVector2Array(-12, 0, 12, 0)
+width = 3.0
+default_color = Color(1, 0.584314, 0.403922, 0.6)
+
+[node name="Equipment2" type="Polygon2D" parent="Walkables/Room07"]
+position = Vector2(430, 238)
+polygon = PackedVector2Array(-22, -12, 22, -12, 26, 12, -26, 12)
+color = Color(0.0627451, 0.101961, 0.188235, 1)
+
+[node name="Status" type="Line2D" parent="Walkables/Room07/Equipment2"]
+points = PackedVector2Array(-12, 0, 12, 0)
+width = 3.0
+default_color = Color(1, 0.584314, 0.403922, 0.6)
+
+[node name="Room08" type="Polygon2D" parent="Walkables"]
+position = Vector2(880, 1110)
+polygon = PackedVector2Array(0, 0, 440, 0, 440, 280, 0, 280)
+color = Color(0.188235, 0.129412, 0.196078, 1)
+metadata/walkable = true
+metadata/rect = Rect2(0, 0, 440, 280)
+
+metadata/room_name = "Atmosphere Plant"
+
+[node name="Inset" type="Polygon2D" parent="Walkables/Room08"]
+polygon = PackedVector2Array(12, 12, 428, 12, 428, 268, 12, 268)
+color = Color(0.141176, 0.188235, 0.290196, 0.8)
+
+[node name="Accent" type="Line2D" parent="Walkables/Room08"]
+points = PackedVector2Array(28, 26, 412, 26)
+width = 3.0
+default_color = Color(1, 0.584314, 0.403922, 0.8)
+
+[node name="RoomName" type="Label" parent="Walkables/Room08"]
+offset_left = 25.0
+offset_top = 38.0
+offset_right = 420.0
+offset_bottom = 80.0
+theme_override_colors/font_color = Color(0.713725, 0.796078, 0.878431, 1)
+theme_override_font_sizes/font_size = 22
+text = "ATMOSPHERE PLANT"
+mouse_filter = 2
+
+[node name="FloorSeam1" type="Line2D" parent="Walkables/Room08"]
+points = PackedVector2Array(16, 60, 424, 60)
+width = 1.0
+default_color = Color(0.443137, 0.509804, 0.627451, 0.12)
+
+[node name="FloorSeam2" type="Line2D" parent="Walkables/Room08"]
+points = PackedVector2Array(16, 120, 424, 120)
+width = 1.0
+default_color = Color(0.443137, 0.509804, 0.627451, 0.12)
+
+[node name="FloorSeam3" type="Line2D" parent="Walkables/Room08"]
+points = PackedVector2Array(16, 180, 424, 180)
+width = 1.0
+default_color = Color(0.443137, 0.509804, 0.627451, 0.12)
+
+[node name="Equipment0" type="Polygon2D" parent="Walkables/Room08"]
+position = Vector2(50, 238)
+polygon = PackedVector2Array(-22, -12, 22, -12, 26, 12, -26, 12)
+color = Color(0.0627451, 0.101961, 0.188235, 1)
+
+[node name="Status" type="Line2D" parent="Walkables/Room08/Equipment0"]
+points = PackedVector2Array(-12, 0, 12, 0)
+width = 3.0
+default_color = Color(1, 0.584314, 0.403922, 0.6)
+
+[node name="Equipment1" type="Polygon2D" parent="Walkables/Room08"]
+position = Vector2(220, 238)
+polygon = PackedVector2Array(-22, -12, 22, -12, 26, 12, -26, 12)
+color = Color(0.0627451, 0.101961, 0.188235, 1)
+
+[node name="Status" type="Line2D" parent="Walkables/Room08/Equipment1"]
+points = PackedVector2Array(-12, 0, 12, 0)
+width = 3.0
+default_color = Color(1, 0.584314, 0.403922, 0.6)
+
+[node name="Equipment2" type="Polygon2D" parent="Walkables/Room08"]
+position = Vector2(390, 238)
+polygon = PackedVector2Array(-22, -12, 22, -12, 26, 12, -26, 12)
+color = Color(0.0627451, 0.101961, 0.188235, 1)
+
+[node name="Status" type="Line2D" parent="Walkables/Room08/Equipment2"]
+points = PackedVector2Array(-12, 0, 12, 0)
+width = 3.0
+default_color = Color(1, 0.584314, 0.403922, 0.6)
+
+[node name="Room09" type="Polygon2D" parent="Walkables"]
+position = Vector2(1630, 1110)
+polygon = PackedVector2Array(0, 0, 480, 0, 480, 280, 0, 280)
+color = Color(0.188235, 0.129412, 0.196078, 1)
+metadata/walkable = true
+metadata/rect = Rect2(0, 0, 480, 280)
+
+metadata/room_name = "Habitat East"
+
+[node name="Inset" type="Polygon2D" parent="Walkables/Room09"]
+polygon = PackedVector2Array(12, 12, 468, 12, 468, 268, 12, 268)
+color = Color(0.141176, 0.188235, 0.290196, 0.8)
+
+[node name="Accent" type="Line2D" parent="Walkables/Room09"]
+points = PackedVector2Array(28, 26, 452, 26)
+width = 3.0
+default_color = Color(1, 0.584314, 0.403922, 0.8)
+
+[node name="RoomName" type="Label" parent="Walkables/Room09"]
+offset_left = 25.0
+offset_top = 38.0
+offset_right = 460.0
+offset_bottom = 80.0
+theme_override_colors/font_color = Color(0.713725, 0.796078, 0.878431, 1)
+theme_override_font_sizes/font_size = 22
+text = "HABITAT EAST"
+mouse_filter = 2
+
+[node name="FloorSeam1" type="Line2D" parent="Walkables/Room09"]
+points = PackedVector2Array(16, 60, 464, 60)
+width = 1.0
+default_color = Color(0.443137, 0.509804, 0.627451, 0.12)
+
+[node name="FloorSeam2" type="Line2D" parent="Walkables/Room09"]
+points = PackedVector2Array(16, 120, 464, 120)
+width = 1.0
+default_color = Color(0.443137, 0.509804, 0.627451, 0.12)
+
+[node name="FloorSeam3" type="Line2D" parent="Walkables/Room09"]
+points = PackedVector2Array(16, 180, 464, 180)
+width = 1.0
+default_color = Color(0.443137, 0.509804, 0.627451, 0.12)
+
+[node name="Equipment0" type="Polygon2D" parent="Walkables/Room09"]
+position = Vector2(50, 238)
+polygon = PackedVector2Array(-22, -12, 22, -12, 26, 12, -26, 12)
+color = Color(0.0627451, 0.101961, 0.188235, 1)
+
+[node name="Status" type="Line2D" parent="Walkables/Room09/Equipment0"]
+points = PackedVector2Array(-12, 0, 12, 0)
+width = 3.0
+default_color = Color(1, 0.584314, 0.403922, 0.6)
+
+[node name="Equipment1" type="Polygon2D" parent="Walkables/Room09"]
+position = Vector2(240, 238)
+polygon = PackedVector2Array(-22, -12, 22, -12, 26, 12, -26, 12)
+color = Color(0.0627451, 0.101961, 0.188235, 1)
+
+[node name="Status" type="Line2D" parent="Walkables/Room09/Equipment1"]
+points = PackedVector2Array(-12, 0, 12, 0)
+width = 3.0
+default_color = Color(1, 0.584314, 0.403922, 0.6)
+
+[node name="Equipment2" type="Polygon2D" parent="Walkables/Room09"]
+position = Vector2(430, 238)
+polygon = PackedVector2Array(-22, -12, 22, -12, 26, 12, -26, 12)
+color = Color(0.0627451, 0.101961, 0.188235, 1)
+
+[node name="Status" type="Line2D" parent="Walkables/Room09/Equipment2"]
+points = PackedVector2Array(-12, 0, 12, 0)
+width = 3.0
+default_color = Color(1, 0.584314, 0.403922, 0.6)
+
+[node name="Walls" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Wall000" type="CollisionShape2D" parent="Walls"]
+position = Vector2(300, 100)
+shape = SubResource("Wall0")
+
+[node name="Edge000" type="Line2D" parent="Walls"]
+points = PackedVector2Array(90, 100, 510, 100)
+width = 7.0
+default_color = Color(0.380392, 0.466667, 0.552941, 1)
+
+[node name="Light000" type="Line2D" parent="Walls"]
+points = PackedVector2Array(90, 100, 510, 100)
+width = 1.5
+default_color = Color(1, 0.584314, 0.403922, 0.45)
+
+[node name="Wall001" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1420, 100)
+shape = SubResource("Wall1")
+
+[node name="Edge001" type="Line2D" parent="Walls"]
+points = PackedVector2Array(1240, 100, 1600, 100)
+width = 7.0
+default_color = Color(0.380392, 0.466667, 0.552941, 1)
+
+[node name="Light001" type="Line2D" parent="Walls"]
+points = PackedVector2Array(1240, 100, 1600, 100)
+width = 1.5
+default_color = Color(1, 0.584314, 0.403922, 0.45)
+
+[node name="Wall002" type="CollisionShape2D" parent="Walls"]
+position = Vector2(870, 120)
+shape = SubResource("Wall2")
+
+[node name="Edge002" type="Line2D" parent="Walls"]
+points = PackedVector2Array(690, 120, 1050, 120)
+width = 7.0
+default_color = Color(0.380392, 0.466667, 0.552941, 1)
+
+[node name="Light002" type="Line2D" parent="Walls"]
+points = PackedVector2Array(690, 120, 1050, 120)
+width = 1.5
+default_color = Color(1, 0.584314, 0.403922, 0.45)
+
+[node name="Wall003" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1940, 120)
+shape = SubResource("Wall3")
+
+[node name="Edge003" type="Line2D" parent="Walls"]
+points = PackedVector2Array(1770, 120, 2110, 120)
+width = 7.0
+default_color = Color(0.380392, 0.466667, 0.552941, 1)
+
+[node name="Light003" type="Line2D" parent="Walls"]
+points = PackedVector2Array(1770, 120, 2110, 120)
+width = 1.5
+default_color = Color(1, 0.584314, 0.403922, 0.45)
+
+[node name="Wall004" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1107.5, 370)
+shape = SubResource("Wall4")
+
+[node name="Edge004" type="Line2D" parent="Walls"]
+points = PackedVector2Array(1050, 370, 1165, 370)
+width = 7.0
+default_color = Color(0.380392, 0.466667, 0.552941, 1)
+
+[node name="Light004" type="Line2D" parent="Walls"]
+points = PackedVector2Array(1050, 370, 1165, 370)
+width = 1.5
+default_color = Color(1, 0.584314, 0.403922, 0.45)
+
+[node name="Wall005" type="CollisionShape2D" parent="Walls"]
+position = Vector2(180, 450)
+shape = SubResource("Wall5")
+
+[node name="Edge005" type="Line2D" parent="Walls"]
+points = PackedVector2Array(90, 450, 270, 450)
+width = 7.0
+default_color = Color(0.380392, 0.466667, 0.552941, 1)
+
+[node name="Light005" type="Line2D" parent="Walls"]
+points = PackedVector2Array(90, 450, 270, 450)
+width = 1.5
+default_color = Color(1, 0.584314, 0.403922, 0.45)
+
+[node name="Wall006" type="CollisionShape2D" parent="Walls"]
+position = Vector2(455, 450)
+shape = SubResource("Wall6")
+
+[node name="Edge006" type="Line2D" parent="Walls"]
+points = PackedVector2Array(400, 450, 510, 450)
+width = 7.0
+default_color = Color(0.380392, 0.466667, 0.552941, 1)
+
+[node name="Light006" type="Line2D" parent="Walls"]
+points = PackedVector2Array(400, 450, 510, 450)
+width = 1.5
+default_color = Color(1, 0.584314, 0.403922, 0.45)
+
+[node name="Wall007" type="CollisionShape2D" parent="Walls"]
+position = Vector2(745, 450)
+shape = SubResource("Wall7")
+
+[node name="Edge007" type="Line2D" parent="Walls"]
+points = PackedVector2Array(690, 450, 800, 450)
+width = 7.0
+default_color = Color(0.380392, 0.466667, 0.552941, 1)
+
+[node name="Light007" type="Line2D" parent="Walls"]
+points = PackedVector2Array(690, 450, 800, 450)
+width = 1.5
+default_color = Color(1, 0.584314, 0.403922, 0.45)
+
+[node name="Wall008" type="CollisionShape2D" parent="Walls"]
+position = Vector2(982.5, 450)
+shape = SubResource("Wall8")
+
+[node name="Edge008" type="Line2D" parent="Walls"]
+points = PackedVector2Array(930, 450, 1035, 450)
+width = 7.0
+default_color = Color(0.380392, 0.466667, 0.552941, 1)
+
+[node name="Light008" type="Line2D" parent="Walls"]
+points = PackedVector2Array(930, 450, 1035, 450)
+width = 1.5
+default_color = Color(1, 0.584314, 0.403922, 0.45)
+
+[node name="Wall009" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1290, 450)
+shape = SubResource("Wall9")
+
+[node name="Edge009" type="Line2D" parent="Walls"]
+points = PackedVector2Array(1240, 450, 1340, 450)
+width = 7.0
+default_color = Color(0.380392, 0.466667, 0.552941, 1)
+
+[node name="Light009" type="Line2D" parent="Walls"]
+points = PackedVector2Array(1240, 450, 1340, 450)
+width = 1.5
+default_color = Color(1, 0.584314, 0.403922, 0.45)
+
+[node name="Wall010" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1535, 450)
+shape = SubResource("Wall10")
+
+[node name="Edge010" type="Line2D" parent="Walls"]
+points = PackedVector2Array(1470, 450, 1600, 450)
+width = 7.0
+default_color = Color(0.380392, 0.466667, 0.552941, 1)
+
+[node name="Light010" type="Line2D" parent="Walls"]
+points = PackedVector2Array(1470, 450, 1600, 450)
+width = 1.5
+default_color = Color(1, 0.584314, 0.403922, 0.45)
+
+[node name="Wall011" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1805, 450)
+shape = SubResource("Wall11")
+
+[node name="Edge011" type="Line2D" parent="Walls"]
+points = PackedVector2Array(1770, 450, 1840, 450)
+width = 7.0
+default_color = Color(0.380392, 0.466667, 0.552941, 1)
+
+[node name="Light011" type="Line2D" parent="Walls"]
+points = PackedVector2Array(1770, 450, 1840, 450)
+width = 1.5
+default_color = Color(1, 0.584314, 0.403922, 0.45)
+
+[node name="Wall012" type="CollisionShape2D" parent="Walls"]
+position = Vector2(2040, 450)
+shape = SubResource("Wall12")
+
+[node name="Edge012" type="Line2D" parent="Walls"]
+points = PackedVector2Array(1970, 450, 2110, 450)
+width = 7.0
+default_color = Color(0.380392, 0.466667, 0.552941, 1)
+
+[node name="Light012" type="Line2D" parent="Walls"]
+points = PackedVector2Array(1970, 450, 2110, 450)
+width = 1.5
+default_color = Color(1, 0.584314, 0.403922, 0.45)
+
+[node name="Wall013" type="CollisionShape2D" parent="Walls"]
+position = Vector2(600, 470)
+shape = SubResource("Wall13")
+
+[node name="Edge013" type="Line2D" parent="Walls"]
+points = PackedVector2Array(400, 470, 800, 470)
+width = 7.0
+default_color = Color(0.380392, 0.466667, 0.552941, 1)
+
+[node name="Light013" type="Line2D" parent="Walls"]
+points = PackedVector2Array(400, 470, 800, 470)
+width = 1.5
+default_color = Color(1, 0.584314, 0.403922, 0.45)
+
+[node name="Wall014" type="CollisionShape2D" parent="Walls"]
+position = Vector2(982.5, 470)
+shape = SubResource("Wall14")
+
+[node name="Edge014" type="Line2D" parent="Walls"]
+points = PackedVector2Array(930, 470, 1035, 470)
+width = 7.0
+default_color = Color(0.380392, 0.466667, 0.552941, 1)
+
+[node name="Light014" type="Line2D" parent="Walls"]
+points = PackedVector2Array(930, 470, 1035, 470)
+width = 1.5
+default_color = Color(1, 0.584314, 0.403922, 0.45)
+
+[node name="Wall015" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1252.5, 470)
+shape = SubResource("Wall15")
+
+[node name="Edge015" type="Line2D" parent="Walls"]
+points = PackedVector2Array(1165, 470, 1340, 470)
+width = 7.0
+default_color = Color(0.380392, 0.466667, 0.552941, 1)
+
+[node name="Light015" type="Line2D" parent="Walls"]
+points = PackedVector2Array(1165, 470, 1340, 470)
+width = 1.5
+default_color = Color(1, 0.584314, 0.403922, 0.45)
+
+[node name="Wall016" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1655, 470)
+shape = SubResource("Wall16")
+
+[node name="Edge016" type="Line2D" parent="Walls"]
+points = PackedVector2Array(1470, 470, 1840, 470)
+width = 7.0
+default_color = Color(0.380392, 0.466667, 0.552941, 1)
+
+[node name="Light016" type="Line2D" parent="Walls"]
+points = PackedVector2Array(1470, 470, 1840, 470)
+width = 1.5
+default_color = Color(1, 0.584314, 0.403922, 0.45)
+
+[node name="Wall017" type="CollisionShape2D" parent="Walls"]
+position = Vector2(180, 600)
+shape = SubResource("Wall17")
+
+[node name="Edge017" type="Line2D" parent="Walls"]
+points = PackedVector2Array(90, 600, 270, 600)
+width = 7.0
+default_color = Color(0.380392, 0.466667, 0.552941, 1)
+
+[node name="Light017" type="Line2D" parent="Walls"]
+points = PackedVector2Array(90, 600, 270, 600)
+width = 1.5
+default_color = Color(1, 0.584314, 0.403922, 0.45)
+
+[node name="Wall018" type="CollisionShape2D" parent="Walls"]
+position = Vector2(772.5, 600)
+shape = SubResource("Wall18")
+
+[node name="Edge018" type="Line2D" parent="Walls"]
+points = PackedVector2Array(510, 600, 1035, 600)
+width = 7.0
+default_color = Color(0.380392, 0.466667, 0.552941, 1)
+
+[node name="Light018" type="Line2D" parent="Walls"]
+points = PackedVector2Array(510, 600, 1035, 600)
+width = 1.5
+default_color = Color(1, 0.584314, 0.403922, 0.45)
+
+[node name="Wall019" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1432.5, 600)
+shape = SubResource("Wall19")
+
+[node name="Edge019" type="Line2D" parent="Walls"]
+points = PackedVector2Array(1165, 600, 1700, 600)
+width = 7.0
+default_color = Color(0.380392, 0.466667, 0.552941, 1)
+
+[node name="Light019" type="Line2D" parent="Walls"]
+points = PackedVector2Array(1165, 600, 1700, 600)
+width = 1.5
+default_color = Color(1, 0.584314, 0.403922, 0.45)
+
+[node name="Wall020" type="CollisionShape2D" parent="Walls"]
+position = Vector2(2040, 600)
+shape = SubResource("Wall20")
+
+[node name="Edge020" type="Line2D" parent="Walls"]
+points = PackedVector2Array(1970, 600, 2110, 600)
+width = 7.0
+default_color = Color(0.380392, 0.466667, 0.552941, 1)
+
+[node name="Light020" type="Line2D" parent="Walls"]
+points = PackedVector2Array(1970, 600, 2110, 600)
+width = 1.5
+default_color = Color(1, 0.584314, 0.403922, 0.45)
+
+[node name="Wall021" type="CollisionShape2D" parent="Walls"]
+position = Vector2(957.5, 610)
+shape = SubResource("Wall21")
+
+[node name="Edge021" type="Line2D" parent="Walls"]
+points = PackedVector2Array(880, 610, 1035, 610)
+width = 7.0
+default_color = Color(0.380392, 0.466667, 0.552941, 1)
+
+[node name="Light021" type="Line2D" parent="Walls"]
+points = PackedVector2Array(880, 610, 1035, 610)
+width = 1.5
+default_color = Color(1, 0.584314, 0.403922, 0.45)
+
+[node name="Wall022" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1242.5, 610)
+shape = SubResource("Wall22")
+
+[node name="Edge022" type="Line2D" parent="Walls"]
+points = PackedVector2Array(1165, 610, 1320, 610)
+width = 7.0
+default_color = Color(0.380392, 0.466667, 0.552941, 1)
+
+[node name="Light022" type="Line2D" parent="Walls"]
+points = PackedVector2Array(1165, 610, 1320, 610)
+width = 1.5
+default_color = Color(1, 0.584314, 0.403922, 0.45)
+
+[node name="Wall023" type="CollisionShape2D" parent="Walls"]
+position = Vector2(695, 710)
+shape = SubResource("Wall23")
+
+[node name="Edge023" type="Line2D" parent="Walls"]
+points = PackedVector2Array(510, 710, 880, 710)
+width = 7.0
+default_color = Color(0.380392, 0.466667, 0.552941, 1)
+
+[node name="Light023" type="Line2D" parent="Walls"]
+points = PackedVector2Array(510, 710, 880, 710)
+width = 1.5
+default_color = Color(1, 0.584314, 0.403922, 0.45)
+
+[node name="Wall024" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1510, 710)
+shape = SubResource("Wall24")
+
+[node name="Edge024" type="Line2D" parent="Walls"]
+points = PackedVector2Array(1320, 710, 1700, 710)
+width = 7.0
+default_color = Color(0.380392, 0.466667, 0.552941, 1)
+
+[node name="Light024" type="Line2D" parent="Walls"]
+points = PackedVector2Array(1320, 710, 1700, 710)
+width = 1.5
+default_color = Color(1, 0.584314, 0.403922, 0.45)
+
+[node name="Wall025" type="CollisionShape2D" parent="Walls"]
+position = Vector2(695, 840)
+shape = SubResource("Wall25")
+
+[node name="Edge025" type="Line2D" parent="Walls"]
+points = PackedVector2Array(510, 840, 880, 840)
+width = 7.0
+default_color = Color(0.380392, 0.466667, 0.552941, 1)
+
+[node name="Light025" type="Line2D" parent="Walls"]
+points = PackedVector2Array(510, 840, 880, 840)
+width = 1.5
+default_color = Color(1, 0.584314, 0.403922, 0.45)
+
+[node name="Wall026" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1510, 840)
+shape = SubResource("Wall26")
+
+[node name="Edge026" type="Line2D" parent="Walls"]
+points = PackedVector2Array(1320, 840, 1700, 840)
+width = 7.0
+default_color = Color(0.380392, 0.466667, 0.552941, 1)
+
+[node name="Light026" type="Line2D" parent="Walls"]
+points = PackedVector2Array(1320, 840, 1700, 840)
+width = 1.5
+default_color = Color(1, 0.584314, 0.403922, 0.45)
+
+[node name="Wall027" type="CollisionShape2D" parent="Walls"]
+position = Vector2(957.5, 920)
+shape = SubResource("Wall27")
+
+[node name="Edge027" type="Line2D" parent="Walls"]
+points = PackedVector2Array(880, 920, 1035, 920)
+width = 7.0
+default_color = Color(0.380392, 0.466667, 0.552941, 1)
+
+[node name="Light027" type="Line2D" parent="Walls"]
+points = PackedVector2Array(880, 920, 1035, 920)
+width = 1.5
+default_color = Color(1, 0.584314, 0.403922, 0.45)
+
+[node name="Wall028" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1242.5, 920)
+shape = SubResource("Wall28")
+
+[node name="Edge028" type="Line2D" parent="Walls"]
+points = PackedVector2Array(1165, 920, 1320, 920)
+width = 7.0
+default_color = Color(0.380392, 0.466667, 0.552941, 1)
+
+[node name="Light028" type="Line2D" parent="Walls"]
+points = PackedVector2Array(1165, 920, 1320, 920)
+width = 1.5
+default_color = Color(1, 0.584314, 0.403922, 0.45)
+
+[node name="Wall029" type="CollisionShape2D" parent="Walls"]
+position = Vector2(180, 940)
+shape = SubResource("Wall29")
+
+[node name="Edge029" type="Line2D" parent="Walls"]
+points = PackedVector2Array(90, 940, 270, 940)
+width = 7.0
+default_color = Color(0.380392, 0.466667, 0.552941, 1)
+
+[node name="Light029" type="Line2D" parent="Walls"]
+points = PackedVector2Array(90, 940, 270, 940)
+width = 1.5
+default_color = Color(1, 0.584314, 0.403922, 0.45)
+
+[node name="Wall030" type="CollisionShape2D" parent="Walls"]
+position = Vector2(455, 940)
+shape = SubResource("Wall30")
+
+[node name="Edge030" type="Line2D" parent="Walls"]
+points = PackedVector2Array(400, 940, 510, 940)
+width = 7.0
+default_color = Color(0.380392, 0.466667, 0.552941, 1)
+
+[node name="Light030" type="Line2D" parent="Walls"]
+points = PackedVector2Array(400, 940, 510, 940)
+width = 1.5
+default_color = Color(1, 0.584314, 0.403922, 0.45)
+
+[node name="Wall031" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1770, 940)
+shape = SubResource("Wall31")
+
+[node name="Edge031" type="Line2D" parent="Walls"]
+points = PackedVector2Array(1700, 940, 1840, 940)
+width = 7.0
+default_color = Color(0.380392, 0.466667, 0.552941, 1)
+
+[node name="Light031" type="Line2D" parent="Walls"]
+points = PackedVector2Array(1700, 940, 1840, 940)
+width = 1.5
+default_color = Color(1, 0.584314, 0.403922, 0.45)
+
+[node name="Wall032" type="CollisionShape2D" parent="Walls"]
+position = Vector2(2040, 940)
+shape = SubResource("Wall32")
+
+[node name="Edge032" type="Line2D" parent="Walls"]
+points = PackedVector2Array(1970, 940, 2110, 940)
+width = 7.0
+default_color = Color(0.380392, 0.466667, 0.552941, 1)
+
+[node name="Light032" type="Line2D" parent="Walls"]
+points = PackedVector2Array(1970, 940, 2110, 940)
+width = 1.5
+default_color = Color(1, 0.584314, 0.403922, 0.45)
+
+[node name="Wall033" type="CollisionShape2D" parent="Walls"]
+position = Vector2(717.5, 980)
+shape = SubResource("Wall33")
+
+[node name="Edge033" type="Line2D" parent="Walls"]
+points = PackedVector2Array(400, 980, 1035, 980)
+width = 7.0
+default_color = Color(0.380392, 0.466667, 0.552941, 1)
+
+[node name="Light033" type="Line2D" parent="Walls"]
+points = PackedVector2Array(400, 980, 1035, 980)
+width = 1.5
+default_color = Color(1, 0.584314, 0.403922, 0.45)
+
+[node name="Wall034" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1502.5, 980)
+shape = SubResource("Wall34")
+
+[node name="Edge034" type="Line2D" parent="Walls"]
+points = PackedVector2Array(1165, 980, 1840, 980)
+width = 7.0
+default_color = Color(0.380392, 0.466667, 0.552941, 1)
+
+[node name="Light034" type="Line2D" parent="Walls"]
+points = PackedVector2Array(1165, 980, 1840, 980)
+width = 1.5
+default_color = Color(1, 0.584314, 0.403922, 0.45)
+
+[node name="Wall035" type="CollisionShape2D" parent="Walls"]
+position = Vector2(180, 1110)
+shape = SubResource("Wall35")
+
+[node name="Edge035" type="Line2D" parent="Walls"]
+points = PackedVector2Array(90, 1110, 270, 1110)
+width = 7.0
+default_color = Color(0.380392, 0.466667, 0.552941, 1)
+
+[node name="Light035" type="Line2D" parent="Walls"]
+points = PackedVector2Array(90, 1110, 270, 1110)
+width = 1.5
+default_color = Color(1, 0.584314, 0.403922, 0.45)
+
+[node name="Wall036" type="CollisionShape2D" parent="Walls"]
+position = Vector2(725, 1110)
+shape = SubResource("Wall36")
+
+[node name="Edge036" type="Line2D" parent="Walls"]
+points = PackedVector2Array(570, 1110, 880, 1110)
+width = 7.0
+default_color = Color(0.380392, 0.466667, 0.552941, 1)
+
+[node name="Light036" type="Line2D" parent="Walls"]
+points = PackedVector2Array(570, 1110, 880, 1110)
+width = 1.5
+default_color = Color(1, 0.584314, 0.403922, 0.45)
+
+[node name="Wall037" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1475, 1110)
+shape = SubResource("Wall37")
+
+[node name="Edge037" type="Line2D" parent="Walls"]
+points = PackedVector2Array(1320, 1110, 1630, 1110)
+width = 7.0
+default_color = Color(0.380392, 0.466667, 0.552941, 1)
+
+[node name="Light037" type="Line2D" parent="Walls"]
+points = PackedVector2Array(1320, 1110, 1630, 1110)
+width = 1.5
+default_color = Color(1, 0.584314, 0.403922, 0.45)
+
+[node name="Wall038" type="CollisionShape2D" parent="Walls"]
+position = Vector2(2040, 1110)
+shape = SubResource("Wall38")
+
+[node name="Edge038" type="Line2D" parent="Walls"]
+points = PackedVector2Array(1970, 1110, 2110, 1110)
+width = 7.0
+default_color = Color(0.380392, 0.466667, 0.552941, 1)
+
+[node name="Light038" type="Line2D" parent="Walls"]
+points = PackedVector2Array(1970, 1110, 2110, 1110)
+width = 1.5
+default_color = Color(1, 0.584314, 0.403922, 0.45)
+
+[node name="Wall039" type="CollisionShape2D" parent="Walls"]
+position = Vector2(330, 1390)
+shape = SubResource("Wall39")
+
+[node name="Edge039" type="Line2D" parent="Walls"]
+points = PackedVector2Array(90, 1390, 570, 1390)
+width = 7.0
+default_color = Color(0.380392, 0.466667, 0.552941, 1)
+
+[node name="Light039" type="Line2D" parent="Walls"]
+points = PackedVector2Array(90, 1390, 570, 1390)
+width = 1.5
+default_color = Color(1, 0.584314, 0.403922, 0.45)
+
+[node name="Wall040" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1100, 1390)
+shape = SubResource("Wall40")
+
+[node name="Edge040" type="Line2D" parent="Walls"]
+points = PackedVector2Array(880, 1390, 1320, 1390)
+width = 7.0
+default_color = Color(0.380392, 0.466667, 0.552941, 1)
+
+[node name="Light040" type="Line2D" parent="Walls"]
+points = PackedVector2Array(880, 1390, 1320, 1390)
+width = 1.5
+default_color = Color(1, 0.584314, 0.403922, 0.45)
+
+[node name="Wall041" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1870, 1390)
+shape = SubResource("Wall41")
+
+[node name="Edge041" type="Line2D" parent="Walls"]
+points = PackedVector2Array(1630, 1390, 2110, 1390)
+width = 7.0
+default_color = Color(0.380392, 0.466667, 0.552941, 1)
+
+[node name="Light041" type="Line2D" parent="Walls"]
+points = PackedVector2Array(1630, 1390, 2110, 1390)
+width = 1.5
+default_color = Color(1, 0.584314, 0.403922, 0.45)
+
+[node name="Wall042" type="CollisionShape2D" parent="Walls"]
+position = Vector2(90, 275)
+shape = SubResource("Wall42")
+
+[node name="Edge042" type="Line2D" parent="Walls"]
+points = PackedVector2Array(90, 100, 90, 450)
+width = 7.0
+default_color = Color(0.380392, 0.466667, 0.552941, 1)
+
+[node name="Light042" type="Line2D" parent="Walls"]
+points = PackedVector2Array(90, 100, 90, 450)
+width = 1.5
+default_color = Color(1, 0.584314, 0.403922, 0.45)
+
+[node name="Wall043" type="CollisionShape2D" parent="Walls"]
+position = Vector2(90, 770)
+shape = SubResource("Wall43")
+
+[node name="Edge043" type="Line2D" parent="Walls"]
+points = PackedVector2Array(90, 600, 90, 940)
+width = 7.0
+default_color = Color(0.380392, 0.466667, 0.552941, 1)
+
+[node name="Light043" type="Line2D" parent="Walls"]
+points = PackedVector2Array(90, 600, 90, 940)
+width = 1.5
+default_color = Color(1, 0.584314, 0.403922, 0.45)
+
+[node name="Wall044" type="CollisionShape2D" parent="Walls"]
+position = Vector2(90, 1250)
+shape = SubResource("Wall44")
+
+[node name="Edge044" type="Line2D" parent="Walls"]
+points = PackedVector2Array(90, 1110, 90, 1390)
+width = 7.0
+default_color = Color(0.380392, 0.466667, 0.552941, 1)
+
+[node name="Light044" type="Line2D" parent="Walls"]
+points = PackedVector2Array(90, 1110, 90, 1390)
+width = 1.5
+default_color = Color(1, 0.584314, 0.403922, 0.45)
+
+[node name="Wall045" type="CollisionShape2D" parent="Walls"]
+position = Vector2(270, 525)
+shape = SubResource("Wall45")
+
+[node name="Edge045" type="Line2D" parent="Walls"]
+points = PackedVector2Array(270, 450, 270, 600)
+width = 7.0
+default_color = Color(0.380392, 0.466667, 0.552941, 1)
+
+[node name="Light045" type="Line2D" parent="Walls"]
+points = PackedVector2Array(270, 450, 270, 600)
+width = 1.5
+default_color = Color(1, 0.584314, 0.403922, 0.45)
+
+[node name="Wall046" type="CollisionShape2D" parent="Walls"]
+position = Vector2(270, 1025)
+shape = SubResource("Wall46")
+
+[node name="Edge046" type="Line2D" parent="Walls"]
+points = PackedVector2Array(270, 940, 270, 1110)
+width = 7.0
+default_color = Color(0.380392, 0.466667, 0.552941, 1)
+
+[node name="Light046" type="Line2D" parent="Walls"]
+points = PackedVector2Array(270, 940, 270, 1110)
+width = 1.5
+default_color = Color(1, 0.584314, 0.403922, 0.45)
+
+[node name="Wall047" type="CollisionShape2D" parent="Walls"]
+position = Vector2(400, 460)
+shape = SubResource("Wall47")
+
+[node name="Edge047" type="Line2D" parent="Walls"]
+points = PackedVector2Array(400, 450, 400, 470)
+width = 7.0
+default_color = Color(0.380392, 0.466667, 0.552941, 1)
+
+[node name="Light047" type="Line2D" parent="Walls"]
+points = PackedVector2Array(400, 450, 400, 470)
+width = 1.5
+default_color = Color(1, 0.584314, 0.403922, 0.45)
+
+[node name="Wall048" type="CollisionShape2D" parent="Walls"]
+position = Vector2(400, 960)
+shape = SubResource("Wall48")
+
+[node name="Edge048" type="Line2D" parent="Walls"]
+points = PackedVector2Array(400, 940, 400, 980)
+width = 7.0
+default_color = Color(0.380392, 0.466667, 0.552941, 1)
+
+[node name="Light048" type="Line2D" parent="Walls"]
+points = PackedVector2Array(400, 940, 400, 980)
+width = 1.5
+default_color = Color(1, 0.584314, 0.403922, 0.45)
+
+[node name="Wall049" type="CollisionShape2D" parent="Walls"]
+position = Vector2(510, 275)
+shape = SubResource("Wall49")
+
+[node name="Edge049" type="Line2D" parent="Walls"]
+points = PackedVector2Array(510, 100, 510, 450)
+width = 7.0
+default_color = Color(0.380392, 0.466667, 0.552941, 1)
+
+[node name="Light049" type="Line2D" parent="Walls"]
+points = PackedVector2Array(510, 100, 510, 450)
+width = 1.5
+default_color = Color(1, 0.584314, 0.403922, 0.45)
+
+[node name="Wall050" type="CollisionShape2D" parent="Walls"]
+position = Vector2(510, 655)
+shape = SubResource("Wall50")
+
+[node name="Edge050" type="Line2D" parent="Walls"]
+points = PackedVector2Array(510, 600, 510, 710)
+width = 7.0
+default_color = Color(0.380392, 0.466667, 0.552941, 1)
+
+[node name="Light050" type="Line2D" parent="Walls"]
+points = PackedVector2Array(510, 600, 510, 710)
+width = 1.5
+default_color = Color(1, 0.584314, 0.403922, 0.45)
+
+[node name="Wall051" type="CollisionShape2D" parent="Walls"]
+position = Vector2(510, 890)
+shape = SubResource("Wall51")
+
+[node name="Edge051" type="Line2D" parent="Walls"]
+points = PackedVector2Array(510, 840, 510, 940)
+width = 7.0
+default_color = Color(0.380392, 0.466667, 0.552941, 1)
+
+[node name="Light051" type="Line2D" parent="Walls"]
+points = PackedVector2Array(510, 840, 510, 940)
+width = 1.5
+default_color = Color(1, 0.584314, 0.403922, 0.45)
+
+[node name="Wall052" type="CollisionShape2D" parent="Walls"]
+position = Vector2(570, 1250)
+shape = SubResource("Wall52")
+
+[node name="Edge052" type="Line2D" parent="Walls"]
+points = PackedVector2Array(570, 1110, 570, 1390)
+width = 7.0
+default_color = Color(0.380392, 0.466667, 0.552941, 1)
+
+[node name="Light052" type="Line2D" parent="Walls"]
+points = PackedVector2Array(570, 1110, 570, 1390)
+width = 1.5
+default_color = Color(1, 0.584314, 0.403922, 0.45)
+
+[node name="Wall053" type="CollisionShape2D" parent="Walls"]
+position = Vector2(690, 285)
+shape = SubResource("Wall53")
+
+[node name="Edge053" type="Line2D" parent="Walls"]
+points = PackedVector2Array(690, 120, 690, 450)
+width = 7.0
+default_color = Color(0.380392, 0.466667, 0.552941, 1)
+
+[node name="Light053" type="Line2D" parent="Walls"]
+points = PackedVector2Array(690, 120, 690, 450)
+width = 1.5
+default_color = Color(1, 0.584314, 0.403922, 0.45)
+
+[node name="Wall054" type="CollisionShape2D" parent="Walls"]
+position = Vector2(800, 460)
+shape = SubResource("Wall54")
+
+[node name="Edge054" type="Line2D" parent="Walls"]
+points = PackedVector2Array(800, 450, 800, 470)
+width = 7.0
+default_color = Color(0.380392, 0.466667, 0.552941, 1)
+
+[node name="Light054" type="Line2D" parent="Walls"]
+points = PackedVector2Array(800, 450, 800, 470)
+width = 1.5
+default_color = Color(1, 0.584314, 0.403922, 0.45)
+
+[node name="Wall055" type="CollisionShape2D" parent="Walls"]
+position = Vector2(880, 660)
+shape = SubResource("Wall55")
+
+[node name="Edge055" type="Line2D" parent="Walls"]
+points = PackedVector2Array(880, 610, 880, 710)
+width = 7.0
+default_color = Color(0.380392, 0.466667, 0.552941, 1)
+
+[node name="Light055" type="Line2D" parent="Walls"]
+points = PackedVector2Array(880, 610, 880, 710)
+width = 1.5
+default_color = Color(1, 0.584314, 0.403922, 0.45)
+
+[node name="Wall056" type="CollisionShape2D" parent="Walls"]
+position = Vector2(880, 880)
+shape = SubResource("Wall56")
+
+[node name="Edge056" type="Line2D" parent="Walls"]
+points = PackedVector2Array(880, 840, 880, 920)
+width = 7.0
+default_color = Color(0.380392, 0.466667, 0.552941, 1)
+
+[node name="Light056" type="Line2D" parent="Walls"]
+points = PackedVector2Array(880, 840, 880, 920)
+width = 1.5
+default_color = Color(1, 0.584314, 0.403922, 0.45)
+
+[node name="Wall057" type="CollisionShape2D" parent="Walls"]
+position = Vector2(880, 1250)
+shape = SubResource("Wall57")
+
+[node name="Edge057" type="Line2D" parent="Walls"]
+points = PackedVector2Array(880, 1110, 880, 1390)
+width = 7.0
+default_color = Color(0.380392, 0.466667, 0.552941, 1)
+
+[node name="Light057" type="Line2D" parent="Walls"]
+points = PackedVector2Array(880, 1110, 880, 1390)
+width = 1.5
+default_color = Color(1, 0.584314, 0.403922, 0.45)
+
+[node name="Wall058" type="CollisionShape2D" parent="Walls"]
+position = Vector2(930, 460)
+shape = SubResource("Wall58")
+
+[node name="Edge058" type="Line2D" parent="Walls"]
+points = PackedVector2Array(930, 450, 930, 470)
+width = 7.0
+default_color = Color(0.380392, 0.466667, 0.552941, 1)
+
+[node name="Light058" type="Line2D" parent="Walls"]
+points = PackedVector2Array(930, 450, 930, 470)
+width = 1.5
+default_color = Color(1, 0.584314, 0.403922, 0.45)
+
+[node name="Wall059" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1035, 460)
+shape = SubResource("Wall59")
+
+[node name="Edge059" type="Line2D" parent="Walls"]
+points = PackedVector2Array(1035, 450, 1035, 470)
+width = 7.0
+default_color = Color(0.380392, 0.466667, 0.552941, 1)
+
+[node name="Light059" type="Line2D" parent="Walls"]
+points = PackedVector2Array(1035, 450, 1035, 470)
+width = 1.5
+default_color = Color(1, 0.584314, 0.403922, 0.45)
+
+[node name="Wall060" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1035, 605)
+shape = SubResource("Wall60")
+
+[node name="Edge060" type="Line2D" parent="Walls"]
+points = PackedVector2Array(1035, 600, 1035, 610)
+width = 7.0
+default_color = Color(0.380392, 0.466667, 0.552941, 1)
+
+[node name="Light060" type="Line2D" parent="Walls"]
+points = PackedVector2Array(1035, 600, 1035, 610)
+width = 1.5
+default_color = Color(1, 0.584314, 0.403922, 0.45)
+
+[node name="Wall061" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1035, 950)
+shape = SubResource("Wall61")
+
+[node name="Edge061" type="Line2D" parent="Walls"]
+points = PackedVector2Array(1035, 920, 1035, 980)
+width = 7.0
+default_color = Color(0.380392, 0.466667, 0.552941, 1)
+
+[node name="Light061" type="Line2D" parent="Walls"]
+points = PackedVector2Array(1035, 920, 1035, 980)
+width = 1.5
+default_color = Color(1, 0.584314, 0.403922, 0.45)
+
+[node name="Wall062" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1050, 245)
+shape = SubResource("Wall62")
+
+[node name="Edge062" type="Line2D" parent="Walls"]
+points = PackedVector2Array(1050, 120, 1050, 370)
+width = 7.0
+default_color = Color(0.380392, 0.466667, 0.552941, 1)
+
+[node name="Light062" type="Line2D" parent="Walls"]
+points = PackedVector2Array(1050, 120, 1050, 370)
+width = 1.5
+default_color = Color(1, 0.584314, 0.403922, 0.45)
+
+[node name="Wall063" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1165, 420)
+shape = SubResource("Wall63")
+
+[node name="Edge063" type="Line2D" parent="Walls"]
+points = PackedVector2Array(1165, 370, 1165, 470)
+width = 7.0
+default_color = Color(0.380392, 0.466667, 0.552941, 1)
+
+[node name="Light063" type="Line2D" parent="Walls"]
+points = PackedVector2Array(1165, 370, 1165, 470)
+width = 1.5
+default_color = Color(1, 0.584314, 0.403922, 0.45)
+
+[node name="Wall064" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1165, 605)
+shape = SubResource("Wall64")
+
+[node name="Edge064" type="Line2D" parent="Walls"]
+points = PackedVector2Array(1165, 600, 1165, 610)
+width = 7.0
+default_color = Color(0.380392, 0.466667, 0.552941, 1)
+
+[node name="Light064" type="Line2D" parent="Walls"]
+points = PackedVector2Array(1165, 600, 1165, 610)
+width = 1.5
+default_color = Color(1, 0.584314, 0.403922, 0.45)
+
+[node name="Wall065" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1165, 950)
+shape = SubResource("Wall65")
+
+[node name="Edge065" type="Line2D" parent="Walls"]
+points = PackedVector2Array(1165, 920, 1165, 980)
+width = 7.0
+default_color = Color(0.380392, 0.466667, 0.552941, 1)
+
+[node name="Light065" type="Line2D" parent="Walls"]
+points = PackedVector2Array(1165, 920, 1165, 980)
+width = 1.5
+default_color = Color(1, 0.584314, 0.403922, 0.45)
+
+[node name="Wall066" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1240, 275)
+shape = SubResource("Wall66")
+
+[node name="Edge066" type="Line2D" parent="Walls"]
+points = PackedVector2Array(1240, 100, 1240, 450)
+width = 7.0
+default_color = Color(0.380392, 0.466667, 0.552941, 1)
+
+[node name="Light066" type="Line2D" parent="Walls"]
+points = PackedVector2Array(1240, 100, 1240, 450)
+width = 1.5
+default_color = Color(1, 0.584314, 0.403922, 0.45)
+
+[node name="Wall067" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1320, 660)
+shape = SubResource("Wall67")
+
+[node name="Edge067" type="Line2D" parent="Walls"]
+points = PackedVector2Array(1320, 610, 1320, 710)
+width = 7.0
+default_color = Color(0.380392, 0.466667, 0.552941, 1)
+
+[node name="Light067" type="Line2D" parent="Walls"]
+points = PackedVector2Array(1320, 610, 1320, 710)
+width = 1.5
+default_color = Color(1, 0.584314, 0.403922, 0.45)
+
+[node name="Wall068" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1320, 880)
+shape = SubResource("Wall68")
+
+[node name="Edge068" type="Line2D" parent="Walls"]
+points = PackedVector2Array(1320, 840, 1320, 920)
+width = 7.0
+default_color = Color(0.380392, 0.466667, 0.552941, 1)
+
+[node name="Light068" type="Line2D" parent="Walls"]
+points = PackedVector2Array(1320, 840, 1320, 920)
+width = 1.5
+default_color = Color(1, 0.584314, 0.403922, 0.45)
+
+[node name="Wall069" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1320, 1250)
+shape = SubResource("Wall69")
+
+[node name="Edge069" type="Line2D" parent="Walls"]
+points = PackedVector2Array(1320, 1110, 1320, 1390)
+width = 7.0
+default_color = Color(0.380392, 0.466667, 0.552941, 1)
+
+[node name="Light069" type="Line2D" parent="Walls"]
+points = PackedVector2Array(1320, 1110, 1320, 1390)
+width = 1.5
+default_color = Color(1, 0.584314, 0.403922, 0.45)
+
+[node name="Wall070" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1340, 460)
+shape = SubResource("Wall70")
+
+[node name="Edge070" type="Line2D" parent="Walls"]
+points = PackedVector2Array(1340, 450, 1340, 470)
+width = 7.0
+default_color = Color(0.380392, 0.466667, 0.552941, 1)
+
+[node name="Light070" type="Line2D" parent="Walls"]
+points = PackedVector2Array(1340, 450, 1340, 470)
+width = 1.5
+default_color = Color(1, 0.584314, 0.403922, 0.45)
+
+[node name="Wall071" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1470, 460)
+shape = SubResource("Wall71")
+
+[node name="Edge071" type="Line2D" parent="Walls"]
+points = PackedVector2Array(1470, 450, 1470, 470)
+width = 7.0
+default_color = Color(0.380392, 0.466667, 0.552941, 1)
+
+[node name="Light071" type="Line2D" parent="Walls"]
+points = PackedVector2Array(1470, 450, 1470, 470)
+width = 1.5
+default_color = Color(1, 0.584314, 0.403922, 0.45)
+
+[node name="Wall072" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1600, 275)
+shape = SubResource("Wall72")
+
+[node name="Edge072" type="Line2D" parent="Walls"]
+points = PackedVector2Array(1600, 100, 1600, 450)
+width = 7.0
+default_color = Color(0.380392, 0.466667, 0.552941, 1)
+
+[node name="Light072" type="Line2D" parent="Walls"]
+points = PackedVector2Array(1600, 100, 1600, 450)
+width = 1.5
+default_color = Color(1, 0.584314, 0.403922, 0.45)
+
+[node name="Wall073" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1630, 1250)
+shape = SubResource("Wall73")
+
+[node name="Edge073" type="Line2D" parent="Walls"]
+points = PackedVector2Array(1630, 1110, 1630, 1390)
+width = 7.0
+default_color = Color(0.380392, 0.466667, 0.552941, 1)
+
+[node name="Light073" type="Line2D" parent="Walls"]
+points = PackedVector2Array(1630, 1110, 1630, 1390)
+width = 1.5
+default_color = Color(1, 0.584314, 0.403922, 0.45)
+
+[node name="Wall074" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1700, 655)
+shape = SubResource("Wall74")
+
+[node name="Edge074" type="Line2D" parent="Walls"]
+points = PackedVector2Array(1700, 600, 1700, 710)
+width = 7.0
+default_color = Color(0.380392, 0.466667, 0.552941, 1)
+
+[node name="Light074" type="Line2D" parent="Walls"]
+points = PackedVector2Array(1700, 600, 1700, 710)
+width = 1.5
+default_color = Color(1, 0.584314, 0.403922, 0.45)
+
+[node name="Wall075" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1700, 890)
+shape = SubResource("Wall75")
+
+[node name="Edge075" type="Line2D" parent="Walls"]
+points = PackedVector2Array(1700, 840, 1700, 940)
+width = 7.0
+default_color = Color(0.380392, 0.466667, 0.552941, 1)
+
+[node name="Light075" type="Line2D" parent="Walls"]
+points = PackedVector2Array(1700, 840, 1700, 940)
+width = 1.5
+default_color = Color(1, 0.584314, 0.403922, 0.45)
+
+[node name="Wall076" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1770, 285)
+shape = SubResource("Wall76")
+
+[node name="Edge076" type="Line2D" parent="Walls"]
+points = PackedVector2Array(1770, 120, 1770, 450)
+width = 7.0
+default_color = Color(0.380392, 0.466667, 0.552941, 1)
+
+[node name="Light076" type="Line2D" parent="Walls"]
+points = PackedVector2Array(1770, 120, 1770, 450)
+width = 1.5
+default_color = Color(1, 0.584314, 0.403922, 0.45)
+
+[node name="Wall077" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1840, 460)
+shape = SubResource("Wall77")
+
+[node name="Edge077" type="Line2D" parent="Walls"]
+points = PackedVector2Array(1840, 450, 1840, 470)
+width = 7.0
+default_color = Color(0.380392, 0.466667, 0.552941, 1)
+
+[node name="Light077" type="Line2D" parent="Walls"]
+points = PackedVector2Array(1840, 450, 1840, 470)
+width = 1.5
+default_color = Color(1, 0.584314, 0.403922, 0.45)
+
+[node name="Wall078" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1840, 960)
+shape = SubResource("Wall78")
+
+[node name="Edge078" type="Line2D" parent="Walls"]
+points = PackedVector2Array(1840, 940, 1840, 980)
+width = 7.0
+default_color = Color(0.380392, 0.466667, 0.552941, 1)
+
+[node name="Light078" type="Line2D" parent="Walls"]
+points = PackedVector2Array(1840, 940, 1840, 980)
+width = 1.5
+default_color = Color(1, 0.584314, 0.403922, 0.45)
+
+[node name="Wall079" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1970, 525)
+shape = SubResource("Wall79")
+
+[node name="Edge079" type="Line2D" parent="Walls"]
+points = PackedVector2Array(1970, 450, 1970, 600)
+width = 7.0
+default_color = Color(0.380392, 0.466667, 0.552941, 1)
+
+[node name="Light079" type="Line2D" parent="Walls"]
+points = PackedVector2Array(1970, 450, 1970, 600)
+width = 1.5
+default_color = Color(1, 0.584314, 0.403922, 0.45)
+
+[node name="Wall080" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1970, 1025)
+shape = SubResource("Wall80")
+
+[node name="Edge080" type="Line2D" parent="Walls"]
+points = PackedVector2Array(1970, 940, 1970, 1110)
+width = 7.0
+default_color = Color(0.380392, 0.466667, 0.552941, 1)
+
+[node name="Light080" type="Line2D" parent="Walls"]
+points = PackedVector2Array(1970, 940, 1970, 1110)
+width = 1.5
+default_color = Color(1, 0.584314, 0.403922, 0.45)
+
+[node name="Wall081" type="CollisionShape2D" parent="Walls"]
+position = Vector2(2110, 285)
+shape = SubResource("Wall81")
+
+[node name="Edge081" type="Line2D" parent="Walls"]
+points = PackedVector2Array(2110, 120, 2110, 450)
+width = 7.0
+default_color = Color(0.380392, 0.466667, 0.552941, 1)
+
+[node name="Light081" type="Line2D" parent="Walls"]
+points = PackedVector2Array(2110, 120, 2110, 450)
+width = 1.5
+default_color = Color(1, 0.584314, 0.403922, 0.45)
+
+[node name="Wall082" type="CollisionShape2D" parent="Walls"]
+position = Vector2(2110, 770)
+shape = SubResource("Wall82")
+
+[node name="Edge082" type="Line2D" parent="Walls"]
+points = PackedVector2Array(2110, 600, 2110, 940)
+width = 7.0
+default_color = Color(0.380392, 0.466667, 0.552941, 1)
+
+[node name="Light082" type="Line2D" parent="Walls"]
+points = PackedVector2Array(2110, 600, 2110, 940)
+width = 1.5
+default_color = Color(1, 0.584314, 0.403922, 0.45)
+
+[node name="Wall083" type="CollisionShape2D" parent="Walls"]
+position = Vector2(2110, 1250)
+shape = SubResource("Wall83")
+
+[node name="Edge083" type="Line2D" parent="Walls"]
+points = PackedVector2Array(2110, 1110, 2110, 1390)
+width = 7.0
+default_color = Color(0.380392, 0.466667, 0.552941, 1)
+
+[node name="Light083" type="Line2D" parent="Walls"]
+points = PackedVector2Array(2110, 1110, 2110, 1390)
+width = 1.5
+default_color = Color(1, 0.584314, 0.403922, 0.45)
+
+[node name="Stations" type="Entity2D" parent="."]
+
+[node name="Station00" type="Entity2D" parent="Stations"]
+position = Vector2(175, 305)
+metadata/station_id = 0
+metadata/task_kind = 0
+metadata/task_name = "Power Routing"
+metadata/room = "Refinery"
+
+[node name="Console" type="Polygon2D" parent="Stations/Station00"]
+polygon = PackedVector2Array(-33, -23, 28, -23, 37, 6, 29, 24, -30, 24, -38, 6)
+color = Color(0.0352941, 0.054902, 0.133333, 1)
+
+[node name="Screen" type="Polygon2D" parent="Stations/Station00"]
+polygon = PackedVector2Array(-23, -15, 21, -15, 26, 5, -28, 5)
+color = Color(1, 0.584314, 0.403922, 0.8)
+
+[node name="Signal" type="Line2D" parent="Stations/Station00"]
+points = PackedVector2Array(-18, -3, -9, -3, -4, -10, 3, 2, 11, -8, 19, -8)
+width = 2.0
+default_color = Color(0.909804, 0.984314, 1, 1)
+
+[node name="Number" type="Label" parent="Stations/Station00"]
+offset_left = -22.0
+offset_top = 29.0
+offset_right = 30.0
+offset_bottom = 53.0
+theme_override_font_sizes/font_size = 15
+text = "01"
+mouse_filter = 2
+
+[node name="Station01" type="Entity2D" parent="Stations"]
+position = Vector2(425, 305)
+metadata/station_id = 1
+metadata/task_kind = 1
+metadata/task_name = "Spectral Alignment"
+metadata/room = "Refinery"
+
+[node name="Console" type="Polygon2D" parent="Stations/Station01"]
+polygon = PackedVector2Array(-33, -23, 28, -23, 37, 6, 29, 24, -30, 24, -38, 6)
+color = Color(0.0352941, 0.054902, 0.133333, 1)
+
+[node name="Screen" type="Polygon2D" parent="Stations/Station01"]
+polygon = PackedVector2Array(-23, -15, 21, -15, 26, 5, -28, 5)
+color = Color(1, 0.584314, 0.403922, 0.8)
+
+[node name="Signal" type="Line2D" parent="Stations/Station01"]
+points = PackedVector2Array(-18, -3, -9, -3, -4, -10, 3, 2, 11, -8, 19, -8)
+width = 2.0
+default_color = Color(0.909804, 0.984314, 1, 1)
+
+[node name="Number" type="Label" parent="Stations/Station01"]
+offset_left = -22.0
+offset_top = 29.0
+offset_right = 30.0
+offset_bottom = 53.0
+theme_override_font_sizes/font_size = 15
+text = "02"
+mouse_filter = 2
+
+[node name="Station02" type="Entity2D" parent="Stations"]
+position = Vector2(775, 315)
+metadata/station_id = 2
+metadata/task_kind = 2
+metadata/task_name = "Reactor Stabilization"
+metadata/room = "Power Generation"
+
+[node name="Console" type="Polygon2D" parent="Stations/Station02"]
+polygon = PackedVector2Array(-33, -23, 28, -23, 37, 6, 29, 24, -30, 24, -38, 6)
+color = Color(0.0352941, 0.054902, 0.133333, 1)
+
+[node name="Screen" type="Polygon2D" parent="Stations/Station02"]
+polygon = PackedVector2Array(-23, -15, 21, -15, 26, 5, -28, 5)
+color = Color(1, 0.584314, 0.403922, 0.8)
+
+[node name="Signal" type="Line2D" parent="Stations/Station02"]
+points = PackedVector2Array(-18, -3, -9, -3, -4, -10, 3, 2, 11, -8, 19, -8)
+width = 2.0
+default_color = Color(0.909804, 0.984314, 1, 1)
+
+[node name="Number" type="Label" parent="Stations/Station02"]
+offset_left = -22.0
+offset_top = 29.0
+offset_right = 30.0
+offset_bottom = 53.0
+theme_override_font_sizes/font_size = 15
+text = "03"
+mouse_filter = 2
+
+[node name="Station03" type="Entity2D" parent="Stations"]
+position = Vector2(965, 315)
+metadata/station_id = 3
+metadata/task_kind = 3
+metadata/task_name = "Sample Analysis"
+metadata/room = "Power Generation"
+
+[node name="Console" type="Polygon2D" parent="Stations/Station03"]
+polygon = PackedVector2Array(-33, -23, 28, -23, 37, 6, 29, 24, -30, 24, -38, 6)
+color = Color(0.0352941, 0.054902, 0.133333, 1)
+
+[node name="Screen" type="Polygon2D" parent="Stations/Station03"]
+polygon = PackedVector2Array(-23, -15, 21, -15, 26, 5, -28, 5)
+color = Color(1, 0.584314, 0.403922, 0.8)
+
+[node name="Signal" type="Line2D" parent="Stations/Station03"]
+points = PackedVector2Array(-18, -3, -9, -3, -4, -10, 3, 2, 11, -8, 19, -8)
+width = 2.0
+default_color = Color(0.909804, 0.984314, 1, 1)
+
+[node name="Number" type="Label" parent="Stations/Station03"]
+offset_left = -22.0
+offset_top = 29.0
+offset_right = 30.0
+offset_bottom = 53.0
+theme_override_font_sizes/font_size = 15
+text = "04"
+mouse_filter = 2
+
+[node name="Station04" type="Entity2D" parent="Stations"]
+position = Vector2(1325, 305)
+metadata/station_id = 4
+metadata/task_kind = 4
+metadata/task_name = "Data Reconstruction"
+metadata/room = "Research"
+
+[node name="Console" type="Polygon2D" parent="Stations/Station04"]
+polygon = PackedVector2Array(-33, -23, 28, -23, 37, 6, 29, 24, -30, 24, -38, 6)
+color = Color(0.0352941, 0.054902, 0.133333, 1)
+
+[node name="Screen" type="Polygon2D" parent="Stations/Station04"]
+polygon = PackedVector2Array(-23, -15, 21, -15, 26, 5, -28, 5)
+color = Color(1, 0.584314, 0.403922, 0.8)
+
+[node name="Signal" type="Line2D" parent="Stations/Station04"]
+points = PackedVector2Array(-18, -3, -9, -3, -4, -10, 3, 2, 11, -8, 19, -8)
+width = 2.0
+default_color = Color(0.909804, 0.984314, 1, 1)
+
+[node name="Number" type="Label" parent="Stations/Station04"]
+offset_left = -22.0
+offset_top = 29.0
+offset_right = 30.0
+offset_bottom = 53.0
+theme_override_font_sizes/font_size = 15
+text = "05"
+mouse_filter = 2
+
+[node name="Station05" type="Entity2D" parent="Stations"]
+position = Vector2(1515, 305)
+metadata/station_id = 5
+metadata/task_kind = 5
+metadata/task_name = "Cargo Sorting"
+metadata/room = "Research"
+
+[node name="Console" type="Polygon2D" parent="Stations/Station05"]
+polygon = PackedVector2Array(-33, -23, 28, -23, 37, 6, 29, 24, -30, 24, -38, 6)
+color = Color(0.0352941, 0.054902, 0.133333, 1)
+
+[node name="Screen" type="Polygon2D" parent="Stations/Station05"]
+polygon = PackedVector2Array(-23, -15, 21, -15, 26, 5, -28, 5)
+color = Color(1, 0.584314, 0.403922, 0.8)
+
+[node name="Signal" type="Line2D" parent="Stations/Station05"]
+points = PackedVector2Array(-18, -3, -9, -3, -4, -10, 3, 2, 11, -8, 19, -8)
+width = 2.0
+default_color = Color(0.909804, 0.984314, 1, 1)
+
+[node name="Number" type="Label" parent="Stations/Station05"]
+offset_left = -22.0
+offset_top = 29.0
+offset_right = 30.0
+offset_bottom = 53.0
+theme_override_font_sizes/font_size = 15
+text = "06"
+mouse_filter = 2
+
+[node name="Station06" type="Entity2D" parent="Stations"]
+position = Vector2(1855, 315)
+metadata/station_id = 6
+metadata/task_kind = 6
+metadata/task_name = "Coolant Repair"
+metadata/room = "Communications"
+
+[node name="Console" type="Polygon2D" parent="Stations/Station06"]
+polygon = PackedVector2Array(-33, -23, 28, -23, 37, 6, 29, 24, -30, 24, -38, 6)
+color = Color(0.0352941, 0.054902, 0.133333, 1)
+
+[node name="Screen" type="Polygon2D" parent="Stations/Station06"]
+polygon = PackedVector2Array(-23, -15, 21, -15, 26, 5, -28, 5)
+color = Color(1, 0.584314, 0.403922, 0.8)
+
+[node name="Signal" type="Line2D" parent="Stations/Station06"]
+points = PackedVector2Array(-18, -3, -9, -3, -4, -10, 3, 2, 11, -8, 19, -8)
+width = 2.0
+default_color = Color(0.909804, 0.984314, 1, 1)
+
+[node name="Number" type="Label" parent="Stations/Station06"]
+offset_left = -22.0
+offset_top = 29.0
+offset_right = 30.0
+offset_bottom = 53.0
+theme_override_font_sizes/font_size = 15
+text = "07"
+mouse_filter = 2
+
+[node name="Station07" type="Entity2D" parent="Stations"]
+position = Vector2(2025, 315)
+metadata/station_id = 7
+metadata/task_kind = 7
+metadata/task_name = "Oxygen Restoration"
+metadata/room = "Communications"
+
+[node name="Console" type="Polygon2D" parent="Stations/Station07"]
+polygon = PackedVector2Array(-33, -23, 28, -23, 37, 6, 29, 24, -30, 24, -38, 6)
+color = Color(0.0352941, 0.054902, 0.133333, 1)
+
+[node name="Screen" type="Polygon2D" parent="Stations/Station07"]
+polygon = PackedVector2Array(-23, -15, 21, -15, 26, 5, -28, 5)
+color = Color(1, 0.584314, 0.403922, 0.8)
+
+[node name="Signal" type="Line2D" parent="Stations/Station07"]
+points = PackedVector2Array(-18, -3, -9, -3, -4, -10, 3, 2, 11, -8, 19, -8)
+width = 2.0
+default_color = Color(0.909804, 0.984314, 1, 1)
+
+[node name="Number" type="Label" parent="Stations/Station07"]
+offset_left = -22.0
+offset_top = 29.0
+offset_right = 30.0
+offset_bottom = 53.0
+theme_override_font_sizes/font_size = 15
+text = "08"
+mouse_filter = 2
+
+[node name="Station08" type="Entity2D" parent="Stations"]
+position = Vector2(175, 800)
+metadata/station_id = 8
+metadata/task_kind = 8
+metadata/task_name = "Navigation Calibration"
+metadata/room = "Mining Shafts"
+
+[node name="Console" type="Polygon2D" parent="Stations/Station08"]
+polygon = PackedVector2Array(-33, -23, 28, -23, 37, 6, 29, 24, -30, 24, -38, 6)
+color = Color(0.0352941, 0.054902, 0.133333, 1)
+
+[node name="Screen" type="Polygon2D" parent="Stations/Station08"]
+polygon = PackedVector2Array(-23, -15, 21, -15, 26, 5, -28, 5)
+color = Color(1, 0.584314, 0.403922, 0.8)
+
+[node name="Signal" type="Line2D" parent="Stations/Station08"]
+points = PackedVector2Array(-18, -3, -9, -3, -4, -10, 3, 2, 11, -8, 19, -8)
+width = 2.0
+default_color = Color(0.909804, 0.984314, 1, 1)
+
+[node name="Number" type="Label" parent="Stations/Station08"]
+offset_left = -22.0
+offset_top = 29.0
+offset_right = 30.0
+offset_bottom = 53.0
+theme_override_font_sizes/font_size = 15
+text = "09"
+mouse_filter = 2
+
+[node name="Station09" type="Entity2D" parent="Stations"]
+position = Vector2(425, 800)
+metadata/station_id = 9
+metadata/task_kind = 9
+metadata/task_name = "Satellite Tracking"
+metadata/room = "Mining Shafts"
+
+[node name="Console" type="Polygon2D" parent="Stations/Station09"]
+polygon = PackedVector2Array(-33, -23, 28, -23, 37, 6, 29, 24, -30, 24, -38, 6)
+color = Color(0.0352941, 0.054902, 0.133333, 1)
+
+[node name="Screen" type="Polygon2D" parent="Stations/Station09"]
+polygon = PackedVector2Array(-23, -15, 21, -15, 26, 5, -28, 5)
+color = Color(1, 0.584314, 0.403922, 0.8)
+
+[node name="Signal" type="Line2D" parent="Stations/Station09"]
+points = PackedVector2Array(-18, -3, -9, -3, -4, -10, 3, 2, 11, -8, 19, -8)
+width = 2.0
+default_color = Color(0.909804, 0.984314, 1, 1)
+
+[node name="Number" type="Label" parent="Stations/Station09"]
+offset_left = -22.0
+offset_top = 29.0
+offset_right = 30.0
+offset_bottom = 53.0
+theme_override_font_sizes/font_size = 15
+text = "10"
+mouse_filter = 2
+
+[node name="Station10" type="Entity2D" parent="Stations"]
+position = Vector2(965, 795)
+metadata/station_id = 10
+metadata/task_kind = 10
+metadata/task_name = "Ventilation Service"
+metadata/room = "Colony Concourse"
+
+[node name="Console" type="Polygon2D" parent="Stations/Station10"]
+polygon = PackedVector2Array(-33, -23, 28, -23, 37, 6, 29, 24, -30, 24, -38, 6)
+color = Color(0.0352941, 0.054902, 0.133333, 1)
+
+[node name="Screen" type="Polygon2D" parent="Stations/Station10"]
+polygon = PackedVector2Array(-23, -15, 21, -15, 26, 5, -28, 5)
+color = Color(1, 0.584314, 0.403922, 0.8)
+
+[node name="Signal" type="Line2D" parent="Stations/Station10"]
+points = PackedVector2Array(-18, -3, -9, -3, -4, -10, 3, 2, 11, -8, 19, -8)
+width = 2.0
+default_color = Color(0.909804, 0.984314, 1, 1)
+
+[node name="Number" type="Label" parent="Stations/Station10"]
+offset_left = -22.0
+offset_top = 29.0
+offset_right = 30.0
+offset_bottom = 53.0
+theme_override_font_sizes/font_size = 15
+text = "11"
+mouse_filter = 2
+
+[node name="Station11" type="Entity2D" parent="Stations"]
+position = Vector2(1235, 795)
+metadata/station_id = 11
+metadata/task_kind = 11
+metadata/task_name = "Machinery Reboot"
+metadata/room = "Colony Concourse"
+
+[node name="Console" type="Polygon2D" parent="Stations/Station11"]
+polygon = PackedVector2Array(-33, -23, 28, -23, 37, 6, 29, 24, -30, 24, -38, 6)
+color = Color(0.0352941, 0.054902, 0.133333, 1)
+
+[node name="Screen" type="Polygon2D" parent="Stations/Station11"]
+polygon = PackedVector2Array(-23, -15, 21, -15, 26, 5, -28, 5)
+color = Color(1, 0.584314, 0.403922, 0.8)
+
+[node name="Signal" type="Line2D" parent="Stations/Station11"]
+points = PackedVector2Array(-18, -3, -9, -3, -4, -10, 3, 2, 11, -8, 19, -8)
+width = 2.0
+default_color = Color(0.909804, 0.984314, 1, 1)
+
+[node name="Number" type="Label" parent="Stations/Station11"]
+offset_left = -22.0
+offset_top = 29.0
+offset_right = 30.0
+offset_bottom = 53.0
+theme_override_font_sizes/font_size = 15
+text = "12"
+mouse_filter = 2
+
+[node name="Station12" type="Entity2D" parent="Stations"]
+position = Vector2(1785, 800)
+metadata/station_id = 12
+metadata/task_kind = 12
+metadata/task_name = "Communications Decode"
+metadata/room = "Greenhouse"
+
+[node name="Console" type="Polygon2D" parent="Stations/Station12"]
+polygon = PackedVector2Array(-33, -23, 28, -23, 37, 6, 29, 24, -30, 24, -38, 6)
+color = Color(0.0352941, 0.054902, 0.133333, 1)
+
+[node name="Screen" type="Polygon2D" parent="Stations/Station12"]
+polygon = PackedVector2Array(-23, -15, 21, -15, 26, 5, -28, 5)
+color = Color(1, 0.584314, 0.403922, 0.8)
+
+[node name="Signal" type="Line2D" parent="Stations/Station12"]
+points = PackedVector2Array(-18, -3, -9, -3, -4, -10, 3, 2, 11, -8, 19, -8)
+width = 2.0
+default_color = Color(0.909804, 0.984314, 1, 1)
+
+[node name="Number" type="Label" parent="Stations/Station12"]
+offset_left = -22.0
+offset_top = 29.0
+offset_right = 30.0
+offset_bottom = 53.0
+theme_override_font_sizes/font_size = 15
+text = "13"
+mouse_filter = 2
+
+[node name="Station13" type="Entity2D" parent="Stations"]
+position = Vector2(2025, 800)
+metadata/station_id = 13
+metadata/task_kind = 13
+metadata/task_name = "Battery Equalization"
+metadata/room = "Greenhouse"
+
+[node name="Console" type="Polygon2D" parent="Stations/Station13"]
+polygon = PackedVector2Array(-33, -23, 28, -23, 37, 6, 29, 24, -30, 24, -38, 6)
+color = Color(0.0352941, 0.054902, 0.133333, 1)
+
+[node name="Screen" type="Polygon2D" parent="Stations/Station13"]
+polygon = PackedVector2Array(-23, -15, 21, -15, 26, 5, -28, 5)
+color = Color(1, 0.584314, 0.403922, 0.8)
+
+[node name="Signal" type="Line2D" parent="Stations/Station13"]
+points = PackedVector2Array(-18, -3, -9, -3, -4, -10, 3, 2, 11, -8, 19, -8)
+width = 2.0
+default_color = Color(0.909804, 0.984314, 1, 1)
+
+[node name="Number" type="Label" parent="Stations/Station13"]
+offset_left = -22.0
+offset_top = 29.0
+offset_right = 30.0
+offset_bottom = 53.0
+theme_override_font_sizes/font_size = 15
+text = "14"
+mouse_filter = 2
+
+[node name="Station14" type="Entity2D" parent="Stations"]
+position = Vector2(175, 1280)
+metadata/station_id = 14
+metadata/task_kind = 14
+metadata/task_name = "Gravity Calibration"
+metadata/room = "Habitat West"
+
+[node name="Console" type="Polygon2D" parent="Stations/Station14"]
+polygon = PackedVector2Array(-33, -23, 28, -23, 37, 6, 29, 24, -30, 24, -38, 6)
+color = Color(0.0352941, 0.054902, 0.133333, 1)
+
+[node name="Screen" type="Polygon2D" parent="Stations/Station14"]
+polygon = PackedVector2Array(-23, -15, 21, -15, 26, 5, -28, 5)
+color = Color(1, 0.584314, 0.403922, 0.8)
+
+[node name="Signal" type="Line2D" parent="Stations/Station14"]
+points = PackedVector2Array(-18, -3, -9, -3, -4, -10, 3, 2, 11, -8, 19, -8)
+width = 2.0
+default_color = Color(0.909804, 0.984314, 1, 1)
+
+[node name="Number" type="Label" parent="Stations/Station14"]
+offset_left = -22.0
+offset_top = 29.0
+offset_right = 30.0
+offset_bottom = 53.0
+theme_override_font_sizes/font_size = 15
+text = "15"
+mouse_filter = 2
+
+[node name="Station15" type="Entity2D" parent="Stations"]
+position = Vector2(485, 1280)
+metadata/station_id = 15
+metadata/task_kind = 15
+metadata/task_name = "Crystal Resonance"
+metadata/room = "Habitat West"
+
+[node name="Console" type="Polygon2D" parent="Stations/Station15"]
+polygon = PackedVector2Array(-33, -23, 28, -23, 37, 6, 29, 24, -30, 24, -38, 6)
+color = Color(0.0352941, 0.054902, 0.133333, 1)
+
+[node name="Screen" type="Polygon2D" parent="Stations/Station15"]
+polygon = PackedVector2Array(-23, -15, 21, -15, 26, 5, -28, 5)
+color = Color(1, 0.584314, 0.403922, 0.8)
+
+[node name="Signal" type="Line2D" parent="Stations/Station15"]
+points = PackedVector2Array(-18, -3, -9, -3, -4, -10, 3, 2, 11, -8, 19, -8)
+width = 2.0
+default_color = Color(0.909804, 0.984314, 1, 1)
+
+[node name="Number" type="Label" parent="Stations/Station15"]
+offset_left = -22.0
+offset_top = 29.0
+offset_right = 30.0
+offset_bottom = 53.0
+theme_override_font_sizes/font_size = 15
+text = "16"
+mouse_filter = 2
+
+[node name="Station16" type="Entity2D" parent="Stations"]
+position = Vector2(965, 1280)
+metadata/station_id = 16
+metadata/task_kind = 16
+metadata/task_name = "Fuel Transfer"
+metadata/room = "Atmosphere Plant"
+
+[node name="Console" type="Polygon2D" parent="Stations/Station16"]
+polygon = PackedVector2Array(-33, -23, 28, -23, 37, 6, 29, 24, -30, 24, -38, 6)
+color = Color(0.0352941, 0.054902, 0.133333, 1)
+
+[node name="Screen" type="Polygon2D" parent="Stations/Station16"]
+polygon = PackedVector2Array(-23, -15, 21, -15, 26, 5, -28, 5)
+color = Color(1, 0.584314, 0.403922, 0.8)
+
+[node name="Signal" type="Line2D" parent="Stations/Station16"]
+points = PackedVector2Array(-18, -3, -9, -3, -4, -10, 3, 2, 11, -8, 19, -8)
+width = 2.0
+default_color = Color(0.909804, 0.984314, 1, 1)
+
+[node name="Number" type="Label" parent="Stations/Station16"]
+offset_left = -22.0
+offset_top = 29.0
+offset_right = 30.0
+offset_bottom = 53.0
+theme_override_font_sizes/font_size = 15
+text = "17"
+mouse_filter = 2
+
+[node name="Station17" type="Entity2D" parent="Stations"]
+position = Vector2(1235, 1280)
+metadata/station_id = 17
+metadata/task_kind = 17
+metadata/task_name = "Hydroponic Care"
+metadata/room = "Atmosphere Plant"
+
+[node name="Console" type="Polygon2D" parent="Stations/Station17"]
+polygon = PackedVector2Array(-33, -23, 28, -23, 37, 6, 29, 24, -30, 24, -38, 6)
+color = Color(0.0352941, 0.054902, 0.133333, 1)
+
+[node name="Screen" type="Polygon2D" parent="Stations/Station17"]
+polygon = PackedVector2Array(-23, -15, 21, -15, 26, 5, -28, 5)
+color = Color(1, 0.584314, 0.403922, 0.8)
+
+[node name="Signal" type="Line2D" parent="Stations/Station17"]
+points = PackedVector2Array(-18, -3, -9, -3, -4, -10, 3, 2, 11, -8, 19, -8)
+width = 2.0
+default_color = Color(0.909804, 0.984314, 1, 1)
+
+[node name="Number" type="Label" parent="Stations/Station17"]
+offset_left = -22.0
+offset_top = 29.0
+offset_right = 30.0
+offset_bottom = 53.0
+theme_override_font_sizes/font_size = 15
+text = "18"
+mouse_filter = 2
+
+[node name="Station18" type="Entity2D" parent="Stations"]
+position = Vector2(1715, 1280)
+metadata/station_id = 18
+metadata/task_kind = 18
+metadata/task_name = "Pressure Seal"
+metadata/room = "Habitat East"
+
+[node name="Console" type="Polygon2D" parent="Stations/Station18"]
+polygon = PackedVector2Array(-33, -23, 28, -23, 37, 6, 29, 24, -30, 24, -38, 6)
+color = Color(0.0352941, 0.054902, 0.133333, 1)
+
+[node name="Screen" type="Polygon2D" parent="Stations/Station18"]
+polygon = PackedVector2Array(-23, -15, 21, -15, 26, 5, -28, 5)
+color = Color(1, 0.584314, 0.403922, 0.8)
+
+[node name="Signal" type="Line2D" parent="Stations/Station18"]
+points = PackedVector2Array(-18, -3, -9, -3, -4, -10, 3, 2, 11, -8, 19, -8)
+width = 2.0
+default_color = Color(0.909804, 0.984314, 1, 1)
+
+[node name="Number" type="Label" parent="Stations/Station18"]
+offset_left = -22.0
+offset_top = 29.0
+offset_right = 30.0
+offset_bottom = 53.0
+theme_override_font_sizes/font_size = 15
+text = "19"
+mouse_filter = 2
+
+[node name="Station19" type="Entity2D" parent="Stations"]
+position = Vector2(2025, 1280)
+metadata/station_id = 19
+metadata/task_kind = 19
+metadata/task_name = "Drone Diagnostics"
+metadata/room = "Habitat East"
+
+[node name="Console" type="Polygon2D" parent="Stations/Station19"]
+polygon = PackedVector2Array(-33, -23, 28, -23, 37, 6, 29, 24, -30, 24, -38, 6)
+color = Color(0.0352941, 0.054902, 0.133333, 1)
+
+[node name="Screen" type="Polygon2D" parent="Stations/Station19"]
+polygon = PackedVector2Array(-23, -15, 21, -15, 26, 5, -28, 5)
+color = Color(1, 0.584314, 0.403922, 0.8)
+
+[node name="Signal" type="Line2D" parent="Stations/Station19"]
+points = PackedVector2Array(-18, -3, -9, -3, -4, -10, 3, 2, 11, -8, 19, -8)
+width = 2.0
+default_color = Color(0.909804, 0.984314, 1, 1)
+
+[node name="Number" type="Label" parent="Stations/Station19"]
+offset_left = -22.0
+offset_top = 29.0
+offset_right = 30.0
+offset_bottom = 53.0
+theme_override_font_sizes/font_size = 15
+text = "20"
+mouse_filter = 2
+
+[node name="Spawns" type="Entity2D" parent="."]
+
+[node name="Spawn00" type="Marker2D" parent="Spawns"]
+position = Vector2(1044, 722)
+metadata/spawn_id = 0
+
+[node name="Spawn01" type="Marker2D" parent="Spawns"]
+position = Vector2(1072, 722)
+metadata/spawn_id = 1
+
+[node name="Spawn02" type="Marker2D" parent="Spawns"]
+position = Vector2(1100, 722)
+metadata/spawn_id = 2
+
+[node name="Spawn03" type="Marker2D" parent="Spawns"]
+position = Vector2(1128, 722)
+metadata/spawn_id = 3
+
+[node name="Spawn04" type="Marker2D" parent="Spawns"]
+position = Vector2(1156, 722)
+metadata/spawn_id = 4
+
+[node name="Spawn05" type="Marker2D" parent="Spawns"]
+position = Vector2(1044, 750)
+metadata/spawn_id = 5
+
+[node name="Spawn06" type="Marker2D" parent="Spawns"]
+position = Vector2(1072, 750)
+metadata/spawn_id = 6
+
+[node name="Spawn07" type="Marker2D" parent="Spawns"]
+position = Vector2(1100, 750)
+metadata/spawn_id = 7
+
+[node name="Spawn08" type="Marker2D" parent="Spawns"]
+position = Vector2(1128, 750)
+metadata/spawn_id = 8
+
+[node name="Spawn09" type="Marker2D" parent="Spawns"]
+position = Vector2(1156, 750)
+metadata/spawn_id = 9
+
+[node name="Spawn10" type="Marker2D" parent="Spawns"]
+position = Vector2(1044, 778)
+metadata/spawn_id = 10
+
+[node name="Spawn11" type="Marker2D" parent="Spawns"]
+position = Vector2(1072, 778)
+metadata/spawn_id = 11
+
+[node name="Spawn12" type="Marker2D" parent="Spawns"]
+position = Vector2(1100, 778)
+metadata/spawn_id = 12
+
+[node name="Spawn13" type="Marker2D" parent="Spawns"]
+position = Vector2(1128, 778)
+metadata/spawn_id = 13
+
+[node name="Spawn14" type="Marker2D" parent="Spawns"]
+position = Vector2(1156, 778)
+metadata/spawn_id = 14
+
+[node name="Emergency" type="Marker2D" parent="."]
+position = Vector2(1100, 750)
+metadata/emergency = true
+
+[node name="Vents" type="Entity2D" parent="."]
+
+[node name="Vent00" type="Marker2D" parent="Vents"]
+position = Vector2(145, 395)
+metadata/vent_id = 0
+
+metadata/links = PackedInt32Array(1, 3)
+
+[node name="Grille" type="Polygon2D" parent="Vents/Vent00"]
+polygon = PackedVector2Array(-21, -14, 21, -14, 25, 14, -25, 14)
+color = Color(0.1, 0.14, 0.24, 1)
+
+[node name="Vent01" type="Marker2D" parent="Vents"]
+position = Vector2(1825, 395)
+metadata/vent_id = 1
+
+metadata/links = PackedInt32Array(2, 0)
+
+[node name="Grille" type="Polygon2D" parent="Vents/Vent01"]
+polygon = PackedVector2Array(-21, -14, 21, -14, 25, 14, -25, 14)
+color = Color(0.1, 0.14, 0.24, 1)
+
+[node name="Vent02" type="Marker2D" parent="Vents"]
+position = Vector2(1755, 885)
+metadata/vent_id = 2
+
+metadata/links = PackedInt32Array(3, 1)
+
+[node name="Grille" type="Polygon2D" parent="Vents/Vent02"]
+polygon = PackedVector2Array(-21, -14, 21, -14, 25, 14, -25, 14)
+color = Color(0.1, 0.14, 0.24, 1)
+
+[node name="Vent03" type="Marker2D" parent="Vents"]
+position = Vector2(1685, 1335)
+metadata/vent_id = 3
+
+metadata/links = PackedInt32Array(0, 2)
+
+[node name="Grille" type="Polygon2D" parent="Vents/Vent03"]
+polygon = PackedVector2Array(-21, -14, 21, -14, 25, 14, -25, 14)
+color = Color(0.1, 0.14, 0.24, 1)
+
+[node name="Doors" type="Entity2D" parent="."]
+
+[node name="Door00" type="Marker2D" parent="Doors"]
+position = Vector2(300, 438)
+metadata/door_id = 0
+
+[node name="Door01" type="Marker2D" parent="Doors"]
+position = Vector2(870, 438)
+metadata/door_id = 1
+
+[node name="Door02" type="Marker2D" parent="Doors"]
+position = Vector2(1420, 438)
+metadata/door_id = 2
+
+[node name="Door03" type="Marker2D" parent="Doors"]
+position = Vector2(1940, 438)
+metadata/door_id = 3
+
+[node name="Door04" type="Marker2D" parent="Doors"]
+position = Vector2(300, 928)
+metadata/door_id = 4
+
+[node name="Sabotages" type="Entity2D" parent="."]
+
+[node name="Sabotage00" type="Marker2D" parent="Sabotages"]
+position = Vector2(775, 315)
+metadata/sabotage_id = 0
+
+metadata/sabotage_kind = "reactor"
+
+[node name="Sabotage01" type="Marker2D" parent="Sabotages"]
+position = Vector2(2025, 315)
+metadata/sabotage_id = 1
+
+metadata/sabotage_kind = "oxygen"
+
+[node name="Sabotage02" type="Marker2D" parent="Sabotages"]
+position = Vector2(175, 305)
+metadata/sabotage_id = 2
+
+metadata/sabotage_kind = "lights"
+
+[node name="Sabotage03" type="Marker2D" parent="Sabotages"]
+position = Vector2(1785, 800)
+metadata/sabotage_id = 3
+
+metadata/sabotage_kind = "communications"
+

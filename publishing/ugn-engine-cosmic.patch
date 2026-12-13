@@ -1,0 +1,766 @@
+diff --git a/docs/NATIVE_RUNTIME_PLAY.md b/docs/NATIVE_RUNTIME_PLAY.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..dc9488a04346a9677b64e42ab6558aa10c149cbf
+--- /dev/null
++++ b/docs/NATIVE_RUNTIME_PLAY.md
+@@ -0,0 +1,43 @@
++# Native game modules in editor Play
++
++Desktop projects can use their own compiled UGN runtime while keeping the
++standard UGN editor for scene authoring. Set the project property
++`application/run/runtime_executable`, for example:
++
++```ini
++[application]
++run/runtime_executable="res://runtime/my_game_debug.exe"
++```
++
++The default is empty and preserves the editor's existing launch behavior.
++`res://` paths and plain relative file paths resolve against the project
++directory. Absolute paths are also accepted. The configured path must refer to
++an existing file. Missing files produce an actionable error before launching a
++game; a file that cannot execute produces a process launch error. Paths are
++passed directly to the operating system without shell evaluation.
++
++Play uses the selected executable with the normal `--path`, selected scene,
++debugger, breakpoint, movie and per-instance arguments. Stop continues to track
++and terminate the launched processes. The runtime must support these command
++line options. Use the unembedded game-owned `template_debug` executable built
++with `disable_path_overrides=no`, so it loads the current editable project
++directory. Rebuild that template after changing its native C++ game module.
++Scene and imported asset changes then load from the source project on the next
++Play. A finished exported game with an embedded pack is not the development
++runtime.
++
++This property controls desktop editor Play. Export still uses the project's
++custom export templates in `export_presets.cfg`. Android editor runs retain
++their existing launch path and reject a nonempty desktop runtime override.
++
++An editor built before this capability was added ignores the new setting and
++runs its own executable, so a C++ game module linked only into the custom
++runtime will not execute. Game projects should record the compatible UGN source
++revision and staff should use an editor built from that revision or later.
++The project need not bundle another editor distribution.
++
++`tests/editor/test_editor_run_runtime.cpp` verifies default behavior, project
++path resolution with spaces, absolute paths, unsupported URI schemes and
++missing runtime errors. Process creation and actual gameplay need an editor
++Play smoke test with the compatible native template in addition to these
++resolution tests.
+diff --git a/docs/classes/ProjectSettings.xml b/docs/classes/ProjectSettings.xml
+index 070fbd54541249ada9f8614f50695af06cf6d325..ed246377ca51f80a8860862554f4decf8cae4366 100644
+--- a/docs/classes/ProjectSettings.xml
++++ b/docs/classes/ProjectSettings.xml
+@@ -362,6 +362,9 @@
+ 		<member name="application/run/main_scene" type="String" setter="" getter="" default="&quot;&quot;">
+ 			Path to the main scene file that will be loaded when the project runs.
+ 		</member>
++		<member name="application/run/runtime_executable" type="String" setter="" getter="" default="&quot;&quot;">
++			Optional game-owned native runtime executable used by desktop editor Play. Leave empty to run using the editor executable. Paths starting with [code]res://[/code] and relative file paths are resolved against the project directory; absolute file paths are also supported. The editor reports an error if the configured file is missing. The selected runtime receives the normal project path, scene, debugger, movie, and per-instance arguments and must support those options. Use an unembedded native debug template built with project path overrides enabled when developing a custom C++ game module. This setting changes editor Play only and does not select export templates. See [code]docs/NATIVE_RUNTIME_PLAY.md[/code] in the source repository.
++		</member>
+ 		<member name="application/run/max_fps" type="int" setter="" getter="" default="0">
+ 			Maximum number of frames per second allowed. A value of [code]0[/code] means "no limit". The actual number of frames per second may still be below this value if the CPU or GPU cannot keep up with the project logic and rendering.
+ 			Limiting the FPS can be useful to reduce system power consumption, which reduces heat and noise emissions (and improves battery life on mobile devices).
+diff --git a/engine/core/config/project_settings.cpp b/engine/core/config/project_settings.cpp
+index 6e81df8f0a02e541f9a7efd0d206cd59fcf5ce8e..2822531ebd7dfe2f2e0bf24d86486eb82724ac8d 100644
+--- a/engine/core/config/project_settings.cpp
++++ b/engine/core/config/project_settings.cpp
+@@ -1626,6 +1626,7 @@ ProjectSettings::ProjectSettings() {
+ 	GLOBAL_DEF_BASIC("application/config/version", "");
+ 	GLOBAL_DEF_INTERNAL(PropertyInfo(Variant::STRING, "application/config/tags"), PackedStringArray());
+ 	GLOBAL_DEF_BASIC(PropertyInfo(Variant::STRING, "application/run/main_scene", PROPERTY_HINT_FILE, "*.oscn,*.oscnb,*.oresb"), "");
++	GLOBAL_DEF(PropertyInfo(Variant::STRING, "application/run/runtime_executable", PROPERTY_HINT_GLOBAL_FILE), "");
+ 	GLOBAL_DEF("application/run/disable_stdout", false);
+ 	GLOBAL_DEF("application/run/disable_stderr", false);
+ 	GLOBAL_DEF("application/run/print_header", true);
+diff --git a/engine/editor/doc/editor_help.cpp b/engine/editor/doc/editor_help.cpp
+index d404ba2ad25a2c7cd2f7cc76d68eb56105348863..72101cc9f6cfd2bc51bbe6015b6f6fc37f8765c1 100644
+--- a/engine/editor/doc/editor_help.cpp
++++ b/engine/editor/doc/editor_help.cpp
+@@ -2860,6 +2860,14 @@ static void _load_script_doc_cache(bool p_changes) {
+ }
+ 
+ void EditorHelp::load_script_doc_cache() {
++	// Native documentation workers and filesystem signals can enqueue this
++	// callback before a short headless import tears down the editor. Project
++	// settings remain loaded after EditorNode and its filesystem are destroyed.
++	// Check every required service before is_cmdline_mode() or cache path access.
++	if (!doc || !ProjectSettings::get_singleton() || !EditorNode::get_singleton() ||
++			!EditorFileSystem::get_singleton() || !EditorPaths::get_singleton()) {
++		return;
++	}
+ 	if (!ProjectSettings::get_singleton()->is_project_loaded()) {
+ 		print_verbose("Skipping loading script doc cache since no project is open.");
+ 		return;
+@@ -2934,6 +2942,12 @@ static void _regenerate_script_doc_cache(bool p_changes) {
+ }
+ 
+ void EditorHelp::regenerate_script_doc_cache() {
++	// This is also a deferred callback, including after a corrupt cache load.
++	// Do not reconnect signals, access cache paths or start workers on teardown.
++	if (!doc || !ProjectSettings::get_singleton() || !EditorNode::get_singleton() ||
++			!EditorFileSystem::get_singleton() || !EditorPaths::get_singleton()) {
++		return;
++	}
+ 	if (EditorFileSystem::get_singleton()->is_scanning()) {
+ 		// Wait until EditorFileSystem scanning is complete to use updated filesystem structure.
+ 		EditorFileSystem::get_singleton()->connect(SNAME("sources_changed"), callable_mp_static(_regenerate_script_doc_cache), CONNECT_ONE_SHOT);
+diff --git a/engine/editor/run/editor_run.cpp b/engine/editor/run/editor_run.cpp
+index e9073027ebe73a5acb32ea92c04ce2d0b15967d4..b6a9c7f7ac9a790d988ffb02106078aa822bedca 100644
+--- a/engine/editor/run/editor_run.cpp
++++ b/engine/editor/run/editor_run.cpp
+@@ -5,6 +5,7 @@
+ 
+ #include "core/config/project_settings.h"
+ #include "core/io/config_file.h"
++#include "core/io/file_access.h"
+ #include "core/os/os.h"
+ #include "editor/debugger/editor_debugger_node.h"
+ #include "editor/editor_node.h"
+@@ -21,8 +22,44 @@ String EditorRun::get_running_scene() const {
+ 	return running_scene;
+ }
+ 
++Error EditorRun::resolve_runtime_executable(const String &p_configured, const String &p_editor_executable,
++		const String &p_project_directory, String &r_executable, String &r_error) {
++	r_executable.clear();
++	r_error.clear();
++	String configured = p_configured.strip_edges().replace_char('\\', '/');
++	if (configured.is_empty()) {
++		r_executable = p_editor_executable;
++		return OK;
++	}
++	if (configured.begins_with("res://")) {
++		configured = p_project_directory.path_join(configured.trim_prefix("res://"));
++	} else if (configured.contains("://")) {
++		r_error = "The native runtime executable must use res://, a project-relative file path, or an absolute file path.";
++		return ERR_INVALID_PARAMETER;
++	} else if (configured.is_relative_path()) {
++		configured = p_project_directory.path_join(configured);
++	}
++	configured = configured.simplify_path();
++	if (!configured.is_absolute_path() || !FileAccess::exists(configured)) {
++		r_error = vformat("Native runtime executable '%s' was not found. Build the project's native runtime or clear Application > Run > Runtime Executable to use the editor runtime.", configured);
++		return ERR_FILE_NOT_FOUND;
++	}
++	r_executable = configured;
++	return OK;
++}
++
+ Error EditorRun::run(const String &p_scene, const String &p_write_movie, const Vector<String> &p_run_args) {
+ 	List<String> args;
++	const String configured_runtime = GLOBAL_GET("application/run/runtime_executable");
++	String exec;
++	String resolution_error;
++	Error resolution = resolve_runtime_executable(configured_runtime, OS::get_singleton()->get_executable_path(),
++			ProjectSettings::get_singleton()->get_resource_path(), exec, resolution_error);
++	ERR_FAIL_COND_V_MSG(resolution != OK, resolution, resolution_error);
++#ifdef ANDROID_ENABLED
++	ERR_FAIL_COND_V_MSG(!configured_runtime.strip_edges().is_empty(), ERR_UNAVAILABLE,
++			"A custom native runtime executable is supported by desktop editor Play. Clear Application > Run > Runtime Executable to run on Android.");
++#endif
+ 
+ 	for (const String &a : Main::get_forwardable_cli_arguments(Main::CLI_SCOPE_PROJECT)) {
+ 		args.push_back(a);
+@@ -133,7 +170,6 @@ Error EditorRun::run(const String &p_scene, const String &p_write_movie, const V
+ 		}
+ 	}
+ 
+-	String exec = OS::get_singleton()->get_executable_path();
+ 	int instance_count = RunInstancesDialog::get_singleton()->get_instance_count();
+ 	for (int i = 0; i < instance_count; i++) {
+ 		List<String> instance_args(args);
+@@ -161,8 +197,9 @@ Error EditorRun::run(const String &p_scene, const String &p_write_movie, const V
+ 		}
+ 
+ 		ProcessID pid = 0;
+-		Error err = OS::get_singleton()->create_instance(instance_args, &pid);
+-		ERR_FAIL_COND_V(err, err);
++		Error err = configured_runtime.strip_edges().is_empty() ? OS::get_singleton()->create_instance(instance_args, &pid) :
++				OS::get_singleton()->create_process(exec, instance_args, &pid);
++		ERR_FAIL_COND_V_MSG(err != OK, err, vformat("Could not launch project runtime '%s'. Check that it is an executable for this platform and rebuild it if necessary.", exec));
+ 		if (pid != 0) {
+ 			pids.push_back(pid);
+ 		}
+diff --git a/engine/editor/run/editor_run.h b/engine/editor/run/editor_run.h
+index 5db133748060341d0b09a08ccb0faac8b0c625c9..e0ca6f6500495988c095b79750c59892be4e68d5 100644
+--- a/engine/editor/run/editor_run.h
++++ b/engine/editor/run/editor_run.h
+@@ -53,6 +53,10 @@ public:
+ 	ProcessID get_current_process() const;
+ 
+ 	static bool request_screenshot(const Callable &p_callback);
++	// Resolve a game-owned native template without launching a process. Empty
++	// configuration retains the editor's platform-specific create_instance path.
++	static Error resolve_runtime_executable(const String &p_configured, const String &p_editor_executable,
++			const String &p_project_directory, String &r_executable, String &r_error);
+ 
+ 	static WindowPlacement get_window_placement();
+ 
+diff --git a/engine/modules/world/controllers/explore_city_controller.cpp b/engine/modules/world/controllers/explore_city_controller.cpp
+index 649ca2987df3cc9551d66a36612ab49ca8e45bf4..a9c596e7953284dfda2fdf7db403547df1411f20 100644
+--- a/engine/modules/world/controllers/explore_city_controller.cpp
++++ b/engine/modules/world/controllers/explore_city_controller.cpp
+@@ -40,13 +40,13 @@ bool ExploreCityController3D::_held(const StringName &p_action) {
+ 	return InputMap::get_singleton()->has_action(p_action) && Input::get_singleton()->is_action_pressed(p_action);
+ }
+ 
+-float ExploreCityController3D::_hull_center(TravelMode p_mode) {
+-	return p_mode == HELICOPTER ? 1.8f : (p_mode == CAR ? 0.8f : 0.95f);
++float ExploreCityController3D::_hull_center(TravelMode p_mode) const {
++	return hull_centers[p_mode];
+ }
+ 
+-float ExploreCityController3D::_clearance(TravelMode p_mode) {
++float ExploreCityController3D::_clearance(TravelMode p_mode) const {
+ 	// Circumscribed footprint also clears corners when a vehicle turns.
+-	return p_mode == HELICOPTER ? 6.05f : (p_mode == CAR ? 2.6f : (p_mode == BICYCLE ? 1.2f : 0.4f));
++	return hull_clearance[p_mode];
+ }
+ 
+ Ref<Shape3D> ExploreCityController3D::_make_hull(TravelMode p_mode) {
+@@ -162,7 +162,7 @@ void ExploreCityController3D::unhandled_input(const Ref<InputEvent> &p_event) {
+ 		return;
+ 	}
+ 	const char *mode_actions[] = { "city_walk", "city_car", "city_bicycle", "city_fly" };
+-	for (int i = WALK; i <= HELICOPTER; i++) {
++	for (int i = WALK; mode_shortcuts_enabled && i <= HELICOPTER; i++) {
+ 		if (p_event->is_action_pressed(mode_actions[i])) {
+ 			set_travel_mode(i);
+ 			return;
+@@ -268,6 +268,11 @@ bool ExploreCityController3D::_find_arrival(const Vector2 &p_point, TravelMode p
+ }
+ 
+ bool ExploreCityController3D::teleport_to(const Vector2 &p_point) {
++	// Streaming listeners synchronously prepare collision around the requested
++	// destination before the normal ground and full-hull checks run.
++	if (p_point.is_finite() && layout.is_valid() && layout->get_bounds().has_point(p_point)) {
++		emit_signal(SNAME("teleport_requested"), p_point);
++	}
+ 	Vector3 arrival;
+ 	if (Engine::get_singleton()->is_editor_hint() || !_find_arrival(p_point, travel_mode, arrival)) {
+ 		return false;
+@@ -353,6 +358,35 @@ void ExploreCityController3D::apply_look(const Vector2 &p_pixels) {
+ 	look_idle = 0;
+ }
+ 
++void ExploreCityController3D::set_mode_hull(int p_mode, const Ref<Shape3D> &p_shape, float p_center_height) {
++	ERR_FAIL_INDEX(p_mode, 4);
++	ERR_FAIL_COND(p_shape.is_null() || !Math::is_finite(p_center_height) || p_center_height < 0);
++	float radius = 0;
++	if (const BoxShape3D *box = Object::cast_to<BoxShape3D>(p_shape.ptr())) {
++		const Vector3 size = box->get_size();
++		radius = Vector2(size.x, size.z).length() * 0.5f + 0.04f;
++	} else if (const CapsuleShape3D *capsule = Object::cast_to<CapsuleShape3D>(p_shape.ptr())) {
++		radius = capsule->get_radius() + 0.05f;
++	} else if (const SphereShape3D *sphere = Object::cast_to<SphereShape3D>(p_shape.ptr())) {
++		radius = sphere->get_radius() + 0.05f;
++	} else {
++		ERR_FAIL_MSG("Travel hulls must be a box, capsule, or sphere.");
++	}
++	ERR_FAIL_COND(!Math::is_finite(radius) || radius <= 0);
++	hulls[p_mode] = p_shape;
++	hull_centers[p_mode] = p_center_height;
++	hull_clearance[p_mode] = radius;
++	if (travel_mode == p_mode && is_inside_stage() && !Engine::get_singleton()->is_editor_hint()) {
++		_apply_hull();
++	}
++}
++
++void ExploreCityController3D::reset_camera() {
++	camera_yaw = get_global_rotation().y;
++	camera_reset = true;
++	look_idle = 2;
++}
++
+ void ExploreCityController3D::_step_walk(const Vector2 &p_move, bool p_jump, bool p_run, float p_delta) {
+ 	const Vector3 wish = Basis(Vector3(0, 1, 0), camera_yaw).xform(Vector3(p_move.x, 0, p_move.y));
+ 	const Vector3 desired = wish * (p_run ? run_speed : walk_speed);
+@@ -643,6 +677,10 @@ void ExploreCityController3D::register_members() {
+ 	ClassRegistry::bind_method(D_METHOD("set_touch_move", "move"), &ExploreCityController3D::set_touch_move);
+ 	ClassRegistry::bind_method(D_METHOD("set_touch_action", "ascend", "descend"), &ExploreCityController3D::set_touch_action);
+ 	ClassRegistry::bind_method(D_METHOD("apply_look", "pixels"), &ExploreCityController3D::apply_look);
++	ClassRegistry::bind_method(D_METHOD("set_mode_hull", "mode", "shape", "center_height"), &ExploreCityController3D::set_mode_hull);
++	ClassRegistry::bind_method(D_METHOD("reset_camera"), &ExploreCityController3D::reset_camera);
++	ClassRegistry::bind_method(D_METHOD("set_mode_shortcuts_enabled", "enabled"), &ExploreCityController3D::set_mode_shortcuts_enabled);
++	ClassRegistry::bind_method(D_METHOD("is_mode_shortcuts_enabled"), &ExploreCityController3D::is_mode_shortcuts_enabled);
+ 	ClassRegistry::bind_method(D_METHOD("set_camera_path", "path"), &ExploreCityController3D::set_camera_path);
+ 	ClassRegistry::bind_method(D_METHOD("get_camera_path"), &ExploreCityController3D::get_camera_path);
+ 	ClassRegistry::bind_method(D_METHOD("set_visual_path", "mode", "path"), &ExploreCityController3D::set_visual_path);
+@@ -664,6 +702,7 @@ void ExploreCityController3D::register_members() {
+ 
+ 	ADD_PROPERTY(PropertyInfo(Variant::OBJECT, "layout", PROPERTY_HINT_RESOURCE_TYPE, "ExploreCityLayout"), "set_layout", "get_layout");
+ 	ADD_PROPERTY(PropertyInfo(Variant::INT, "travel_mode", PROPERTY_HINT_ENUM, "Walk,Car,Bicycle,Helicopter"), "set_travel_mode", "get_travel_mode");
++	ADD_PROPERTY(PropertyInfo(Variant::BOOL, "mode_shortcuts_enabled"), "set_mode_shortcuts_enabled", "is_mode_shortcuts_enabled");
+ 	ADD_PROPERTY(PropertyInfo(Variant::ENTITY_PATH, "camera", PROPERTY_HINT_ENTITY_PATH_VALID_TYPES, "Camera3D"), "set_camera_path", "get_camera_path");
+ 	ADD_PROPERTY(PropertyInfo(Variant::FLOAT, "walk_speed", PROPERTY_HINT_RANGE, "0.1,30,0.1,suffix:m/s"), "set_walk_speed", "get_walk_speed");
+ 	ADD_PROPERTY(PropertyInfo(Variant::FLOAT, "run_speed", PROPERTY_HINT_RANGE, "0.1,40,0.1,suffix:m/s"), "set_run_speed", "get_run_speed");
+@@ -674,6 +713,7 @@ void ExploreCityController3D::register_members() {
+ 	ADD_PROPERTY(PropertyInfo(Variant::INT, "ground_collision_mask", PROPERTY_HINT_LAYERS_3D_PHYSICS), "set_ground_collision_mask", "get_ground_collision_mask");
+ 
+ 	ADD_SIGNAL(MethodInfo("map_toggled", PropertyInfo(Variant::BOOL, "open")));
++	ADD_SIGNAL(MethodInfo("teleport_requested", PropertyInfo(Variant::VECTOR2, "world_position")));
+ 	ADD_SIGNAL(MethodInfo("travel_mode_changed", PropertyInfo(Variant::INT, "mode")));
+ 	ADD_SIGNAL(MethodInfo("travel_mode_rejected", PropertyInfo(Variant::INT, "mode")));
+ 	BIND_ENUM_CONSTANT(WALK);
+diff --git a/engine/modules/world/controllers/explore_city_controller.h b/engine/modules/world/controllers/explore_city_controller.h
+index f40254c8284ec27bb214bcc1dea06544b9171fa0..d5ad97a582e162b291bb36660bd5b07f4e2ed6b3 100644
+--- a/engine/modules/world/controllers/explore_city_controller.h
++++ b/engine/modules/world/controllers/explore_city_controller.h
+@@ -53,16 +53,19 @@ private:
+ 	bool touch_descend = false;
+ 	bool jump_was_held = false;
+ 	bool map_open = false;
++	bool mode_shortcuts_enabled = true;
+ 	bool camera_reset = true;
+ 	int look_pointer = -1;
+ 	Vector3 last_safe_position;
+ 	Ref<SphereShape3D> camera_probe;
+ 	Ref<Shape3D> hulls[4];
++	float hull_centers[4] = { 0.95f, 0.8f, 0.95f, 1.8f };
++	float hull_clearance[4] = { 0.4f, 2.6f, 1.2f, 6.05f };
+ 
+ 	static bool _held(const StringName &p_action);
+ 	static Ref<Shape3D> _make_hull(TravelMode p_mode);
+-	static float _hull_center(TravelMode p_mode);
+-	static float _clearance(TravelMode p_mode);
++	float _hull_center(TravelMode p_mode) const;
++	float _clearance(TravelMode p_mode) const;
+ 	CollisionShape3D *_get_holder() const;
+ 	Camera3D *_get_camera() const;
+ 	Entity3D *_get_visual(TravelMode p_mode) const;
+@@ -97,6 +100,10 @@ public:
+ 	void set_touch_move(const Vector2 &p_move);
+ 	void set_touch_action(bool p_ascend, bool p_descend);
+ 	void apply_look(const Vector2 &p_pixels);
++	void set_mode_hull(int p_mode, const Ref<Shape3D> &p_shape, float p_center_height);
++	void reset_camera();
++	void set_mode_shortcuts_enabled(bool p_enabled) { mode_shortcuts_enabled = p_enabled; }
++	bool is_mode_shortcuts_enabled() const { return mode_shortcuts_enabled; }
+ 	void set_camera_path(const EntityPath &p_path) {
+ 		camera_path = p_path;
+ 		camera_reset = true;
+diff --git a/engine/modules/world/controllers/explore_city_map.cpp b/engine/modules/world/controllers/explore_city_map.cpp
+index db8e76b613f82fd294f8de9ef99096b6ccfa71d5..04c14c754eccb3e69c78b12d20208d39698dcc95 100644
+--- a/engine/modules/world/controllers/explore_city_map.cpp
++++ b/engine/modules/world/controllers/explore_city_map.cpp
+@@ -98,6 +98,8 @@ void ExploreCityMap::_draw_map(bool p_full) {
+ 			draw_rect(rect, Color(0.81, 0.81, 0.70), false, 1);
+ 		}
+ 	}
++	Vector<Rect2> landmark_labels;
++	const bool declutter = layout->get_bounds().size.length() > 1000;
+ 	for (const Variant &item : layout->get_landmarks()) {
+ 		if (item.get_type() != Variant::DICTIONARY) {
+ 			continue;
+@@ -110,7 +112,19 @@ void ExploreCityMap::_draw_map(bool p_full) {
+ 		if (view.grow(-12).has_point(point)) {
+ 			draw_circle(point, 4, Color(1, 0.77, 0.35));
+ 			if (p_full) {
+-				_text(point + Vector2(9, -7), mark.get("name", "Landmark"), 14);
++				const String name = mark.get("name", "Landmark");
++				const Vector2 text_at = point + Vector2(9, -7);
++				const Ref<Font> font = get_theme_default_font();
++				const Vector2 extent = font.is_valid() ? font->get_string_size(name, HORIZONTAL_ALIGNMENT_LEFT, -1, 14) : Vector2(120, 18);
++				const Rect2 label(text_at - Vector2(0, 16), extent + Vector2(5, 4));
++				bool overlaps = false;
++				for (const Rect2 &previous : landmark_labels) {
++					overlaps = overlaps || previous.intersects(label);
++				}
++				if (!declutter || !overlaps) {
++					_text(text_at, name, 14);
++					landmark_labels.push_back(label);
++				}
+ 			}
+ 		}
+ 	}
+@@ -138,16 +152,41 @@ void ExploreCityMap::_zoom_at(real_t p_factor, const Vector2 &p_at) {
+ 		return;
+ 	}
+ 	const Vector2 before = ExploreCityLayout::unproject(p_at, center, zoom, _view(true));
+-	zoom = CLAMP(zoom * p_factor, real_t(0.5), real_t(12));
++	zoom = CLAMP(zoom * p_factor, _minimum_zoom(), real_t(12));
+ 	center += before - ExploreCityLayout::unproject(p_at, center, zoom, _view(true));
+ }
+ 
++real_t ExploreCityMap::_minimum_zoom() const {
++	const ExploreCityController3D *actor = _controller();
++	if (actor && actor->get_layout().is_valid()) {
++		const Vector2 size = actor->get_layout()->get_bounds().size;
++		return MIN(real_t(0.5), MIN(_view(true).size.x / size.x, _view(true).size.y / size.y) * real_t(0.7));
++	}
++	return 0.5;
++}
++
++void ExploreCityMap::set_waypoint(const Vector2 &p_world) {
++	if (p_world.is_finite()) {
++		waypoint = p_world;
++		has_waypoint = true;
++		queue_redraw();
++	}
++}
++
+ void ExploreCityMap::_select_destination(const Vector2 &p_at) {
+ 	ExploreCityController3D *actor = _controller();
+ 	if (actor == nullptr || !_view(true).has_point(p_at)) {
+ 		return;
+ 	}
+ 	const Vector2 destination = ExploreCityLayout::unproject(p_at, center, zoom, _view(true));
++	if (!teleport_enabled) {
++		if (actor->get_layout().is_valid() && actor->get_layout()->get_bounds().has_point(destination)) {
++			set_waypoint(destination);
++			emit_signal(SNAME("waypoint_selected"), destination);
++			status = "GPS destination marked. Drag to pan; scroll or pinch to zoom.";
++		}
++		return;
++	}
+ 	if (actor->teleport_to(destination)) {
+ 		const Vector3 arrived = actor->get_global_position();
+ 		waypoint = Vector2(arrived.x, arrived.z);
+@@ -201,7 +240,7 @@ void ExploreCityMap::_pointer(const Vector2 &p_at, int p_index, bool p_pressed,
+ 		actor->set_touch_action(up_pointer != -1, down_pointer != -1);
+ 		return;
+ 	}
+-	for (int i = 0; i < 4; i++) {
++	for (int i = 0; show_mode_buttons && i < 4; i++) {
+ 		if (_mode_button(i).has_point(p_at)) {
+ 			_reset_touches();
+ 			actor->set_travel_mode(i);
+@@ -291,7 +330,7 @@ void ExploreCityMap::gui_input(const Ref<InputEvent> &p_event) {
+ 	if (mouse.is_valid() && mouse->get_device() != InputEvent::DEVICE_ID_EMULATION) {
+ 		if (mouse->get_button_index() == MouseButton::LEFT) {
+ 			bool over_ui = _map_button().has_point(mouse->get_position()) || _view(false).has_point(mouse->get_position());
+-			for (int i = 0; i < 4; i++) {
++			for (int i = 0; show_mode_buttons && i < 4; i++) {
+ 				over_ui = over_ui || _mode_button(i).has_point(mouse->get_position());
+ 			}
+ 			if (actor->is_map_open() || over_ui || map_pointer == -2) {
+@@ -345,7 +384,12 @@ void ExploreCityMap::_notification(int p_what) {
+ 					if (was_open) {
+ 						const Vector3 pos = actor->get_global_position();
+ 						center = Vector2(pos.x, pos.z);
+-						status = "Tap to travel / drag to pan / scroll or pinch to zoom";
++						if (actor->get_layout().is_valid() && actor->get_layout()->get_bounds().size.length() > 1000) {
++							const Rect2 bounds = actor->get_layout()->get_bounds();
++							center = bounds.get_center();
++							zoom = MIN(_view(true).size.x / bounds.size.x, _view(true).size.y / bounds.size.y) * 0.92;
++						}
++						status = teleport_enabled ? "Tap to travel / drag to pan / scroll or pinch to zoom" : "Tap for GPS / drag to pan / scroll or pinch to zoom";
+ 					}
+ 				}
+ 			}
+@@ -368,7 +412,7 @@ void ExploreCityMap::_notification(int p_what) {
+ 			}
+ 			_draw_map(full);
+ 			static const char *names[] = { "1  WALK", "2  DRIVE", "3  CYCLE", "4  FLY" };
+-			for (int i = 0; i < 4; i++) {
++			for (int i = 0; show_mode_buttons && i < 4; i++) {
+ 				_button(_mode_button(i), names[i], actor && actor->get_travel_mode() == i);
+ 			}
+ 			_button(_map_button(), full ? "CLOSE / M" : "MAP / M");
+@@ -377,12 +421,12 @@ void ExploreCityMap::_notification(int p_what) {
+ 				_button(_zoom_button(false), "-");
+ 				_text(Vector2(20, get_size().y - 82), status, 15);
+ 			} else {
+-				if (!touch_visible) {
++				if (!touch_visible && show_mode_buttons) {
+ 					draw_rect(Rect2(18, 66, MIN(740.0f, MAX(1.0f, get_size().x - 272)), 50), Color(0.025, 0.05, 0.075, 0.9));
+ 					_text(Vector2(28, 85), "WASD move   Shift run   Space jump / brake / rise   Ctrl descend", 14);
+ 					_text(Vector2(28, 106), "Hold right mouse and drag to look   M opens the map", 14);
+ 				}
+-				if (actor) {
++				if (actor && show_mode_buttons) {
+ 					_text(Vector2(20, get_size().y - 26), vformat("MERIDIAN  /  %d km/h", int(actor->get_velocity().length() * 3.6)), 15);
+ 				}
+ 				if (touch_visible) {
+@@ -405,6 +449,17 @@ void ExploreCityMap::register_members() {
+ 	ClassRegistry::bind_method(D_METHOD("get_controller_path"), &ExploreCityMap::get_controller_path);
+ 	ClassRegistry::bind_method(D_METHOD("set_touch_visible", "visible"), &ExploreCityMap::set_touch_visible);
+ 	ClassRegistry::bind_method(D_METHOD("is_touch_visible"), &ExploreCityMap::is_touch_visible);
++	ClassRegistry::bind_method(D_METHOD("set_show_mode_buttons", "show"), &ExploreCityMap::set_show_mode_buttons);
++	ClassRegistry::bind_method(D_METHOD("is_show_mode_buttons"), &ExploreCityMap::is_show_mode_buttons);
++	ClassRegistry::bind_method(D_METHOD("set_teleport_enabled", "enabled"), &ExploreCityMap::set_teleport_enabled);
++	ClassRegistry::bind_method(D_METHOD("is_teleport_enabled"), &ExploreCityMap::is_teleport_enabled);
++	ClassRegistry::bind_method(D_METHOD("set_waypoint", "world_position"), &ExploreCityMap::set_waypoint);
++	ClassRegistry::bind_method(D_METHOD("get_waypoint"), &ExploreCityMap::get_waypoint);
++	ClassRegistry::bind_method(D_METHOD("has_destination"), &ExploreCityMap::has_destination);
++	ClassRegistry::bind_method(D_METHOD("clear_waypoint"), &ExploreCityMap::clear_waypoint);
+ 	ADD_PROPERTY(PropertyInfo(Variant::ENTITY_PATH, "controller_path", PROPERTY_HINT_ENTITY_PATH_VALID_TYPES, "ExploreCityController3D"), "set_controller_path", "get_controller_path");
+ 	ADD_PROPERTY(PropertyInfo(Variant::BOOL, "touch_visible"), "set_touch_visible", "is_touch_visible");
++	ADD_PROPERTY(PropertyInfo(Variant::BOOL, "show_mode_buttons"), "set_show_mode_buttons", "is_show_mode_buttons");
++	ADD_PROPERTY(PropertyInfo(Variant::BOOL, "teleport_enabled"), "set_teleport_enabled", "is_teleport_enabled");
++	ADD_SIGNAL(MethodInfo("waypoint_selected", PropertyInfo(Variant::VECTOR2, "world_position")));
+ }
+diff --git a/engine/modules/world/controllers/explore_city_map.h b/engine/modules/world/controllers/explore_city_map.h
+index dd867c8a18be11e7e951164c061afcaf1f675e7f..59ac67243cec25f456f3b941415dddf183e6e6e7 100644
+--- a/engine/modules/world/controllers/explore_city_map.h
++++ b/engine/modules/world/controllers/explore_city_map.h
+@@ -14,6 +14,8 @@ class ExploreCityMap : public Control {
+ 	real_t zoom = 1.7;
+ 	bool was_open = false;
+ 	bool touch_visible = false;
++	bool show_mode_buttons = true;
++	bool teleport_enabled = true;
+ 	bool has_waypoint = false;
+ 	Vector2 waypoint;
+ 	String status;
+@@ -42,6 +44,7 @@ class ExploreCityMap : public Control {
+ 	void _button(const Rect2 &p_rect, const String &p_text, bool p_active = false);
+ 	void _draw_map(bool p_full);
+ 	void _zoom_at(real_t p_factor, const Vector2 &p_at);
++	real_t _minimum_zoom() const;
+ 	void _pointer(const Vector2 &p_at, int p_index, bool p_pressed, bool p_canceled = false);
+ 	void _drag(const Vector2 &p_at, int p_index, const Vector2 &p_relative);
+ 	void _reset_touches();
+@@ -61,4 +64,18 @@ public:
+ 		queue_redraw();
+ 	}
+ 	bool is_touch_visible() const { return touch_visible; }
++	void set_show_mode_buttons(bool p_show) {
++		show_mode_buttons = p_show;
++		queue_redraw();
++	}
++	bool is_show_mode_buttons() const { return show_mode_buttons; }
++	void set_teleport_enabled(bool p_enabled) { teleport_enabled = p_enabled; }
++	bool is_teleport_enabled() const { return teleport_enabled; }
++	void set_waypoint(const Vector2 &p_world);
++	Vector2 get_waypoint() const { return waypoint; }
++	bool has_destination() const { return has_waypoint; }
++	void clear_waypoint() {
++		has_waypoint = false;
++		queue_redraw();
++	}
+ };
+diff --git a/engine/modules/world/controllers/tests/test_explore_city_controller.h b/engine/modules/world/controllers/tests/test_explore_city_controller.h
+index bc044b2b838b3acac8b66392be66525b34423a4f..2823be2f0036a5c4db963b5e8a588f91cdec24f0 100644
+--- a/engine/modules/world/controllers/tests/test_explore_city_controller.h
++++ b/engine/modules/world/controllers/tests/test_explore_city_controller.h
+@@ -80,6 +80,24 @@ TEST_CASE("[Stage][ExploreCity] Teleport searches around a building and resets v
+ 	CHECK(rig.player->get_travel_mode() == ExploreCityController3D::CAR);
+ }
+ 
++TEST_CASE("[Stage][ExploreCity] Runtime equipment can supply the real truck collision hull") {
++	Rig rig(ExploreCityController3D::CAR);
++	CHECK(rig.player->is_mode_shortcuts_enabled());
++	rig.player->set_mode_shortcuts_enabled(false);
++	CHECK_FALSE(rig.player->is_mode_shortcuts_enabled());
++	Ref<BoxShape3D> truck;
++	truck.instantiate();
++	truck->set_size(Vector3(2.5, 3.2, 7.0));
++	rig.player->set_mode_hull(ExploreCityController3D::CAR, truck, 1.6f);
++	CollisionShape3D *holder = Object::cast_to<CollisionShape3D>(rig.player->get_entity(EntityPath("Shape")));
++	REQUIRE(holder != nullptr);
++	CHECK(holder->get_shape() == truck);
++	CHECK(holder->get_position().y == doctest::Approx(1.6));
++	REQUIRE(rig.player->teleport_to(Vector2(20, 0)));
++	const Vector3 position = rig.player->get_global_position();
++	CHECK_FALSE(Rect2(16, -4, 8, 8).grow(3.7f).has_point(Vector2(position.x, position.z)));
++}
++
+ TEST_CASE("[Stage][ExploreCity] Failed and nonfinite teleport leave actor state intact") {
+ 	Rig rig;
+ 	const Vector3 before = rig.player->get_global_position();
+diff --git a/engine/modules/world/controllers/tests/test_explore_city_map_input.h b/engine/modules/world/controllers/tests/test_explore_city_map_input.h
+index a560170eea1ced6de1cf4651e416c4158b6ad692..41d6f8b124a7630a8948ad451930177f854305fe 100644
+--- a/engine/modules/world/controllers/tests/test_explore_city_map_input.h
++++ b/engine/modules/world/controllers/tests/test_explore_city_map_input.h
+@@ -66,6 +66,24 @@ TEST_CASE("[Stage][ExploreCity][MapInput] A native mouse click teleports and cle
+ 	CHECK(rig.player->get_velocity() == Vector3());
+ }
+ 
++TEST_CASE("[Stage][ExploreCity][MapInput] GPS selection retains the actor and vehicle state") {
++	Rig rig;
++	CHECK(rig.map->is_teleport_enabled());
++	CHECK(rig.map->is_show_mode_buttons());
++	rig.map->set_teleport_enabled(false);
++	rig.map->set_show_mode_buttons(false);
++	const Vector3 before = rig.player->get_global_position();
++	rig.player->set_velocity(Vector3(3, 0, 2));
++	rig.mouse(Vector2(514, 301), true);
++	rig.mouse(Vector2(514, 301), false);
++	CHECK(rig.player->get_global_position() == before);
++	CHECK(rig.player->get_velocity() == Vector3(3, 0, 2));
++	CHECK(rig.map->has_destination());
++	CHECK(rig.map->get_waypoint().distance_to(Vector2(20, -20)) < 0.01f);
++	rig.map->clear_waypoint();
++	CHECK_FALSE(rig.map->has_destination());
++}
++
+ TEST_CASE("[Stage][ExploreCity][MapInput] Touch panning preserves the actor until a later tap") {
+ 	Rig rig;
+ 	const Vector3 before = rig.player->get_global_position();
+diff --git a/engine/systems/audio/audio_system.cpp b/engine/systems/audio/audio_system.cpp
+index 5a9ad2ceb087ca9c038fdbd1a416140ec81e4015..6e717ffae8eaeec19d9560ef5b9fbbe8aa0c39e2 100644
+--- a/engine/systems/audio/audio_system.cpp
++++ b/engine/systems/audio/audio_system.cpp
+@@ -1456,6 +1456,13 @@ void AudioSystem::finish() {
+ 	for (int i = 0; i < AudioDriverManager::get_driver_count(); i++) {
+ 		AudioDriverManager::get_driver(i)->finish();
+ 	}
++	// stop_playback_stream fades out on the mixing thread. Once the drivers
++	// have joined, no later mix can retire a looping or just-stopped stream.
++	// Release those nodes on the main thread before resource shutdown.
++	for (AudioStreamPlaybackListNode *playback : playback_list) {
++		_delete_stream_playback_list_node(playback);
++	}
++	_cleanup_lists();
+ 
+ 	for (int i = 0; i < buses.size(); i++) {
+ 		memdelete(buses[i]);
+diff --git a/tests/editor/test_editor_help_shutdown.cpp b/tests/editor/test_editor_help_shutdown.cpp
+new file mode 100644
+index 0000000000000000000000000000000000000000..c5d62805e6d8c881305a0b0f65c71626bf9f35fe
+--- /dev/null
++++ b/tests/editor/test_editor_help_shutdown.cpp
+@@ -0,0 +1,62 @@
++/**************************************************************************/
++/*  test_editor_help_shutdown.cpp                                         */
++
++#include "tests/test_macros.h"
++
++TEST_FORCE_LINK(test_editor_help_shutdown)
++
++#ifdef TOOLS_ENABLED
++
++#include "core/object/callable_mp.h"
++#include "core/object/message_queue.h"
++#include "editor/doc/editor_help.h"
++#include "editor/editor_node.h"
++#include "editor/file_system/editor_file_system.h"
++#include "tests/test_utils.h"
++
++namespace TestEditorHelpShutdown {
++
++struct LoadedProjectScope {
++	bool previous = TestProjectSettingsInternalsAccessor::project_loaded();
++	LoadedProjectScope() {
++		// Match headless import shutdown: project configuration is still loaded
++		// after the editor node, docs and filesystem have already been destroyed.
++		TestProjectSettingsInternalsAccessor::project_loaded() = true;
++	}
++	~LoadedProjectScope() {
++		TestProjectSettingsInternalsAccessor::project_loaded() = previous;
++	}
++};
++
++// Deliberately omit the [Editor] test tag. These callbacks must be harmless
++// without constructing editor services or creating editor cache directories.
++TEST_CASE("[EditorHelp][Shutdown] Script cache callbacks tolerate destroyed editor services") {
++	if (EditorNode::get_singleton() || EditorFileSystem::get_singleton() || EditorHelp::get_doc_data()) {
++		FAIL_CHECK("Shutdown regression requires no live editor services or documentation.");
++		return;
++	}
++	LoadedProjectScope loaded;
++	EditorHelp::load_script_doc_cache();
++	EditorHelp::regenerate_script_doc_cache();
++	CHECK(EditorHelp::get_doc_data() == nullptr);
++	CHECK(EditorNode::get_singleton() == nullptr);
++	CHECK(EditorFileSystem::get_singleton() == nullptr);
++}
++
++TEST_CASE("[EditorHelp][Shutdown] Queued script cache callbacks drain after editor teardown") {
++	if (EditorNode::get_singleton() || EditorFileSystem::get_singleton() || EditorHelp::get_doc_data() || !MessageQueue::get_singleton()) {
++		FAIL_CHECK("Deferred shutdown regression requires a core message queue and no live editor services.");
++		return;
++	}
++	LoadedProjectScope loaded;
++	callable_mp_static(&EditorHelp::load_script_doc_cache).call_deferred();
++	callable_mp_static(&EditorHelp::regenerate_script_doc_cache).call_deferred();
++	MessageQueue::get_singleton()->flush();
++	CHECK(EditorHelp::get_doc_data() == nullptr);
++	CHECK(EditorNode::get_singleton() == nullptr);
++	CHECK(EditorFileSystem::get_singleton() == nullptr);
++}
++
++} // namespace TestEditorHelpShutdown
++
++#endif // TOOLS_ENABLED
+diff --git a/tests/editor/test_editor_run_runtime.cpp b/tests/editor/test_editor_run_runtime.cpp
+new file mode 100644
+index 0000000000000000000000000000000000000000..90657b2c337a42d8c8dbd3278619d61c253d492e
+--- /dev/null
++++ b/tests/editor/test_editor_run_runtime.cpp
+@@ -0,0 +1,61 @@
++/**************************************************************************/
++/*  test_editor_run_runtime.cpp                                           */
++
++#include "tests/test_macros.h"
++
++TEST_FORCE_LINK(test_editor_run_runtime)
++
++#ifdef TOOLS_ENABLED
++
++#include "core/config/project_settings.h"
++#include "core/io/file_access.h"
++#include "core/os/os.h"
++#include "editor/run/editor_run.h"
++
++namespace TestEditorRunRuntime {
++
++TEST_CASE("[Editor][NativeRuntime] Empty configuration preserves the editor executable") {
++	String executable, error;
++	CHECK(EditorRun::resolve_runtime_executable("", "/original/editor", "/project", executable, error) == OK);
++	CHECK(executable == "/original/editor");
++	CHECK(error.is_empty());
++	CHECK(EditorRun::resolve_runtime_executable("   ", "/original/editor", "/project", executable, error) == OK);
++	CHECK(executable == "/original/editor");
++	CHECK(ProjectSettings::get_singleton()->has_setting("application/run/runtime_executable"));
++	CHECK(ProjectSettings::get_singleton()->get_setting("application/run/runtime_executable").get_type() == Variant::STRING);
++}
++
++TEST_CASE("[Editor][NativeRuntime] Resource, relative and absolute runtime paths resolve without a shell") {
++	String path = OS::get_singleton()->get_executable_path().replace_char('\\', '/').simplify_path();
++	if (!FileAccess::exists(path)) {
++		FAIL_CHECK("The running test executable must exist for read-only path resolution checks.");
++		return;
++	}
++	String directory = path.get_base_dir();
++	String filename = path.get_file();
++	String executable, error;
++	CHECK(EditorRun::resolve_runtime_executable("res://" + filename, "/editor", directory, executable, error) == OK);
++	CHECK(executable == path);
++	CHECK(error.is_empty());
++	CHECK(EditorRun::resolve_runtime_executable(filename, "/editor", directory, executable, error) == OK);
++	CHECK(executable == path);
++	CHECK(EditorRun::resolve_runtime_executable("./" + filename, "/editor", directory, executable, error) == OK);
++	CHECK(executable == path);
++	CHECK(EditorRun::resolve_runtime_executable(path, "/editor", directory, executable, error) == OK);
++	CHECK(executable == path);
++}
++
++TEST_CASE("[Editor][NativeRuntime] Missing executables and unsupported URI schemes return actionable errors") {
++	String directory = OS::get_singleton()->get_executable_path().get_base_dir();
++	String executable, error;
++	CHECK(EditorRun::resolve_runtime_executable("res://runtime/not-built.exe", "/editor", directory, executable, error) == ERR_FILE_NOT_FOUND);
++	CHECK(executable.is_empty());
++	CHECK(error.contains("Build the project's native runtime"));
++	CHECK(EditorRun::resolve_runtime_executable("https://example.invalid/runtime.exe", "/editor", directory, executable, error) == ERR_INVALID_PARAMETER);
++	CHECK(executable.is_empty());
++	CHECK(error.contains("project-relative file path"));
++}
++
++} // namespace TestEditorRunRuntime
++
++#endif // TOOLS_ENABLED
+diff --git a/tests/test_utils.cpp b/tests/test_utils.cpp
+index 4f19d30396a59edc5916036ded2e9c9802c76f38..0d3a8e9b4e3d9cf3e00f1eaa95854e0e7afb303b 100644
+--- a/tests/test_utils.cpp
++++ b/tests/test_utils.cpp
+@@ -25,3 +25,7 @@ String TestUtils::get_temp_path(const String &p_suffix) {
+ String &TestProjectSettingsInternalsAccessor::resource_path() {
+ 	return ProjectSettings::get_singleton()->resource_path;
+ }
++
++bool &TestProjectSettingsInternalsAccessor::project_loaded() {
++	return ProjectSettings::get_singleton()->project_loaded;
++}
+diff --git a/tests/test_utils.h b/tests/test_utils.h
+index aa145c1f7eff86f97c29c6731dfc641c61751f7e..9917b5df28720cdda86779b997f646cbfbe64dee 100644
+--- a/tests/test_utils.h
++++ b/tests/test_utils.h
+@@ -18,4 +18,5 @@ String get_temp_path(const String &p_suffix);
+ class TestProjectSettingsInternalsAccessor {
+ public:
+ 	static String &resource_path();
++	static bool &project_loaded();
+ };

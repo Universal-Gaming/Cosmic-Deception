@@ -1,0 +1,24 @@
+.orblit/
+Build/
+runtime/*.exe
+runtime/*.pck
+**/__pycache__/
+**/*.import
+**/*.uid
+**/*.cfg.tmp
+
+# Dedicated repository dependencies and publication outputs
+_engine/
+Release/
+.vs/
+
+# Native compiler products and private configuration
+*.obj
+*.o
+*.lib
+*.exp
+*.pdb
+*.log
+*.tmp
+.env
+.env.*

@@ -1,0 +1,295 @@
+{
+  "schema_version": 1,
+  "generator": "tools/generate_content.py",
+  "assets": [
+    {
+      "path": "assets/audio/alarm.wav",
+      "bytes": 52964,
+      "sha256": "6073d8a1ecb6cf67801eca07e9a28f7e6ea583ac002c3f7922854094fdb2d8f1",
+      "license": "MIT",
+      "method": "deterministic original procedural generation"
+    },
+    {
+      "path": "assets/audio/click.wav",
+      "bytes": 4012,
+      "sha256": "8ee1f3a46b7548a44e2c48ab1ed76801df5749167a604155b8e32f18cece2ddb",
+      "license": "MIT",
+      "method": "deterministic original procedural generation"
+    },
+    {
+      "path": "assets/audio/defeat.wav",
+      "bytes": 66194,
+      "sha256": "b01c602a7fd6fb3c6595e6dde761117a065b39546eead30cf7d9c26a4f6cdc72",
+      "license": "MIT",
+      "method": "deterministic original procedural generation"
+    },
+    {
+      "path": "assets/audio/door.wav",
+      "bytes": 17684,
+      "sha256": "f0c7ce6786081ec2f1c5ba157e473f4fd516033466f4b0c64e7c7d687b9233b1",
+      "license": "MIT",
+      "method": "deterministic original procedural generation"
+    },
+    {
+      "path": "assets/audio/eliminate.wav",
+      "bytes": 19888,
+      "sha256": "585dbccaf6ac778813572971246da148b4440120a548845e76b6cf5c76ceddc3",
+      "license": "MIT",
+      "method": "deterministic original procedural generation"
+    },
+    {
+      "path": "assets/audio/error.wav",
+      "bytes": 13274,
+      "sha256": "abdc46e0f926c426abeae2578401f4c3fd6feda31565b294372c9219f461e7be",
+      "license": "MIT",
+      "method": "deterministic original procedural generation"
+    },
+    {
+      "path": "assets/audio/footstep.wav",
+      "bytes": 5776,
+      "sha256": "29559cf9320c31ed4745092ba406f5dd241c9c3d5c50a2ba203c2d5b53708c20",
+      "license": "MIT",
+      "method": "deterministic original procedural generation"
+    },
+    {
+      "path": "assets/audio/game-loop.wav",
+      "bytes": 1411244,
+      "sha256": "16a0655169a499910c9f8d5dcafd130e456a46020b652eda166a17b3c5353682",
+      "license": "MIT",
+      "method": "deterministic original procedural generation"
+    },
+    {
+      "path": "assets/audio/menu-loop.wav",
+      "bytes": 1411244,
+      "sha256": "3702c9af6f8258d1df5d553acfcda554006fe7e2b82415356ab93d9d326b4ab5",
+      "license": "MIT",
+      "method": "deterministic original procedural generation"
+    },
+    {
+      "path": "assets/audio/report.wav",
+      "bytes": 35324,
+      "sha256": "13cbd8806d3335fdcb89b257bc1947ccf045ca7012d767347ae2948c178513bf",
+      "license": "MIT",
+      "method": "deterministic original procedural generation"
+    },
+    {
+      "path": "assets/audio/task-success.wav",
+      "bytes": 30912,
+      "sha256": "dc55d02f26bc997b8e079bbbd87522b709451ec6d5ae235993c6eb29392fa074",
+      "license": "MIT",
+      "method": "deterministic original procedural generation"
+    },
+    {
+      "path": "assets/audio/victory.wav",
+      "bytes": 79424,
+      "sha256": "0dcf8b8bb9b6b3c3f4642c946aa440db215da7ed0fa47974f5d7d1e9dd10dc98",
+      "license": "MIT",
+      "method": "deterministic original procedural generation"
+    },
+    {
+      "path": "assets/audio/vote.wav",
+      "bytes": 12392,
+      "sha256": "a750cf743aefedf111ae4f723d2338acfe014c217088ca4464b14b675359d797",
+      "license": "MIT",
+      "method": "deterministic original procedural generation"
+    },
+    {
+      "path": "assets/backgrounds/blackstar-station.svg",
+      "bytes": 11079,
+      "sha256": "def928ff9ba047778582d24889103138b165351332001901dd13f46233869743",
+      "license": "MIT",
+      "method": "deterministic original procedural generation"
+    },
+    {
+      "path": "assets/backgrounds/cosmic-menu.svg",
+      "bytes": 12638,
+      "sha256": "f14a94d821efa28b8d7bd0667c4e60a33aa738a33c40ec5eb34d8ea014eaf7b9",
+      "license": "MIT",
+      "method": "deterministic original procedural generation"
+    },
+    {
+      "path": "assets/backgrounds/crimson-colony.svg",
+      "bytes": 11379,
+      "sha256": "1dbfd837862166ec11fa080518836fed1d5374875019ab35aa7af9b17ccb73ad",
+      "license": "MIT",
+      "method": "deterministic original procedural generation"
+    },
+    {
+      "path": "assets/backgrounds/lunar-outpost-7.svg",
+      "bytes": 11286,
+      "sha256": "0536ba53dda763c0168dd4b8465c290c3901046157d861b116c1c87d1260e5c6",
+      "license": "MIT",
+      "method": "deterministic original procedural generation"
+    },
+    {
+      "path": "assets/backgrounds/nebula-vanguard.svg",
+      "bytes": 10906,
+      "sha256": "c184addcbdb256833010a11a1ee7bfe940cd7fb78e6311940f53e710744a01db",
+      "license": "MIT",
+      "method": "deterministic original procedural generation"
+    },
+    {
+      "path": "assets/branding/ugn-engine-approved.png",
+      "bytes": 1264300,
+      "sha256": "7cb0540edccd39e5dc316237d4ad0e2991249c83100b78d0dba4f798b298a43d",
+      "license": "UGN approved branding; trademark reserved",
+      "method": "unchanged approved engine artwork"
+    },
+    {
+      "path": "assets/characters/atlas.json",
+      "bytes": 1073,
+      "sha256": "6db960e1db7ed87f69308626601bd5c5317a97f6c23eb6637f9a8b602af74d4d",
+      "license": "MIT",
+      "method": "deterministic original procedural generation"
+    },
+    {
+      "path": "assets/characters/engineer-pack.svg",
+      "bytes": 280,
+      "sha256": "3b1e1fb797d30303bbfa0170039b17a561826589c30fa7643c802bdf41801e4a",
+      "license": "MIT",
+      "method": "deterministic original procedural generation"
+    },
+    {
+      "path": "assets/characters/pilot-atlas.svg",
+      "bytes": 73825,
+      "sha256": "158f848ed898c22945a205cd9731d2295cba26fd2da9fae1bf6b0c7ca1b91df9",
+      "license": "MIT",
+      "method": "deterministic original procedural generation"
+    },
+    {
+      "path": "assets/characters/pilot-portrait.svg",
+      "bytes": 1598,
+      "sha256": "c95dbf4b5149e4bb89e8303969f08d982430ccdf5b06d81c286c3dbceb88b913",
+      "license": "MIT",
+      "method": "deterministic original procedural generation"
+    },
+    {
+      "path": "assets/characters/relay-antenna.svg",
+      "bytes": 206,
+      "sha256": "aed6f3d702a8dc629e5dc2a76e8eabb99e3a8b8439784d84b8c03b164ed38156",
+      "license": "MIT",
+      "method": "deterministic original procedural generation"
+    },
+    {
+      "path": "assets/characters/survey-crown.svg",
+      "bytes": 205,
+      "sha256": "424b3e8194cea51444f54754eb68c0fdd7e220db58635758bbca746df268062d",
+      "license": "MIT",
+      "method": "deterministic original procedural generation"
+    },
+    {
+      "path": "assets/icons/back.svg",
+      "bytes": 245,
+      "sha256": "f6ff984fc8897ac36dcfab63aa885d7bc83e0e84d5e7c438338e3ad642499b93",
+      "license": "MIT",
+      "method": "deterministic original procedural generation"
+    },
+    {
+      "path": "assets/icons/check.svg",
+      "bytes": 235,
+      "sha256": "0ba59718784f0e522f808415324a9b4a60c42f766f0c31b88ddaf574d1b7e2ab",
+      "license": "MIT",
+      "method": "deterministic original procedural generation"
+    },
+    {
+      "path": "assets/icons/cosmic-deception.svg",
+      "bytes": 505,
+      "sha256": "8fda4b4c82815c6ac8dc62c9fefa31d43df694f6250f018fac32d0e1adb05811",
+      "license": "MIT",
+      "method": "deterministic original procedural generation"
+    },
+    {
+      "path": "assets/icons/eliminate.svg",
+      "bytes": 276,
+      "sha256": "9223f87fa5488a39be4d154a4f04dafea42a217126e791cba3e690e8696488ae",
+      "license": "MIT",
+      "method": "deterministic original procedural generation"
+    },
+    {
+      "path": "assets/icons/friends.svg",
+      "bytes": 321,
+      "sha256": "7fdf9cdd082e71d2112b7921827032a3ef5eba7e759fd193cfeb6a392b3fdbfc",
+      "license": "MIT",
+      "method": "deterministic original procedural generation"
+    },
+    {
+      "path": "assets/icons/lock.svg",
+      "bytes": 306,
+      "sha256": "2a5088d6947c0fec870a10726ca6c218399b935a162c62edebdfb493098d6ef5",
+      "license": "MIT",
+      "method": "deterministic original procedural generation"
+    },
+    {
+      "path": "assets/icons/map.svg",
+      "bytes": 276,
+      "sha256": "ccf36c166ab3ec3e1b532eb4e724c09d057a37a2e2abc01247d9f2f5f67afc6b",
+      "license": "MIT",
+      "method": "deterministic original procedural generation"
+    },
+    {
+      "path": "assets/icons/meeting.svg",
+      "bytes": 288,
+      "sha256": "41e0aa4d6b43b3bf3e74905555b6c4e239145ab9559c72bbf77f717beabb69f3",
+      "license": "MIT",
+      "method": "deterministic original procedural generation"
+    },
+    {
+      "path": "assets/icons/network.svg",
+      "bytes": 318,
+      "sha256": "7eca61794c9a87df81431e68473bc09eefabbda413437f989f68bfbcb75cfa1a",
+      "license": "MIT",
+      "method": "deterministic original procedural generation"
+    },
+    {
+      "path": "assets/icons/profile.svg",
+      "bytes": 278,
+      "sha256": "d6c39b7a612d773be1f5f94b3ce1ce2ef8bc2751790c3ccca842fc7f07237b8d",
+      "license": "MIT",
+      "method": "deterministic original procedural generation"
+    },
+    {
+      "path": "assets/icons/report.svg",
+      "bytes": 250,
+      "sha256": "0bb4e2729dd4a8f6b86414edbdaadd939d68cdf34672a60c3fcd9825b733457f",
+      "license": "MIT",
+      "method": "deterministic original procedural generation"
+    },
+    {
+      "path": "assets/icons/sabotage.svg",
+      "bytes": 247,
+      "sha256": "cc48e802151255b86b2149cc3ce875ebb1226eace875311463067ac30f46f59b",
+      "license": "MIT",
+      "method": "deterministic original procedural generation"
+    },
+    {
+      "path": "assets/icons/settings.svg",
+      "bytes": 276,
+      "sha256": "c6c102fc07d9cef36e3583a6ddb9d44f6f161ac30911cd0142b3c55e4926fd8b",
+      "license": "MIT",
+      "method": "deterministic original procedural generation"
+    },
+    {
+      "path": "assets/icons/task.svg",
+      "bytes": 262,
+      "sha256": "2af66966081393d0152ed5df197bf4e30b4b0b88f53dd52371d428781c927e73",
+      "license": "MIT",
+      "method": "deterministic original procedural generation"
+    },
+    {
+      "path": "assets/icons/vent.svg",
+      "bytes": 273,
+      "sha256": "fbb575d76affd5747e730b96979a1aa52630739a708a6ee2e3421f29b7f87643",
+      "license": "MIT",
+      "method": "deterministic original procedural generation"
+    },
+    {
+      "path": "assets/icons/volume.svg",
+      "bytes": 291,
+      "sha256": "cc011ff47b17eaadf87202ea84878ad884e630d9ad9b347cf0577f83e3f138b9",
+      "license": "MIT",
+      "method": "deterministic original procedural generation"
+    }
+  ],
+  "audio_sample_rate": 22050,
+  "source_of_truth": "native .oscn scene metadata"
+}
